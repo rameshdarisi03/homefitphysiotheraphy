@@ -25,6 +25,7 @@ import {
 import { FEATURES } from "@/lib/features";
 import InstallManagementAppButton from "@/components/dashboard/InstallManagementAppButton";
 import { auth } from "@/lib/firebase";
+import { onAuthStateChanged } from "firebase/auth";
 
 interface UserProfile {
   uid: string;
@@ -47,17 +48,43 @@ export default function DashboardLayout({
 
   useEffect(() => {
     if (isLoginPage) return;
-    // Check if user is logged in
+
+    const clearAndRedirect = () => {
+      localStorage.removeItem("gpc_user");
+      document.cookie = "gpc_session=; Max-Age=-99999999; path=/";
+      setUser(null);
+      router.replace("/dashboard/login");
+    };
+
+    // Check if user is logged in locally
     const userJson = localStorage.getItem("gpc_user");
     if (!userJson) {
       router.replace("/dashboard/login");
-    } else {
-      const parsedUser = JSON.parse(userJson);
+      return;
+    }
+
+    let parsedUser: UserProfile;
+    try {
+      parsedUser = JSON.parse(userJson);
+    } catch {
+      clearAndRedirect();
+      return;
+    }
+
+    // Verify Firebase Auth is still active and matches the cached staff UID
+    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+      if (!firebaseUser || (parsedUser.uid && firebaseUser.uid !== parsedUser.uid)) {
+        clearAndRedirect();
+        return;
+      }
+
       setUser(parsedUser);
       const role = parsedUser.role || "staff";
       document.cookie = "gpc_session=" + role + "; path=/; max-age=2592000; SameSite=Lax";
       setLoading(false);
-    }
+    });
+
+    return () => unsubscribe();
   }, [router, isLoginPage]);
 
   const handleLogout = async () => {

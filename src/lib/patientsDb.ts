@@ -720,6 +720,12 @@ export async function addConsultation(
   patientId: string,
   consultationData: Omit<Consultation, "createdAt" | "id">
 ): Promise<Consultation> {
+  if (!auth.currentUser) {
+    throw new Error(
+      "Your staff session has expired or was signed out. Please log out and log back in to save consultations."
+    );
+  }
+
   try {
     const consultationsRef = collection(db, "patients", patientId, "consultations");
     const newConsultation = {
@@ -732,8 +738,15 @@ export async function addConsultation(
     await updatePatient(patientId, { lastVisit: consultationData.date });
 
     return { id: docRef.id, ...newConsultation } as Consultation;
-  } catch (error) {
+  } catch (error: unknown) {
     console.error("Error adding consultation:", error);
+    const errCode = (error as { code?: string })?.code;
+    const errMsg = (error as { message?: string })?.message || "";
+    if (errCode === "permission-denied" || errMsg.includes("Missing or insufficient permissions")) {
+      throw new Error(
+        "Staff permission denied. Your session may have expired or switched to a patient account — please log out and log back in with your staff account."
+      );
+    }
     throw error;
   }
 }
