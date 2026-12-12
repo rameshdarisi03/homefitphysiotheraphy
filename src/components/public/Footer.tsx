@@ -1,124 +1,99 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Mail, MapPin, Clock } from "lucide-react";
+import { HomeFitLogo } from "./Navbar";
+
+const SERVICE_AREAS = [
+  "Whitefield",
+  "Channasandra",
+  "Hope Farm Circle",
+  "ITPL",
+  "Nagondanahalli",
+  "Varthur",
+];
 
 export default function Footer() {
   const pathname = usePathname();
 
-  const isPortalSubroute = pathname?.startsWith("/dashboard") || pathname?.startsWith("/patienthub") || pathname === "/login";
+  const isPortalSubroute =
+    pathname?.startsWith("/dashboard") ||
+    pathname?.startsWith("/patienthub") ||
+    pathname === "/login";
   if (isPortalSubroute) {
     return null;
   }
 
   const currentYear = new Date().getFullYear();
 
-  const footerLinks = [
-    { name: "Services Directory", href: "/services" },
-    { name: "Our Specialists", href: "/team" },
-    { name: "Clinic Gallery", href: "/gallery" },
-    { name: "Health Articles", href: "/articles" },
-    { name: "Patient FAQs", href: "/faq" },
-    { name: "Locate Us (Directions)", href: "/locate-us" },
-  ];
-
   return (
-    <footer className="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950 mt-auto">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Logo & Description */}
-          <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-2.5 font-semibold group select-none">
-              <img
-                src="/images/gait_physio_logo.png"
-                alt="Gait Physio Clinic Logo"
-                className="h-9 w-9 object-contain shrink-0 group-hover:scale-105 transition-transform duration-300 drop-shadow-2xs"
-              />
-              <span className="text-xl font-black tracking-tight text-brand-green dark:text-white group-hover:opacity-90 transition-opacity">
-                Gait Physio Clinic
+    <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950 mt-auto pb-20 sm:pb-0">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Brand */}
+          <div className="space-y-3">
+            <Link href="/" className="inline-flex items-center gap-2.5 select-none">
+              <HomeFitLogo className="h-8 w-8 shrink-0" />
+              <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+                HomeFit Physiotherapy
               </span>
             </Link>
-            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-              Specialized physiotherapy, biomechanical gait analysis, and sports rehabilitation clinic helping you move better, live pain-free, and perform at your highest potential in Whitefield, Bengaluru.
+            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
+              Doorstep physiotherapy and rehabilitation by Dr. Sourav (PT). Clinical pain relief, manual therapy, and guided recovery in the comfort of your home.
             </p>
           </div>
 
-          {/* Quick Links */}
+          {/* Service Areas */}
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-4">
-              Explore
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">
+              Home-Visit Areas (Bengaluru)
             </h3>
-            <ul className="space-y-2">
-              {footerLinks.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-slate-600 hover:text-brand-green dark:text-slate-400 dark:hover:text-brand-green/80 transition-colors"
-                  >
-                    {link.name}
-                  </Link>
+            <ul className="grid grid-cols-2 gap-y-2 gap-x-4 text-sm text-slate-600 dark:text-slate-400">
+              {SERVICE_AREAS.map((area) => (
+                <li key={area} className="flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-brand-green shrink-0" />
+                  <span>{area}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact Details */}
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-4">
-              Contact Us
+          {/* Contact & Hours */}
+          <div className="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">
+              Appointments & Support
             </h3>
-            <ul className="space-y-3 text-sm text-slate-600 dark:text-slate-400">
-              <li className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 text-brand-green mt-0.5 shrink-0" />
-                <span>Shop 26 & 06, ITPL Main Rd, Prasanth Extension, Near Hope Farm Signal, Whitefield, Bengaluru - 560066</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-brand-green shrink-0" />
-                <a href="tel:+918904456243" className="hover:text-brand-green transition-colors">
-                  +91 89044 56243
-                </a>
-              </li>
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-brand-green shrink-0" />
-                <a href="mailto:info@gaitphysioclinic.com" className="hover:text-brand-green transition-colors">
-                  info@gaitphysioclinic.com
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Business Hours */}
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-4">
-              Clinic Hours
-            </h3>
-            <ul className="space-y-3 text-sm text-slate-600 dark:text-slate-400">
-              <li className="flex gap-2">
-                <Clock className="h-4 w-4 text-brand-green shrink-0" />
-                <div>
-                  <p className="font-medium text-slate-800 dark:text-slate-300">Mon - Sat</p>
-                  <p className="text-xs">09:30 AM - 08:00 PM</p>
-                </div>
-              </li>
-              <li className="flex gap-2">
-                <Clock className="h-4 w-4 text-brand-green shrink-0" />
-                <div>
-                  <p className="font-medium text-slate-800 dark:text-slate-300">Sunday</p>
-                  <p className="text-xs text-brand-green font-semibold">09:00 AM - 05:00 PM</p>
-                </div>
-              </li>
-            </ul>
+            <div className="flex items-center gap-2">
+              <Mail className="h-4 w-4 text-brand-green shrink-0" />
+              <a
+                href="mailto:souravroyphysio@gmail.com"
+                className="hover:text-brand-green transition-colors"
+              >
+                souravroyphysio@gmail.com
+              </a>
+            </div>
+            <div className="flex items-start gap-2">
+              <Clock className="h-4 w-4 text-brand-green mt-0.5 shrink-0" />
+              <div>
+                <p className="font-medium text-slate-800 dark:text-slate-200">
+                  Home Visits Available Daily
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Flexible morning & evening doorstep slots
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-8 border-t border-slate-200 dark:border-slate-850 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-8 border-t border-slate-200 dark:border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            &copy; {currentYear} Gait Physio Clinic. All rights reserved.
+            &copy; {currentYear} HomeFit Physiotherapy. All rights reserved.
           </p>
-          <div className="flex gap-4 text-xs text-slate-500 dark:text-slate-400">
+          <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
             <Link href="/privacy" className="hover:text-brand-green transition-colors">
               Privacy Policy
             </Link>
@@ -126,8 +101,11 @@ export default function Footer() {
               Terms & Conditions
             </Link>
             <span className="text-slate-300 dark:text-slate-700">|</span>
-            <Link href="/login" className="font-medium text-slate-700 hover:text-brand-green dark:text-slate-300 dark:hover:text-brand-green/80 transition-colors">
-              Staff Portal Login
+            <Link
+              href="/login"
+              className="font-medium text-slate-700 hover:text-brand-green dark:text-slate-300 dark:hover:text-teal-400 transition-colors"
+            >
+              Therapist Login
             </Link>
           </div>
         </div>

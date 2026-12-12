@@ -22,18 +22,14 @@ service cloud.firestore {
     // Resilient multi-tier verification:
     // 1. Has active profile in /users/{uid}
     // 2. Or has staff role in custom auth claims
-    // 3. Or email domain belongs to official clinic domains (@gaitphysio.com, @gaitphysioclinic.com)
-    // 4. Or matches authorized clinic administrator emails
+    // 3. Or matches authorized HomeFit Physiotherapy administrator emails
     function isStaff() {
       return isSignedIn() && (
         exists(/databases/$(database)/documents/users/$(request.auth.uid)) ||
-        (request.auth.token.role != null && request.auth.token.role in ['admin', 'receptionist', 'staff', 'doctor']) ||
-        (userEmail().matches('.*@gaitphysio\\.com$') || userEmail().matches('.*@gaitphysioclinic\\.com$')) ||
+        (request.auth.token.role != null && request.auth.token.role in ['admin', 'receptionist', 'staff', 'doctor', 'therapist']) ||
         userEmail() in [
-          'admin@gaitphysio.com',
-          'receptionist@gaitphysio.com',
-          'info@gaitphysioclinic.com',
-          'gaitphysioclinic@gmail.com'
+          'souravroyphysio@gmail.com',
+          'rameshdarisi03@gmail.com'
         ]
       );
     }
