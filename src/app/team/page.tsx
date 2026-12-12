@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import PageHeader from "@/components/public/PageHeader";
-import { Award, ShieldCheck, HeartHandshake, CheckCircle2, Calendar, Star, GraduationCap } from "lucide-react";
+import { Award, ShieldCheck, HeartHandshake, CheckCircle2, Calendar, GraduationCap } from "lucide-react";
 import { getClinicConfig, DEFAULT_TEAM_MEMBERS } from "@/lib/db";
 
 export const revalidate = 60;
@@ -19,134 +19,136 @@ export default async function TeamPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 font-['Inter',sans-serif]">
       <PageHeader
-        title="Meet Our Clinical Team"
-        subtitle="Certified physiotherapists and movement specialists committed to delivering compassionate, evidence-based physical rehabilitation."
+        title="About HomeFit & Our Specialists"
+        subtitle="Meet Dr. Sourav (PT) and Dr. Anand (PT) — delivering personalized, evidence-based physiotherapy straight to your home."
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
         {/* Core Pillars */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-xs flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-homefit-navy/10 text-homefit-navy dark:bg-slate-800 dark:text-homefit-green flex items-center justify-center shrink-0">
               <Award className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-sm font-black text-slate-900 dark:text-white">Certified Specialists</h3>
+              <h3 className="text-sm font-black text-homefit-navy dark:text-white">Certified Specialists</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                All clinicians hold advanced degrees and recognized certifications in physical therapy and manual modalities.
+                Qualified physiotherapists trained in manual therapy, dry needling, cupping, and electrotherapy modalities.
               </p>
             </div>
           </div>
 
           <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-xs flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-homefit-green/12 text-homefit-green flex items-center justify-center shrink-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-sm font-black text-slate-900 dark:text-white">Root-Cause Diagnosis</h3>
+              <h3 className="text-sm font-black text-homefit-navy dark:text-white">Portable Clinical Care</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                We reject superficial symptom masking in favor of precision biomechanical gait and kinetic analysis.
+                We bring TENS, IFT, Ultrasound, and rehab tools directly to your home — no traffic or waiting rooms.
               </p>
             </div>
           </div>
 
           <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-xs flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-homefit-navy/10 text-homefit-navy dark:bg-slate-800 dark:text-homefit-green flex items-center justify-center shrink-0">
               <HeartHandshake className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-sm font-black text-slate-900 dark:text-white">1-on-1 Dedicated Time</h3>
+              <h3 className="text-sm font-black text-homefit-navy dark:text-white">1-on-1 Dedicated Time</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                Every session provides uninterrupted attention and hands-on guidance from your primary attending therapist.
+                Every home visit gives you uninterrupted hands-on treatment and guided recovery exercises.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Team Members List */}
-        <div className="space-y-8">
-          {members.map((member, idx) => (
-            <div
-              id={member.id}
-              key={member.id || member.name}
-              className={`bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xs p-6 sm:p-8 flex flex-col ${
-                idx % 2 === 1 ? "lg:flex-row-reverse" : "lg:flex-row"
-              } gap-8 items-center scroll-mt-28`}
-            >
-              {/* Photo */}
-              <div className="w-full lg:w-1/3 aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 relative shrink-0 shadow-sm">
-                <img
-                  src={member.image || "/images/dr-kinnera-portrait.jpg"}
-                  alt={member.name}
-                  className="w-full h-full object-cover object-top"
-                />
-                {member.experience && (
-                  <div className="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-xs text-white text-[10px] font-black px-3 py-1 rounded-full">
-                    {member.experience}
-                  </div>
-                )}
-              </div>
+        {/* Team Members List (Typographic Cards, No Photos) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          {members.map((member) => {
+            const initials = member.name
+              .replace(/^Dr\.?\s*/i, "")
+              .replace(/\(PT\)/gi, "")
+              .trim()
+              .split(/\s+/)
+              .map((part) => part[0])
+              .join("")
+              .slice(0, 2)
+              .toUpperCase();
 
-              {/* Bio & Details */}
-              <div className="w-full lg:w-2/3 space-y-4">
+            return (
+              <div
+                id={member.id}
+                key={member.id || member.name}
+                className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xs flex flex-col justify-between scroll-mt-28"
+              >
                 <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                      {member.name}
-                    </h3>
-                    <div className="flex items-center text-amber-500">
-                      <Star className="w-4 h-4 fill-amber-500" />
+                  <div className="h-1.5 w-full bg-gradient-to-r from-homefit-navy to-homefit-green" />
+                  <div className="p-6 sm:p-8 space-y-5">
+                    <div className="flex items-center gap-4">
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-homefit-navy text-white font-bold text-lg ring-2 ring-homefit-green/40">
+                        {initials ? `D${initials[0]}` : "PT"}
+                      </div>
+                      <div>
+                        <h2
+                          style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                          className="text-xl sm:text-2xl font-bold text-homefit-navy dark:text-white"
+                        >
+                          {member.name}
+                        </h2>
+                        <p className="text-xs sm:text-sm font-bold text-homefit-green mt-0.5">
+                          {member.role}
+                        </p>
+                        {member.qualifications && (
+                          <p className="text-xs text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5 mt-1">
+                            <GraduationCap className="w-3.5 h-3.5 shrink-0" />
+                            <span>{member.qualifications}</span>
+                          </p>
+                        )}
+                      </div>
                     </div>
+
+                    {member.bio && (
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {member.bio}
+                      </p>
+                    )}
+
+                    {member.specialties && member.specialties.length > 0 && (
+                      <div>
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                          Core Specializations
+                        </h3>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {member.specialties.map((spec) => (
+                            <div
+                              key={spec}
+                              className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300"
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5 text-homefit-green shrink-0" />
+                              <span>{spec}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
-                  <p className="text-xs sm:text-sm font-bold text-brand-green mt-0.5">
-                    {member.role}
-                  </p>
-                  {member.qualifications && (
-                    <p className="text-xs text-slate-400 font-semibold flex items-center gap-1.5 mt-1">
-                      <GraduationCap className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <span>{member.qualifications}</span>
-                    </p>
-                  )}
                 </div>
 
-                {member.bio && (
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {member.bio}
-                  </p>
-                )}
-
-                {/* Specialties */}
-                {member.specialties && member.specialties.length > 0 && (
-                  <div>
-                    <h4 className="text-xs font-black uppercase tracking-wider text-slate-400 mb-2">
-                      Core Specializations
-                    </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {member.specialties.map((spec) => (
-                        <div key={spec} className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-brand-green shrink-0" />
-                          <span>{spec}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Appointment Booking Button (Constraint: Disappears when public booking is disabled) */}
                 {enableBooking && (
-                  <div className="pt-2">
+                  <div className="px-6 sm:px-8 pb-6 sm:pb-8 pt-2">
                     <Link
                       href={`/book?therapist=${encodeURIComponent(member.name)}`}
-                      className="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-green-hover text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-xs transition-transform active:scale-95"
+                      className="inline-flex w-full min-h-[44px] items-center justify-center gap-2 bg-[#4f8a0f] hover:bg-[#3f710a] text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-xs transition-colors"
                     >
-                      <Calendar className="w-3.5 h-3.5" />
-                      <span>Book Appointment with {member.name.replace("Dr. ", "")}</span>
+                      <Calendar className="w-4 h-4" />
+                      <span>Book Home Visit with {member.name}</span>
                     </Link>
                   </div>
                 )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </main>
     </div>

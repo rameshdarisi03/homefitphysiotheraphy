@@ -1213,86 +1213,124 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Our Specialists / Team Section - 3 Doctor Showcase Grid */}
-      <section id="team" className="py-20 bg-brand-bg dark:bg-slate-955 relative overflow-hidden">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
-          
-          <div className="text-center max-w-3xl mx-auto mb-14 reveal-on-scroll">
-            <div className="flex items-center justify-center gap-2 text-brand-green dark:text-teal-400 font-extrabold text-[10px] sm:text-xs uppercase tracking-widest mb-2">
-              <span className="h-[2px] w-8 bg-brand-green dark:bg-teal-400 rounded-full"></span>
-              OUR CLINICAL SPECIALISTS
-              <span className="h-[2px] w-8 bg-brand-green dark:bg-teal-400 rounded-full"></span>
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-brand-charcoal dark:text-white">
-              Meet Our Specialists
+      {/* About Us & Specialists Section (Option A: Centered About Us + 2 Clean Typographic Cards) */}
+      <section id="team" className="py-16 sm:py-20 bg-brand-bg dark:bg-slate-950 scroll-mt-16 sm:scroll-mt-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+
+          {/* About Us Header + Pillars */}
+          <div className="max-w-3xl mx-auto text-center space-y-4 reveal-on-scroll">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-homefit-green bg-homefit-green/10 px-3 py-1 rounded-full">
+              About Us
+            </span>
+            <h2
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-homefit-navy dark:text-white"
+            >
+              Care Built Around Your Home
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-3 max-w-xl mx-auto leading-relaxed">
-              Certified physiotherapists and movement analysts combining deep biomechanical expertise with personalized 1-on-1 rehabilitation.
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              At <span className="font-bold text-homefit-navy dark:text-white">Home</span><span className="font-bold text-homefit-green">Fit</span> <span className="font-bold text-homefit-navy dark:text-white">Physiotherapy</span>, we eliminate the stress of clinic commutes and waiting rooms. Our physiotherapists bring hospital-grade portable equipment and focused 1-on-1 care straight to your doorstep.
             </p>
           </div>
 
-          {/* Desktop & Tablet: Auto-Adaptive Showcase Grid (3x1, 2x2, 3+2, 3x2, 4+3, 4x2) */}
-          <div className="hidden md:flex flex-wrap justify-center gap-6 lg:gap-8 items-stretch">
+          {/* 3 Pillars */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-5xl mx-auto reveal-on-scroll">
+            <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-homefit-navy/10 text-homefit-navy dark:bg-slate-800 dark:text-homefit-green">
+                <HeartHandshake className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-homefit-navy dark:text-white">1-on-1 Doorstep Care</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                  Uninterrupted personal attention in the comfort and privacy of your home.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-homefit-green/12 text-homefit-green">
+                <Zap className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-homefit-navy dark:text-white">Portable Clinical Kit</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                  TENS, IFT, Ultrasound, dry needling, and cupping brought directly to you.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-homefit-navy/10 text-homefit-navy dark:bg-slate-800 dark:text-homefit-green">
+                <ShieldCheck className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-homefit-navy dark:text-white">Root-Cause Recovery</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                  Evidence-based rehab plans tailored to your daily routine and recovery pace.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 2 Balanced Typographic Specialist Cards (No Photos — Mobile Stack, Tablet/Desktop 2-Column) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto items-stretch">
             {activeDoctors.map((doctor) => {
-              // Dynamic width classes based on active doctor count:
-              // 4 doctors -> 2x2 grid (50% on desktop)
-              // 7 or 8 doctors -> 4 per row (25% on desktop: 4+3 or 4x2)
-              // 3, 5, 6 doctors -> 3 per row (33.333% on desktop: 3x1, 3+2 centered, 3x2)
-              // Tablet (md) -> clean 2-column centered layout (50%)
-              const cardWidthClass =
-                activeDoctors.length === 4
-                  ? "w-full md:w-[calc(50%-1rem)] lg:w-[calc(50%-1.5rem)] md:max-w-md lg:max-w-md"
-                  : activeDoctors.length >= 7
-                  ? "w-full md:w-[calc(50%-1rem)] lg:w-[calc(25%-1.5rem)] md:max-w-md lg:max-w-xs xl:max-w-sm"
-                  : "w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] md:max-w-md lg:max-w-sm";
+              const initials = doctor.name
+                .replace(/^Dr\.?\s*/i, "")
+                .replace(/\(PT\)/gi, "")
+                .trim()
+                .split(/\s+/)
+                .map((part) => part[0])
+                .join("")
+                .slice(0, 2)
+                .toUpperCase();
 
               return (
                 <div
                   key={doctor.id || doctor.name}
-                  className={`group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs hover:shadow-xl hover:border-brand-green/40 transition-all duration-300 flex flex-col justify-between ${cardWidthClass}`}
+                  className="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs hover:shadow-lg hover:border-homefit-green/50 transition-all duration-300 flex flex-col justify-between"
                 >
-                  {/* Photo with Experience Badge */}
                   <div>
-                    <div className="relative aspect-[4/5] bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                      <img
-                        src={doctor.image || "/images/dr-kinnera-portrait.jpg"}
-                        alt={`${doctor.name} - ${doctor.role}`}
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent opacity-70 group-hover:opacity-50 transition-opacity" />
-                      
-                      {/* Experience Badge */}
-                      {doctor.experience && (
-                        <div className="absolute top-4 left-4 bg-slate-900/85 backdrop-blur-md text-white text-[10.5px] font-black px-3 py-1 rounded-full border border-white/20 shadow-md flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse" />
-                          <span>{doctor.experience}</span>
-                        </div>
-                      )}
-                    </div>
+                    {/* Brand Navy -> Green Accent Bar */}
+                    <div className="h-1.5 w-full bg-gradient-to-r from-homefit-navy to-homefit-green" />
 
-                    {/* Doctor Info */}
-                    <div className="p-5 xl:p-6 space-y-3">
-                      <div>
-                        <h3 className="text-lg sm:text-xl font-black text-brand-charcoal dark:text-white leading-snug group-hover:text-brand-green transition-colors">
-                          {doctor.name}
-                        </h3>
-                        <p className="text-xs font-bold text-brand-green dark:text-teal-400 mt-1">
-                          {doctor.role}
-                        </p>
-                        {doctor.qualifications && (
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 line-clamp-1">
-                            {doctor.qualifications}
+                    <div className="p-6 sm:p-7 space-y-4">
+                      {/* Monogram + Name Header */}
+                      <div className="flex items-center gap-4">
+                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-homefit-navy text-white font-bold text-lg tracking-tight ring-2 ring-homefit-green/40">
+                          {initials ? `D${initials[0]}` : "PT"}
+                        </div>
+                        <div className="min-w-0">
+                          <h3
+                            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                            className="text-xl sm:text-2xl font-bold text-homefit-navy dark:text-white leading-tight"
+                          >
+                            {doctor.name}
+                          </h3>
+                          <p className="text-xs sm:text-sm font-bold text-homefit-green mt-0.5">
+                            {doctor.role}
                           </p>
-                        )}
+                          {doctor.qualifications && (
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+                              {doctor.qualifications}
+                            </p>
+                          )}
+                        </div>
                       </div>
+
+                      {doctor.bio && (
+                        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                          {doctor.bio}
+                        </p>
+                      )}
 
                       {/* Specialties Pills */}
                       {doctor.specialties && doctor.specialties.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 pt-1">
-                          {doctor.specialties.slice(0, 3).map((spec, sIdx) => (
+                          {doctor.specialties.map((spec, sIdx) => (
                             <span
                               key={sIdx}
-                              className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200/50 dark:border-slate-700/50"
+                              className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700"
                             >
                               {spec}
                             </span>
@@ -1302,167 +1340,29 @@ export default function Home() {
                     </div>
                   </div>
 
-                  {/* Action Buttons: Only rendered when online booking is enabled */}
-                  {clinicConfig.enablePublicBooking !== false && (
-                    <div className="p-5 xl:p-6 pt-0 space-y-2">
+                  {/* Action Buttons */}
+                  <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-2 flex flex-col sm:flex-row gap-2.5">
+                    {clinicConfig.enablePublicBooking !== false && (
                       <Link
                         href={`/book?therapist=${encodeURIComponent(doctor.name)}`}
-                        className="w-full inline-flex items-center justify-center gap-2 bg-brand-green hover:bg-brand-green-hover text-white text-xs font-black py-2.5 px-3 xl:px-4 rounded-xl shadow-xs transition-transform active:scale-95"
+                        className="flex-1 inline-flex min-h-[44px] items-center justify-center gap-2 bg-[#4f8a0f] hover:bg-[#3f710a] text-white text-sm font-bold py-2.5 px-4 rounded-xl shadow-xs transition-colors"
                       >
-                        <Calendar className="w-3.5 h-3.5" />
-                        <span>Book Consultation</span>
+                        <Calendar className="w-4 h-4" />
+                        <span>Book Home Visit</span>
                       </Link>
+                    )}
 
-                      <Link
-                        href={`/team#${doctor.id}`}
-                        className="w-full inline-flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 px-3 xl:px-4 rounded-xl transition-colors bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60"
-                      >
-                        <span>View Full Profile</span>
-                        <span className="text-sm leading-none">→</span>
-                      </Link>
-                    </div>
-                  )}
+                    <Link
+                      href={`/team#${doctor.id}`}
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 text-xs sm:text-sm font-bold py-2.5 px-4 rounded-xl transition-colors bg-slate-50 dark:bg-slate-800/70 hover:bg-homefit-navy hover:text-white text-homefit-navy dark:text-slate-200 border border-slate-200 dark:border-slate-700"
+                    >
+                      <span>View Profile</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
               );
             })}
-          </div>
-
-          {/* Smartphone / Mobile: Sliding Carousel with arrows & touch swipe every 2s */}
-          <div className="md:hidden relative max-w-md mx-auto">
-            {/* Carousel Frame */}
-            <div
-              className="overflow-hidden rounded-3xl"
-              onTouchStart={handleDoctorTouchStart}
-              onTouchMove={handleDoctorTouchMove}
-              onTouchEnd={handleDoctorTouchEnd}
-            >
-              <div
-                className="flex transition-transform duration-500 ease-out"
-                style={{ transform: `translateX(-${mobileDoctorIndex * 100}%)` }}
-              >
-                {activeDoctors.map((doctor) => (
-                  <div key={doctor.id || doctor.name} className="w-full shrink-0 px-1">
-                    <div className="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between h-full">
-                      {/* Photo with Experience Badge */}
-                      <div>
-                        <div className="relative aspect-[4/5] bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                          <img
-                            src={doctor.image || "/images/dr-kinnera-portrait.jpg"}
-                            alt={`${doctor.name} - ${doctor.role}`}
-                            className="w-full h-full object-cover object-top"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent opacity-70" />
-                          
-                          {/* Experience Badge */}
-                          {doctor.experience && (
-                            <div className="absolute top-4 left-4 bg-slate-900/85 backdrop-blur-md text-white text-[10.5px] font-black px-3 py-1 rounded-full border border-white/20 shadow-md flex items-center gap-1.5">
-                              <span className="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse" />
-                              <span>{doctor.experience}</span>
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Doctor Info */}
-                        <div className="p-6 space-y-3">
-                          <div>
-                            <h3 className="text-lg sm:text-xl font-black text-brand-charcoal dark:text-white leading-snug">
-                              {doctor.name}
-                            </h3>
-                            <p className="text-xs font-bold text-brand-green dark:text-teal-400 mt-1">
-                              {doctor.role}
-                            </p>
-                            {doctor.qualifications && (
-                              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 line-clamp-1">
-                                {doctor.qualifications}
-                              </p>
-                            )}
-                          </div>
-
-                          {/* Specialties Pills */}
-                          {doctor.specialties && doctor.specialties.length > 0 && (
-                            <div className="flex flex-wrap gap-1.5 pt-1">
-                              {doctor.specialties.slice(0, 3).map((spec, sIdx) => (
-                                <span
-                                  key={sIdx}
-                                  className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200/50 dark:border-slate-700/50"
-                                >
-                                  {spec}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Action Buttons: Only rendered when online booking is enabled */}
-                      {clinicConfig.enablePublicBooking !== false && (
-                        <div className="p-6 pt-0 space-y-2">
-                          <Link
-                            href={`/book?therapist=${encodeURIComponent(doctor.name)}`}
-                            className="w-full inline-flex items-center justify-center gap-2 bg-brand-green hover:bg-brand-green-hover text-white text-xs font-black py-2.5 px-4 rounded-xl shadow-xs transition-transform active:scale-95"
-                          >
-                            <Calendar className="w-3.5 h-3.5" />
-                            <span>Book Consultation</span>
-                          </Link>
-
-                          <Link
-                            href={`/team#${doctor.id}`}
-                            className="w-full inline-flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 px-4 rounded-xl transition-colors bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60"
-                          >
-                            <span>View Full Profile</span>
-                            <span className="text-sm leading-none">→</span>
-                          </Link>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Left & Right Arrow Marks */}
-            {activeDoctors.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setMobileDoctorIndex((prev) => (prev - 1 + activeDoctors.length) % activeDoctors.length)}
-                  className="absolute top-[38%] -translate-y-1/2 -left-3 z-20 h-10 w-10 rounded-full bg-white/95 dark:bg-slate-900/95 text-brand-charcoal dark:text-white flex items-center justify-center shadow-xl border border-slate-200/80 dark:border-slate-700/80 hover:bg-brand-green hover:text-white transition-all active:scale-90 cursor-pointer"
-                  title="Previous Specialist"
-                  aria-label="Previous Specialist"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setMobileDoctorIndex((prev) => (prev + 1) % activeDoctors.length)}
-                  className="absolute top-[38%] -translate-y-1/2 -right-3 z-20 h-10 w-10 rounded-full bg-white/95 dark:bg-slate-900/95 text-brand-charcoal dark:text-white flex items-center justify-center shadow-xl border border-slate-200/80 dark:border-slate-700/80 hover:bg-brand-green hover:text-white transition-all active:scale-90 cursor-pointer"
-                  title="Next Specialist"
-                  aria-label="Next Specialist"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </>
-            )}
-
-            {/* Sliding Pagination Dots */}
-            {activeDoctors.length > 1 && (
-              <div className="flex items-center justify-center gap-2 pt-6">
-                {activeDoctors.map((_, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setMobileDoctorIndex(idx)}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === mobileDoctorIndex 
-                        ? "bg-brand-green w-7" 
-                        : "bg-slate-300 dark:bg-slate-700 w-2 hover:bg-slate-400"
-                    }`}
-                    aria-label={`Slide to specialist ${idx + 1}`}
-                  />
-                ))}
-              </div>
-            )}
           </div>
 
         </div>
