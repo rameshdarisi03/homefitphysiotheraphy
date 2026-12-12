@@ -12,6 +12,12 @@
   --color-brand-shadow-hover: var(--brand-shadow-hover);
   --color-brand-luminous: var(--brand-luminous);
 
+  /* HomeFit Physiotherapy Brand Colors (from logo & wordmark) */
+  --color-homefit-navy: #033d6e;
+  --color-homefit-navy-hover: #022d52;
+  --color-homefit-green: #61a615;
+  --color-homefit-green-hover: #4f8a0f;
+
   /* Midnight & Honey Wellness Palette (Dedicated for Patient Hub & Hero accents) */
   --color-midnight-teal: #062e36;
   --color-deep-teal: #21444d;

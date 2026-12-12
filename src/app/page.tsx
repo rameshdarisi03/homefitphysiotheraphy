@@ -951,32 +951,37 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
           <div className="max-w-2xl space-y-6 sm:space-y-8 text-center sm:text-left">
             
-            {/* Official Clinic Brand Identity Lockup (Smartphone & Desktop Optimized) */}
-            <div className="flex flex-row items-center justify-center sm:justify-start gap-2.5 sm:gap-6 animate-fade-in-up">
+            {/* Official HomeFit Brand Identity Lockup (Smartphone & Desktop Optimized) */}
+            <div className="flex flex-row items-center justify-center sm:justify-start gap-2.5 sm:gap-5 animate-fade-in-up">
               <img
-                src="/images/gait_physio_logo.png"
-                alt="Gait Physio Clinic Official Logo"
-                className="h-11 w-11 sm:h-18 sm:w-18 lg:h-24 lg:w-24 object-contain shrink-0 drop-shadow-md hover:scale-105 transition-transform duration-300"
+                src="/images/homefit_logo.png"
+                alt="HomeFit Physiotherapy Official Logo"
+                className="h-12 w-12 sm:h-18 sm:w-18 lg:h-22 lg:w-22 object-contain shrink-0 drop-shadow-md hover:scale-105 transition-transform duration-300"
               />
               <div className="min-w-0">
-                <h1 className="text-[23px] sm:text-4xl lg:text-[52px] xl:text-[58px] font-black tracking-tight leading-none text-brand-green dark:text-white whitespace-nowrap drop-shadow-2xs">
-                  Gait Physio Clinic
+                <h1
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                  className="text-[18px] sm:text-3xl lg:text-[40px] xl:text-[46px] font-bold tracking-tight leading-none whitespace-nowrap drop-shadow-2xs"
+                >
+                  <span className="text-homefit-navy dark:text-white">HOME</span>
+                  <span className="text-homefit-green">FIT</span>{" "}
+                  <span className="text-homefit-navy dark:text-white">PHYSIOTHERAPY</span>
                 </h1>
               </div>
             </div>
 
             {/* 3 Core Services (Crisp, High-Contrast Typography) */}
             <div className="pt-1 sm:pt-2 animate-fade-in-up" style={{ animationDelay: '250ms' }}>
-              <div className="flex items-center justify-center sm:justify-start gap-x-2.5 sm:gap-x-6 text-[13px] sm:text-xl lg:text-[26px] font-black text-slate-900 dark:text-slate-100 tracking-tight whitespace-nowrap">
-                <span className="hover:text-brand-green transition-colors">Neuro Rehab</span>
-                <span className="text-brand-green/70 dark:text-teal-400/70 font-black select-none">|</span>
-                <span className="hover:text-brand-green transition-colors">Ortho Rehab</span>
-                <span className="text-brand-green/70 dark:text-teal-400/70 font-black select-none">|</span>
-                <span className="hover:text-brand-green transition-colors">Sports Rehab</span>
+              <div className="flex items-center justify-center sm:justify-start gap-x-2.5 sm:gap-x-5 text-[12px] sm:text-lg lg:text-[22px] font-bold text-slate-900 dark:text-slate-100 tracking-tight whitespace-nowrap">
+                <span className="hover:text-homefit-green transition-colors">Home-Visit Physio</span>
+                <span className="text-homefit-green font-black select-none">|</span>
+                <span className="hover:text-homefit-green transition-colors">Ortho Rehab</span>
+                <span className="text-homefit-green font-black select-none">|</span>
+                <span className="hover:text-homefit-green transition-colors">Pain &amp; Manual Therapy</span>
               </div>
             </div>
 
-            {/* Action Buttons: "Our Services" FIRST, WhatsApp / Book SECOND */}
+            {/* Action Buttons: "Our Services" FIRST, Book SECOND */}
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-3.5 justify-center sm:justify-start pt-2 sm:pt-4 animate-fade-in-up" style={{ animationDelay: '500ms' }}>
               <Link
                 href="/#services"
@@ -988,7 +993,7 @@ export default function Home() {
                     window.history.pushState(null, "", "#services");
                   }
                 }}
-                className="inline-flex items-center justify-center rounded-full bg-brand-green hover:bg-brand-green-hover text-white px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
+                className="inline-flex items-center justify-center rounded-full bg-homefit-navy hover:bg-homefit-navy-hover text-white px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
               >
                 Our Services
                 <ArrowRight className="ml-2 h-4.5 w-4.5 sm:h-5 sm:w-5" />
@@ -997,12 +1002,12 @@ export default function Home() {
               {clinicConfig.enablePublicBooking !== false ? (
                 <Link
                   href="/book"
-                  className="inline-flex items-center justify-center rounded-full border-2 border-brand-green/80 text-brand-green hover:bg-brand-green/10 bg-white/85 backdrop-blur-md px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold transition-all active:scale-95 shadow-sm dark:bg-slate-900/90 dark:text-white dark:border-slate-700/80 hover:dark:border-slate-500 hover:dark:bg-slate-850"
+                  className="inline-flex items-center justify-center rounded-full border-2 border-homefit-green text-homefit-navy hover:bg-homefit-green hover:text-white bg-white/90 backdrop-blur-md px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold transition-all active:scale-95 shadow-sm dark:bg-slate-900/90 dark:text-white dark:border-homefit-green dark:hover:bg-homefit-green"
                 >
-                  Book Appointment
+                  Book Home Visit
                 </Link>
               ) : (
-                <a href="tel:+918971462949" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-green/80 text-brand-green hover:bg-brand-green/10 bg-white/85 backdrop-blur-md px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold transition-all active:scale-95 shadow-sm dark:bg-slate-900/90 dark:text-white dark:border-slate-700/80 hover:dark:border-slate-500 hover:dark:bg-slate-850"><Phone className="h-4.5 w-4.5 sm:h-5 sm:w-5" />Call Clinic</a>
+                <a href="tel:+918971462949" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-homefit-green text-homefit-navy hover:bg-homefit-green hover:text-white bg-white/90 backdrop-blur-md px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold transition-all active:scale-95 shadow-sm dark:bg-slate-900/90 dark:text-white dark:border-homefit-green"><Phone className="h-4.5 w-4.5 sm:h-5 sm:w-5" />Call Physio</a>
               )}
             </div>
 

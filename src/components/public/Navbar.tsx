@@ -190,12 +190,17 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 font-semibold group select-none shrink-0 mr-2 lg:mr-3 xl:mr-5">
           <img
-            src="/images/gait_physio_logo.png"
-            alt="Gait Physio Clinic Emblem Logo"
+            src="/images/homefit_logo.png"
+            alt="HomeFit Physiotherapy Logo"
             className="h-8 w-8 sm:h-9 sm:w-9 object-contain shrink-0 group-hover:scale-105 transition-transform duration-300 drop-shadow-2xs"
           />
-          <span className="text-sm sm:text-base lg:text-lg xl:text-xl font-black tracking-tight text-brand-green dark:text-white whitespace-nowrap group-hover:opacity-90 transition-opacity">
-            Gait Physio Clinic
+          <span
+            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            className="text-xs sm:text-sm lg:text-base xl:text-lg font-bold tracking-tight whitespace-nowrap group-hover:opacity-90 transition-opacity"
+          >
+            <span className="text-homefit-navy dark:text-white">HOME</span>
+            <span className="text-homefit-green">FIT</span>{" "}
+            <span className="text-homefit-navy dark:text-white">PHYSIOTHERAPY</span>
           </span>
         </Link>
 
