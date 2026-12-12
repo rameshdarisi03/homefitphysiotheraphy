@@ -29,6 +29,7 @@ service cloud.firestore {
         (request.auth.token.role != null && request.auth.token.role in ['admin', 'receptionist', 'staff', 'doctor', 'therapist']) ||
         userEmail() in [
           'souravroyphysio@gmail.com',
+          'rameshdarisi01@gmail.com',
           'rameshdarisi03@gmail.com'
         ]
       );

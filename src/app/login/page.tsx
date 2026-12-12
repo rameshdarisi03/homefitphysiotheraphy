@@ -287,15 +287,15 @@ export default function Login() {
     } catch (err: any) {
       console.warn("Login attempt failed. Checking bootstrap rules...", err.code);
 
-      // 3. Fallback Bootstrapping for Demo / Seed Accounts
+      // 3. Fallback Bootstrapping for HomeFit Physiotherapy Admin Accounts
       if (
-        (targetEmail === "admin@gaitphysio.com" && password === "admin123") ||
-        (targetEmail === "receptionist@gaitphysio.com" && password === "receptionist123")
+        (targetEmail === "souravroyphysio@gmail.com" && password === "def12345") ||
+        (targetEmail === "rameshdarisi01@gmail.com" && password === "def12345")
       ) {
         try {
-          const isDefaultAdmin = targetEmail === "admin@gaitphysio.com";
-          const defaultRole = isDefaultAdmin ? ("admin" as const) : ("receptionist" as const);
-          const defaultName = isDefaultAdmin ? "Administrator" : "Reception Desk";
+          const defaultRole = "admin" as const;
+          const defaultName =
+            targetEmail === "souravroyphysio@gmail.com" ? "Dr. Sourav" : "Ramesh Darisi";
 
           const cred = await createUserWithEmailAndPassword(auth, targetEmail, password);
           const userDocRef = doc(db, "users", cred.user.uid);
