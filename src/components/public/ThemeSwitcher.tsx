@@ -47,14 +47,14 @@ export const THEME_OPTIONS: ThemeOption[] = [
 ];
 
 export default function ThemeSwitcher() {
-  const [currentTheme, setCurrentTheme] = useState<ThemeKey>("teal");
+  const [currentTheme, setCurrentTheme] = useState<ThemeKey>("royal");
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Initialize theme from localStorage on mount
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const saved = (localStorage.getItem("gpc_public_theme") as ThemeKey) || "teal";
+      const saved = (localStorage.getItem("gpc_public_theme") as ThemeKey) || "royal";
       setCurrentTheme(saved);
       document.documentElement.setAttribute("data-theme", saved);
       syncMetaThemeColor(saved);

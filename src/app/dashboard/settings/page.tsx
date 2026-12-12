@@ -1019,7 +1019,7 @@ export default function DashboardSettings() {
         }
 
         // Load active website theme
-        const savedTheme = (localStorage.getItem("gpc_public_theme") as ThemeKey) || "teal";
+        const savedTheme = (localStorage.getItem("gpc_public_theme") as ThemeKey) || "royal";
         setCurrentTheme(savedTheme);
         setInitialTheme(savedTheme);
       } catch (err) {

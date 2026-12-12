@@ -248,12 +248,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="royal"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${signatureFont.variable} ${serifFont.variable} ${montserratFont.variable} h-full antialiased`}
     >
       <head>
         <link rel="manifest" href="/manifest-patient.json" />
-        <meta name="theme-color" id="meta-theme-color" content="#0e5e6f" />
+        <meta name="theme-color" id="meta-theme-color" content="#1a4b84" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -283,7 +284,7 @@ export default function RootLayout({
                   royal: { primary: '#1a4b84', dark: '#0a0f1d' },
                   office: { primary: '#0078d4', dark: '#0b1320' }
                 };
-                var savedTheme = localStorage.getItem('gpc_public_theme') || 'teal';
+                var savedTheme = localStorage.getItem('gpc_public_theme') || 'royal';
                 document.documentElement.setAttribute('data-theme', savedTheme);
 
                 var isDark = false;
