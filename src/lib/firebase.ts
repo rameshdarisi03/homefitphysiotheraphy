@@ -5,13 +5,13 @@ import { getStorage } from "firebase/storage";
 import { getAnalytics, isSupported } from "firebase/analytics";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCQr7HOAM0NnwWNew19VIs6L4rJ7VL0ML4",
-  authDomain: "gpc01-8d819.firebaseapp.com",
-  projectId: "gpc01-8d819",
-  storageBucket: "gpc01-8d819.firebasestorage.app",
-  messagingSenderId: "1077120656605",
-  appId: "1:1077120656605:web:8fc3bb1a96fb07ecffa734",
-  measurementId: "G-ZW685QGBR6"
+  apiKey: "AIzaSyBjEKFjyYaH9Vdm5CO87mbR0hYIRREUbow",
+  authDomain: "homefitphysiotheraphy.firebaseapp.com",
+  projectId: "homefitphysiotheraphy",
+  storageBucket: "homefitphysiotheraphy.firebasestorage.app",
+  messagingSenderId: "166071435511",
+  appId: "1:166071435511:web:3c1bfe5047b637488393f2",
+  measurementId: "G-1XE2FW7JRP"
 };
 
 // Initialize Firebase (safeguard for server-side rendering in Next.js)

@@ -10,7 +10,7 @@
  * 6. Click "Deploy". Done!
  */
 
-const SECRET_TOKEN = "gpc_clinical_serenity_secret_2026";
+const SECRET_TOKEN = "homefit_physio_drive_secret_2026";
 
 function doPost(e) {
   try {

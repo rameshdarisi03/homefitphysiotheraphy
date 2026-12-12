@@ -40,8 +40,8 @@ export async function GET(req: NextRequest) {
     }
 
     const token = process.env.WHATSAPP_ACCESS_TOKEN?.trim().replace(/^["']|["']$/g, "");
-    const wabaId = process.env.WHATSAPP_BUSINESS_ACCOUNT_ID || "1139209992097469";
-    const phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID || "1347657255099510";
+    const wabaId = process.env.WHATSAPP_BUSINESS_ACCOUNT_ID || "";
+    const phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID || "";
 
     if (!token) {
       return NextResponse.json(

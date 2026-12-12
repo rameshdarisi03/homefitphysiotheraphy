@@ -34,9 +34,9 @@ export interface SendEmailResult {
  */
 export async function sendEmail(options: SendEmailOptions): Promise<SendEmailResult> {
   const apiKey = process.env.BREVO_API_KEY;
-  const senderEmail = process.env.BREVO_SENDER_EMAIL || "appointments@gaitphysioclinic.com";
-  const senderName = process.env.BREVO_SENDER_NAME || "Gait Physio Clinic";
-  const defaultReplyTo = process.env.BREVO_REPLY_TO || "gaitphysiorehab@gmail.com";
+  const senderEmail = process.env.BREVO_SENDER_EMAIL || "souravroyphysio@gmail.com";
+  const senderName = process.env.BREVO_SENDER_NAME || "HomeFit Physiotherapy";
+  const defaultReplyTo = process.env.BREVO_REPLY_TO || "souravroyphysio@gmail.com";
 
   if (!apiKey) {
     console.warn("[Email Engine] BREVO_API_KEY is not defined. Email dispatch simulated.");

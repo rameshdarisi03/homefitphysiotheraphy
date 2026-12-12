@@ -160,9 +160,9 @@ export default function DashboardStaff() {
 
     const emailClean = formData.email.trim().toLowerCase();
     const firebaseConfig = {
-      apiKey: "AIzaSyCQr7HOAM0NnwWNew19VIs6L4rJ7VL0ML4",
-      authDomain: "gpc01-8d819.firebaseapp.com",
-      projectId: "gpc01-8d819",
+      apiKey: "AIzaSyBjEKFjyYaH9Vdm5CO87mbR0hYIRREUbow",
+      authDomain: "homefitphysiotheraphy.firebaseapp.com",
+      projectId: "homefitphysiotheraphy",
     };
 
     const tempAppName = `TempStaffApp_${Date.now()}`;
