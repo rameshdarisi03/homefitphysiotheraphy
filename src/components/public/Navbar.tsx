@@ -3,7 +3,13 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, Moon, Sun, MessageSquare, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, Moon, Sun, ChevronDown } from "lucide-react";
+
+const WhatsAppIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-10-9.969-10zm5.813 14.125c-.25.703-1.438 1.344-2 1.438-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391s.406 0 .578.016c.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.25.688-.156.281.094 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z" />
+  </svg>
+);
 import { FEATURES } from "@/lib/features";
 import { getClinicConfig, ClinicConfig, DEFAULT_CLINIC_CONFIG } from "@/lib/db";
 import { syncMetaThemeColor } from "@/lib/themeHelper";
@@ -299,12 +305,12 @@ export default function Navbar() {
           {clinicConfig.enablePublicBooking !== false ? (
             <>
               <a
-                href={`tel:${getPrimaryDialNumber(clinicConfig.phone)}`}
+                href="tel:+916002917410"
                 className="hidden sm:flex items-center gap-1.5 text-xs xl:text-sm font-bold text-slate-700 hover:text-brand-green dark:text-slate-200 dark:hover:text-brand-green/85 transition-colors p-1.5 xl:px-2.5 xl:py-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-850 shrink-0"
-                title={`Call Clinic: ${clinicConfig.phone || "+91 89044 56243"}`}
+                title="Call: +91 60029 17410"
               >
                 <Phone className="h-3.5 w-3.5 xl:h-4 xl:w-4 text-brand-green shrink-0" />
-                <span className="hidden xl:inline whitespace-nowrap">Call Clinic</span>
+                <span className="hidden xl:inline whitespace-nowrap">Call Physio</span>
               </a>
 
               <Link
@@ -317,45 +323,46 @@ export default function Navbar() {
           ) : (
             <div className="hidden sm:flex items-center gap-1.5 lg:gap-2 shrink-0">
               <a 
-                href="tel:+918971462949" 
+                href="tel:+916002917410" 
                 className="inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-green px-3 py-1.5 xl:px-4.5 xl:py-2 text-xs xl:text-sm font-bold text-white shadow-xs hover:bg-brand-green-hover transition-all active:scale-95 whitespace-nowrap shrink-0" 
-                title="Call Clinic: +91 89714 62949"
+                title="Call: +91 60029 17410"
               >
                 <Phone className="h-3.5 w-3.5 xl:h-4 xl:w-4 shrink-0" />
-                <span className="hidden xl:inline">Call Clinic</span>
+                <span className="hidden xl:inline">Call Physio</span>
                 <span className="xl:hidden">Call</span>
               </a>
               <a
-                href={`https://wa.me/918971462949?text=${encodeURIComponent("Hello Gait Physio Clinic, I would like to inquire about booking an appointment.")}`}
+                href={`https://wa.me/916002917410?text=${encodeURIComponent("Hello HomeFit Physiotherapy, I would like to inquire about booking a home visit.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-green px-3 py-1.5 xl:px-4.5 xl:py-2 text-xs xl:text-sm font-bold text-white shadow-xs hover:bg-brand-green-hover transition-all active:scale-95 whitespace-nowrap shrink-0"
-                title="WhatsApp Us: +91 89714 62949"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] px-3 py-1.5 xl:px-4.5 xl:py-2 text-xs xl:text-sm font-bold text-white shadow-xs transition-all active:scale-95 whitespace-nowrap shrink-0"
+                title="WhatsApp Us: +91 60029 17410"
               >
-                <MessageSquare className="h-3.5 w-3.5 xl:h-4 xl:w-4 shrink-0" />
-                <span className="hidden xl:inline">WhatsApp Us</span>
+                <WhatsAppIcon className="h-3.5 w-3.5 xl:h-4 xl:w-4 shrink-0" />
+                <span className="hidden xl:inline">WhatsApp</span>
                 <span className="xl:hidden">WhatsApp</span>
               </a>
             </div>
           )}
           
-          {/* Mobile Icon Buttons: Call Clinic + WhatsApp Us (< sm) */}
+          {/* Mobile Icon Buttons: Call + WhatsApp (< sm) */}
           <div className="sm:hidden flex items-center gap-1.5">
             <a
-              href="tel:+918971462949"
+              href="tel:+916002917410"
               className="flex items-center justify-center h-9 w-9 rounded-full border border-slate-200 dark:border-slate-800 text-brand-green dark:text-teal-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors"
-              title="Call Clinic: +91 89714 62949"
+              title="Call: +91 60029 17410"
             >
               <Phone className="h-4 w-4" />
             </a>
             <a
-              href={`https://wa.me/918971462949?text=${encodeURIComponent("Hello Gait Physio Clinic, I would like to inquire about booking an appointment.")}`}
+              href={`https://wa.me/916002917410?text=${encodeURIComponent("Hello HomeFit Physiotherapy, I would like to inquire about booking a home visit.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center h-9 w-9 rounded-full border border-slate-200 dark:border-slate-800 text-brand-green dark:text-teal-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors"
-              title="WhatsApp Us: +91 89714 62949"
+              className="flex items-center justify-center h-9 w-9 rounded-full border border-slate-200 dark:border-slate-800 text-[#25D366] hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors"
+              title="WhatsApp Us: +91 60029 17410"
+              aria-label="WhatsApp HomeFit Physiotherapy"
             >
-              <MessageSquare className="h-4 w-4" />
+              <WhatsAppIcon className="h-4.5 w-4.5" />
             </a>
           </div>
 
@@ -421,13 +428,13 @@ export default function Navbar() {
               </Link>
             ) : (
               <div className="flex flex-col gap-2 pt-1">
-                <a href="tel:+918971462949" onClick={() => setIsOpen(false)} className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-green py-3 text-center text-sm font-bold text-white hover:bg-brand-green-hover transition-colors shadow-xs">
+                <a href="tel:+916002917410" onClick={() => setIsOpen(false)} className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-green py-3 text-center text-sm font-bold text-white hover:bg-brand-green-hover transition-colors shadow-xs">
                   <Phone className="h-4 w-4" />
-                  Call Clinic (+91 89714 62949)
+                  Call (+91 60029 17410)
                 </a>
-                <a href={`https://wa.me/918971462949?text=${encodeURIComponent("Hello Gait Physio Clinic, I would like to inquire about booking an appointment.")}`} target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)} className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-green py-3 text-center text-sm font-bold text-white hover:bg-brand-green-hover transition-colors shadow-xs">
-                  <MessageSquare className="h-4 w-4" />
-                  WhatsApp Us (+91 89714 62949)
+                <a href={`https://wa.me/916002917410?text=${encodeURIComponent("Hello HomeFit Physiotherapy, I would like to inquire about booking a home visit.")}`} target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)} className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-center text-sm font-bold text-white hover:bg-[#1ebe5d] transition-colors shadow-xs">
+                  <WhatsAppIcon className="h-4 w-4" />
+                  WhatsApp (+91 60029 17410)
                 </a>
               </div>
             )}

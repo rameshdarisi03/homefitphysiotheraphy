@@ -1009,34 +1009,56 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Action Buttons: "Our Services" FIRST, Book SECOND */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-3.5 justify-center sm:justify-start pt-2 sm:pt-4 animate-fade-in-up" style={{ animationDelay: '500ms' }}>
-              <Link
-                href="/#services"
-                onClick={(e) => {
-                  e.preventDefault();
-                  const el = document.getElementById("services");
-                  if (el) {
-                    el.scrollIntoView({ behavior: "smooth", block: "start" });
-                    window.history.pushState(null, "", "#services");
-                  }
-                }}
-                className="inline-flex items-center justify-center rounded-full bg-homefit-navy hover:bg-homefit-navy-hover text-white px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
-              >
-                Our Services
-                <ArrowRight className="ml-2 h-4.5 w-4.5 sm:h-5 sm:w-5" />
-              </Link>
-
+            {/* Action Buttons: Row 1 = Book Appointment, Row 2 = Our Services + Our Locations side by side */}
+            <div className="flex flex-col gap-3 pt-2 sm:pt-4 animate-fade-in-up w-full max-w-lg mx-auto sm:mx-0" style={{ animationDelay: '500ms' }}>
               {clinicConfig.enablePublicBooking !== false ? (
                 <Link
                   href="/book"
-                  className="inline-flex items-center justify-center rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] text-white px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold shadow-lg hover:scale-105 active:scale-95 transition-all duration-200"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] text-white px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold shadow-lg hover:scale-[1.02] active:scale-95 transition-all duration-200"
                 >
+                  <CalendarCheck className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
                   Book Appointment
                 </Link>
               ) : (
-                <a href="tel:+918971462949" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-homefit-green text-homefit-navy hover:bg-homefit-green hover:text-white bg-white/90 backdrop-blur-md px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold transition-all active:scale-95 shadow-sm dark:bg-slate-900/90 dark:text-white dark:border-homefit-green"><Phone className="h-4.5 w-4.5 sm:h-5 sm:w-5" />Call Physio</a>
+                <a href="tel:+916002917410" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] text-white px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold shadow-lg hover:scale-[1.02] active:scale-95 transition-all duration-200">
+                  <Phone className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
+                  Call Physio
+                </a>
               )}
+
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+                <Link
+                  href="/#services"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    const el = document.getElementById("services");
+                    if (el) {
+                      el.scrollIntoView({ behavior: "smooth", block: "start" });
+                      window.history.pushState(null, "", "#services");
+                    }
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-homefit-navy hover:bg-homefit-navy-hover text-white px-4 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold shadow-md hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer whitespace-nowrap"
+                >
+                  <span>Our Services</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </Link>
+
+                <Link
+                  href="/#locations"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    const el = document.getElementById("locations");
+                    if (el) {
+                      el.scrollIntoView({ behavior: "smooth", block: "start" });
+                      window.history.pushState(null, "", "#locations");
+                    }
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-homefit-navy/85 bg-white/90 hover:bg-homefit-navy hover:text-white text-homefit-navy px-4 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold shadow-sm hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer whitespace-nowrap backdrop-blur-md dark:bg-slate-900/90 dark:text-white dark:border-slate-700 dark:hover:bg-homefit-navy"
+                >
+                  <MapPin className="h-4 w-4 shrink-0" />
+                  <span>Our Locations</span>
+                </Link>
+              </div>
             </div>
 
             {/* 2 Side-by-Side Review Gateway Buttons (Always 50/50 on Mobile & Desktop) */}
