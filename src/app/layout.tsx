@@ -231,12 +231,6 @@ const clinicStructuredData = {
         },
         {
           "@type": "SiteNavigationElement",
-          name: "Frequently Asked Questions",
-          description: "Common questions about physical therapy, gait analysis, and insurance",
-          url: "https://gaitphysioclinic.com/faq"
-        },
-        {
-          "@type": "SiteNavigationElement",
           name: "Locate Us",
           description: "Clinic address near Hope Farm Signal Whitefield, map directions, and timings",
           url: "https://gaitphysioclinic.com/locate-us"

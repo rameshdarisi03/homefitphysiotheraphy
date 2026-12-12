@@ -104,16 +104,12 @@ export default function Navbar() {
     { name: "Services", href: "/#services", sectionId: "services" },
     { name: "Team", href: "/#team", sectionId: "team" },
     { name: "Stories", href: "/#stories", sectionId: "stories" },
-    { name: "Articles", href: "/#articles", sectionId: "articles" },
     { name: "Locate Us", href: "/#locate-us", sectionId: "locate-us" },
     ...(FEATURES.enablePatientHub ? [{ name: "Patient Hub", href: "/#patient-hub", sectionId: "patient-hub" }] : [])
   ];
 
   // Secondary links shown inline on xl, but grouped under "More" on lg (1024-1279px) to prevent stacking
-  const secondaryNavLinks: NavItem[] = [
-    { name: "Gallery", href: "/#gallery", sectionId: "gallery" },
-    { name: "FAQ", href: "/#faq", sectionId: "faq" },
-  ];
+  const secondaryNavLinks: NavItem[] = [];
 
   // Complete list for mobile drawer
   const allMobileNavLinks: NavItem[] = [
@@ -121,9 +117,6 @@ export default function Navbar() {
     { name: "Services", href: "/#services", sectionId: "services" },
     { name: "Team", href: "/#team", sectionId: "team" },
     { name: "Stories", href: "/#stories", sectionId: "stories" },
-    { name: "Gallery", href: "/#gallery", sectionId: "gallery" },
-    { name: "Articles", href: "/#articles", sectionId: "articles" },
-    { name: "FAQ", href: "/#faq", sectionId: "faq" },
     { name: "Locate Us", href: "/#locate-us", sectionId: "locate-us" },
     ...(FEATURES.enablePatientHub ? [{ name: "Patient Hub", href: "/#patient-hub", sectionId: "patient-hub" }] : [])
   ];
@@ -134,7 +127,7 @@ export default function Navbar() {
       return;
     }
 
-    const sectionIds = ["services", "team", "stories", "gallery", "articles", "patient-hub", "faq", "locate-us"];
+    const sectionIds = ["services", "team", "stories", "patient-hub", "locate-us"];
     const handleScroll = () => {
       const scrollPos = window.scrollY + 140;
       let currentSection = "";

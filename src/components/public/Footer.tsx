@@ -18,9 +18,6 @@ export default function Footer() {
   const footerLinks = [
     { name: "Services Directory", href: "/services" },
     { name: "Our Specialists", href: "/team" },
-    { name: "Clinic Gallery", href: "/gallery" },
-    { name: "Health Articles", href: "/articles" },
-    { name: "Patient FAQs", href: "/faq" },
     { name: "Locate Us (Directions)", href: "/locate-us" },
   ];
 
