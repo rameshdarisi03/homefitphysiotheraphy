@@ -104,7 +104,7 @@ export default function Navbar() {
     { name: "Services", href: "/#services", sectionId: "services" },
     { name: "Team", href: "/#team", sectionId: "team" },
     { name: "Stories", href: "/#stories", sectionId: "stories" },
-    { name: "Locate Us", href: "/#locate-us", sectionId: "locate-us" },
+    { name: "Locations", href: "/#locations", sectionId: "locations" },
     ...(FEATURES.enablePatientHub ? [{ name: "Patient Hub", href: "/#patient-hub", sectionId: "patient-hub" }] : [])
   ];
 
@@ -117,7 +117,7 @@ export default function Navbar() {
     { name: "Services", href: "/#services", sectionId: "services" },
     { name: "Team", href: "/#team", sectionId: "team" },
     { name: "Stories", href: "/#stories", sectionId: "stories" },
-    { name: "Locate Us", href: "/#locate-us", sectionId: "locate-us" },
+    { name: "Locations", href: "/#locations", sectionId: "locations" },
     ...(FEATURES.enablePatientHub ? [{ name: "Patient Hub", href: "/#patient-hub", sectionId: "patient-hub" }] : [])
   ];
 
@@ -127,7 +127,7 @@ export default function Navbar() {
       return;
     }
 
-    const sectionIds = ["services", "team", "stories", "patient-hub", "locate-us"];
+    const sectionIds = ["services", "team", "stories", "patient-hub", "locations"];
     const handleScroll = () => {
       const scrollPos = window.scrollY + 140;
       let currentSection = "";

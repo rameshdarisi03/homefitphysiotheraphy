@@ -207,10 +207,46 @@ export default function Home() {
     },
   ];
 
-  const [faqOpenIndex, setFaqOpenIndex] = useState<number | null>(null);
-  const toggleFAQ = (index: number) => {
-    setFaqOpenIndex(faqOpenIndex === index ? null : index);
-  };
+  const SERVICEABLE_LOCATIONS = [
+    {
+      name: "Whitefield",
+      landmarks: "Whitefield Main Rd, Prasanth Extension & nearby gated communities",
+      timing: "Morning & Evening Home Visits",
+    },
+    {
+      name: "Varthur",
+      landmarks: "Varthur Kodi, Balagere Rd & surrounding residential layouts",
+      timing: "Morning & Evening Home Visits",
+    },
+    {
+      name: "Channasandra",
+      landmarks: "Channasandra Main Rd, Kadugodi border & nearby apartments",
+      timing: "Morning & Evening Home Visits",
+    },
+    {
+      name: "Nagondanahalli",
+      landmarks: "Nagondanahalli, Immadihalli & nearby residential pockets",
+      timing: "Morning & Evening Home Visits",
+    },
+    {
+      name: "Hope Farm Circle",
+      landmarks: "Hope Farm Signal, Pattandur Agrahara & adjacent enclaves",
+      timing: "Morning & Evening Home Visits",
+    },
+    {
+      name: "ITPL",
+      landmarks: "ITPL Main Rd, tech-park corridor & nearby residential towers",
+      timing: "Morning & Evening Home Visits",
+    },
+    {
+      name: "Hoodi",
+      landmarks: "Hoodi Circle, Graphites India Rd & Metro corridor",
+      timing: "Morning & Evening Home Visits",
+    },
+  ];
+  const [selectedLocation, setSelectedLocation] = useState(SERVICEABLE_LOCATIONS[0].name);
+  const activeLocation =
+    SERVICEABLE_LOCATIONS.find((loc) => loc.name === selectedLocation) || SERVICEABLE_LOCATIONS[0];
 
   // Integrated Clinic Config data
   const [clinicConfig, setClinicConfig] = useState<ClinicConfig>(DEFAULT_CLINIC_CONFIG);
@@ -952,13 +988,13 @@ export default function Home() {
           <div className="max-w-2xl space-y-6 sm:space-y-8 text-center sm:text-left">
             
             {/* Official HomeFit Brand Identity Lockup (Smartphone & Desktop Optimized) */}
-            <div className="flex flex-row items-center justify-center sm:justify-start gap-2.5 sm:gap-5 animate-fade-in-up">
+            <div className="flex flex-col sm:flex-row items-center sm:items-center justify-center sm:justify-start gap-3 sm:gap-5 animate-fade-in-up">
               <img
                 src="/images/homefit_logo.png"
                 alt="HomeFit Physiotherapy Official Logo"
-                className="h-12 w-12 sm:h-18 sm:w-18 lg:h-22 lg:w-22 object-contain shrink-0 drop-shadow-md hover:scale-105 transition-transform duration-300"
+                className="h-14 w-14 sm:h-18 sm:w-18 lg:h-22 lg:w-22 object-contain shrink-0 drop-shadow-md hover:scale-105 transition-transform duration-300"
               />
-              <div className="min-w-0">
+              <div className="min-w-0 space-y-1.5">
                 <h1
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                   className="text-[18px] sm:text-3xl lg:text-[40px] xl:text-[46px] font-bold tracking-tight leading-none whitespace-nowrap drop-shadow-2xs"
@@ -967,14 +1003,10 @@ export default function Home() {
                   <span className="text-homefit-green">FIT</span>{" "}
                   <span className="text-homefit-navy dark:text-white">PHYSIOTHERAPY</span>
                 </h1>
+                <p className="text-sm sm:text-lg lg:text-xl font-semibold text-slate-700 dark:text-slate-200 tracking-tight">
+                  Expert Physiotherapy. Comfort of Home.
+                </p>
               </div>
-            </div>
-
-            {/* Tagline (Crisp, High-Contrast Typography) */}
-            <div className="pt-1 sm:pt-2 animate-fade-in-up" style={{ animationDelay: '250ms' }}>
-              <p className="text-base sm:text-xl lg:text-[24px] font-bold text-slate-800 dark:text-slate-100 tracking-tight">
-                Expert Physiotherapy. Comfort of Home.
-              </p>
             </div>
 
             {/* Action Buttons: "Our Services" FIRST, Book SECOND */}
@@ -1059,38 +1091,6 @@ export default function Home() {
                 </div>
               </a>
 
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Trust Stats: Triggers rolling number animations */}
-      <section className="bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800 py-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div className="space-y-2 reveal-on-scroll">
-              <h3 className="text-3xl font-black text-brand-green dark:text-brand-luminous">
-                <ScrollTriggeredCounter value={10000} suffix="+" />
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-300 uppercase tracking-wider font-bold">Patients Recovered</p>
-            </div>
-            <div className="space-y-2 reveal-on-scroll delay-100">
-              <h3 className="text-3xl font-black text-brand-green dark:text-brand-luminous">
-                <ScrollTriggeredCounter value={15} suffix="+" />
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-300 uppercase tracking-wider font-bold">Years Experience</p>
-            </div>
-            <div className="space-y-2 reveal-on-scroll delay-200">
-              <h3 className="text-3xl font-black text-brand-green dark:text-brand-luminous">
-                <ScrollTriggeredCounter value={99} suffix="%" />
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-300 uppercase tracking-wider font-bold">Patient Satisfaction</p>
-            </div>
-            <div className="space-y-2 reveal-on-scroll delay-300">
-              <h3 className="text-3xl font-black text-brand-green dark:text-brand-luminous">
-                <ScrollTriggeredCounter value={30} suffix="+" />
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-300 uppercase tracking-wider font-bold">Diagnostic Tests</p>
             </div>
           </div>
         </div>
@@ -2396,136 +2396,139 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Locate Us Section */}
-      <section id="locate-us" className="py-20 bg-brand-bg dark:bg-slate-950">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
-          
-          <div className="text-center max-w-3xl mx-auto space-y-4 reveal-on-scroll">
-            <span className="text-[10px] font-black uppercase tracking-widest text-brand-green dark:text-brand-luminous bg-brand-green/10 dark:bg-brand-luminous/15 px-3 py-1.5 rounded-full">
-              Find Our Clinic
+      {/* Serviceable Locations Section */}
+      <section id="locations" className="py-20 bg-brand-bg dark:bg-slate-950 scroll-mt-16 sm:scroll-mt-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+
+          <div className="text-center max-w-2xl mx-auto space-y-3 reveal-on-scroll">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-homefit-green bg-homefit-green/10 px-3 py-1 rounded-full">
+              <Navigation className="h-3.5 w-3.5" />
+              Doorstep Coverage
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-brand-charcoal dark:text-white">
-              Locate Us
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-homefit-navy dark:text-white">
+              Serviceable Locations
             </h2>
-            <p className="text-base text-slate-655 dark:text-slate-400">
-              Get directions, contact details, operating hours, and maps location to reach Gait Physio Clinic.
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+              Skip the traffic — we bring 1-on-1 physiotherapy and portable rehab equipment directly to your home across East Bengaluru.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            
-            {/* Left side: Clinic Details */}
-            <div className="lg:col-span-5 space-y-8 reveal-on-scroll">
-              <div className="space-y-4">
-                <h2 className="text-2xl font-black text-brand-charcoal dark:text-white">Get In Touch</h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold leading-relaxed">
-                  Feel free to contact us with any booking questions, corporate tie-ups, or follow-ups. Our reception is available to assist you during business hours.
-                </p>
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-              <div className="space-y-6">
-                {/* Address */}
-                <div className="flex gap-4">
-                  <div className="h-10 w-10 rounded-xl bg-brand-sand/80 dark:bg-brand-green/20 ring-4 ring-brand-sand/30 flex items-center justify-center text-brand-green shrink-0">
-                    <MapPin className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-black text-brand-charcoal dark:text-white text-sm">Clinic Location</h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-455 leading-relaxed mt-1 font-semibold">
-                      {clinicConfig.address || DEFAULT_CLINIC_CONFIG.address}
-                    </p>
-                    {clinicConfig.landmark && (
-                      <p className="text-xs font-black text-brand-green dark:text-teal-400 mt-1">
-                        Landmark: {clinicConfig.landmark}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                {/* Phone */}
-                <div className="flex gap-4">
-                  <div className="h-10 w-10 rounded-xl bg-brand-sand/80 dark:bg-brand-green/20 ring-4 ring-brand-sand/30 flex items-center justify-center text-brand-green shrink-0">
-                    <Phone className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-black text-brand-charcoal dark:text-white text-sm">Phone Number</h4>
-                    <a
-                      href={`tel:${getPrimaryDialNumber(clinicConfig.phone || DEFAULT_CLINIC_CONFIG.phone)}`}
-                      className="text-xs text-slate-500 hover:text-brand-green dark:text-slate-400 dark:hover:text-brand-green transition-colors mt-1 block font-semibold"
-                    >
-                      {clinicConfig.phone || DEFAULT_CLINIC_CONFIG.phone}
-                    </a>
-                  </div>
-                </div>
-
-                {/* Email */}
-                <div className="flex gap-4">
-                  <div className="h-10 w-10 rounded-xl bg-brand-sand/80 dark:bg-brand-green/20 ring-4 ring-brand-sand/30 flex items-center justify-center text-brand-green shrink-0">
-                    <Mail className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-black text-brand-charcoal dark:text-white text-sm">Email Address</h4>
-                    <a
-                      href={`mailto:${clinicConfig.email || DEFAULT_CLINIC_CONFIG.email}`}
-                      className="text-xs text-slate-500 hover:text-brand-green dark:text-slate-400 dark:hover:text-brand-green transition-colors mt-1 block font-semibold"
-                    >
-                      {clinicConfig.email || DEFAULT_CLINIC_CONFIG.email}
-                    </a>
-                  </div>
-                </div>
-
-                {/* Hours */}
-                <div className="flex gap-4">
-                  <div className="h-10 w-10 rounded-xl bg-brand-sand/80 dark:bg-brand-green/20 ring-4 ring-brand-sand/30 flex items-center justify-center text-brand-green shrink-0">
-                    <Clock className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-black text-brand-charcoal dark:text-white text-sm">Working Hours</h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-450 leading-relaxed mt-1 font-semibold whitespace-pre-line">
-                      {clinicConfig.operationalHoursText || DEFAULT_CLINIC_CONFIG.operationalHoursText}
-                    </p>
-                  </div>
-                </div>
-              </div>
+            {/* Left: Interactive Area Selector (7 Localities) */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 reveal-on-scroll">
+              {SERVICEABLE_LOCATIONS.map((loc) => {
+                const isSelected = loc.name === selectedLocation;
+                return (
+                  <button
+                    key={loc.name}
+                    type="button"
+                    onClick={() => setSelectedLocation(loc.name)}
+                    className={`flex min-h-[60px] items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all cursor-pointer ${
+                      isSelected
+                        ? "border-homefit-navy bg-homefit-navy text-white shadow-md dark:border-homefit-green dark:bg-homefit-navy"
+                        : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-homefit-green/60 hover:bg-slate-50 dark:hover:bg-slate-800/70"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                          isSelected
+                            ? "bg-homefit-green text-white"
+                            : "bg-homefit-navy/8 text-homefit-navy dark:bg-slate-800 dark:text-homefit-green"
+                        }`}
+                      >
+                        <MapPin className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-bold text-sm sm:text-base truncate">
+                          {loc.name}
+                        </p>
+                        <p
+                          className={`text-[11px] truncate ${
+                            isSelected ? "text-slate-200" : "text-slate-500 dark:text-slate-400"
+                          }`}
+                        >
+                          Home Visits Available
+                        </p>
+                      </div>
+                    </div>
+                    <ChevronRight
+                      className={`h-4 w-4 shrink-0 ${
+                        isSelected ? "text-homefit-green" : "text-slate-400"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Right side: Dynamic Map Frame */}
-            <div className="lg:col-span-7 flex flex-col gap-6 w-full reveal-on-scroll">
-              <div className="h-[450px] w-full rounded-3xl border border-slate-250/85 dark:border-slate-800 bg-white dark:bg-slate-955 relative overflow-hidden shadow-[0_6px_25px_-6px_var(--brand-shadow)]">
-                {clinicConfig.googleMapsEmbed ? (
-                  <iframe
-                    src={clinicConfig.googleMapsEmbed}
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen={true}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="absolute inset-0 w-full h-full"
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-slate-50/50 dark:bg-slate-900">
-                    <div className="h-16 w-16 rounded-full bg-brand-sand/85 dark:bg-brand-green/20 ring-4 ring-brand-sand/30 flex items-center justify-center text-brand-green shrink-0 animate-bounce mb-4">
-                      <MapPin className="h-8 w-8" />
-                    </div>
-                    <h3 className="font-black text-brand-charcoal dark:text-white">Gait Physio Clinic Bangalore</h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-450 max-w-sm font-semibold mt-1">
-                      Map configuration is incomplete. Update maps embed details in settings config.
-                    </p>
-                  </div>
-                )}
+            {/* Right: Selected Locality Dispatch Card */}
+            <div className="lg:col-span-5 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-6 reveal-on-scroll">
+              <div className="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
+                <div className="space-y-1">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-homefit-green">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    Active Home-Visit Zone
+                  </span>
+                  <h3 className="text-2xl font-black text-homefit-navy dark:text-white">
+                    {activeLocation.name}
+                  </h3>
+                </div>
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-homefit-green/12 text-homefit-green">
+                  <Navigation className="h-5 w-5" />
+                </div>
               </div>
 
-              <div className="flex justify-center">
-                <a
-                  href={clinicConfig.googleMapsLink || DEFAULT_CLINIC_CONFIG.googleMapsLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-brand-green hover:bg-brand-green-hover text-white px-7 py-3.5 text-xs font-black shadow-md hover:scale-105 active:scale-95 transition-all"
+              <div className="space-y-4 text-sm">
+                <div className="flex items-start gap-3">
+                  <MapPin className="h-4 w-4 text-homefit-navy dark:text-homefit-green mt-0.5 shrink-0" />
+                  <div>
+                    <p className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wide">
+                      Coverage Around {activeLocation.name}
+                    </p>
+                    <p className="text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">
+                      {activeLocation.landmarks}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Clock className="h-4 w-4 text-homefit-navy dark:text-homefit-green mt-0.5 shrink-0" />
+                  <div>
+                    <p className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wide">
+                      Visit Timings
+                    </p>
+                    <p className="text-slate-600 dark:text-slate-300 mt-0.5">
+                      {activeLocation.timing}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Mail className="h-4 w-4 text-homefit-navy dark:text-homefit-green mt-0.5 shrink-0" />
+                  <div>
+                    <p className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wide">
+                      Direct Inquiries
+                    </p>
+                    <a
+                      href="mailto:souravroyphysio@gmail.com"
+                      className="text-slate-600 dark:text-slate-300 hover:text-homefit-green transition-colors mt-0.5 block"
+                    >
+                      souravroyphysio@gmail.com
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <Link
+                  href={`/book?area=${encodeURIComponent(activeLocation.name)}`}
+                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-md transition-colors"
                 >
-                  <Navigation className="h-4 w-4" />
-                  Open in Google Maps
-                </a>
+                  <CalendarCheck className="h-4.5 w-4.5" />
+                  Book Home Visit in {activeLocation.name}
+                </Link>
               </div>
             </div>
 
