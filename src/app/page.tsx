@@ -1002,9 +1002,9 @@ export default function Home() {
               {clinicConfig.enablePublicBooking !== false ? (
                 <Link
                   href="/book"
-                  className="inline-flex items-center justify-center rounded-full border-2 border-homefit-green text-homefit-navy hover:bg-homefit-green hover:text-white bg-white/90 backdrop-blur-md px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold transition-all active:scale-95 shadow-sm dark:bg-slate-900/90 dark:text-white dark:border-homefit-green dark:hover:bg-homefit-green"
+                  className="inline-flex items-center justify-center rounded-full bg-homefit-green hover:bg-homefit-green-hover text-white px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold shadow-lg hover:scale-105 active:scale-95 transition-all duration-200"
                 >
-                  Book Home Visit
+                  Book Appointment
                 </Link>
               ) : (
                 <a href="tel:+918971462949" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-homefit-green text-homefit-navy hover:bg-homefit-green hover:text-white bg-white/90 backdrop-blur-md px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold transition-all active:scale-95 shadow-sm dark:bg-slate-900/90 dark:text-white dark:border-homefit-green"><Phone className="h-4.5 w-4.5 sm:h-5 sm:w-5" />Call Physio</a>
