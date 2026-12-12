@@ -970,15 +970,11 @@ export default function Home() {
               </div>
             </div>
 
-            {/* 3 Core Services (Crisp, High-Contrast Typography) */}
+            {/* Tagline (Crisp, High-Contrast Typography) */}
             <div className="pt-1 sm:pt-2 animate-fade-in-up" style={{ animationDelay: '250ms' }}>
-              <div className="flex items-center justify-center sm:justify-start gap-x-2.5 sm:gap-x-5 text-[12px] sm:text-lg lg:text-[22px] font-bold text-slate-900 dark:text-slate-100 tracking-tight whitespace-nowrap">
-                <span className="hover:text-homefit-green transition-colors">Home-Visit Physio</span>
-                <span className="text-homefit-green font-black select-none">|</span>
-                <span className="hover:text-homefit-green transition-colors">Ortho Rehab</span>
-                <span className="text-homefit-green font-black select-none">|</span>
-                <span className="hover:text-homefit-green transition-colors">Pain &amp; Manual Therapy</span>
-              </div>
+              <p className="text-base sm:text-xl lg:text-[24px] font-bold text-slate-800 dark:text-slate-100 tracking-tight">
+                Expert Physiotherapy. Comfort of Home.
+              </p>
             </div>
 
             {/* Action Buttons: "Our Services" FIRST, Book SECOND */}
@@ -1002,7 +998,7 @@ export default function Home() {
               {clinicConfig.enablePublicBooking !== false ? (
                 <Link
                   href="/book"
-                  className="inline-flex items-center justify-center rounded-full bg-homefit-green hover:bg-homefit-green-hover text-white px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold shadow-lg hover:scale-105 active:scale-95 transition-all duration-200"
+                  className="inline-flex items-center justify-center rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] text-white px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold shadow-lg hover:scale-105 active:scale-95 transition-all duration-200"
                 >
                   Book Appointment
                 </Link>
