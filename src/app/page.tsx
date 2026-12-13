@@ -2053,8 +2053,8 @@ export default function Home() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-            {/* Left: Interactive Area Selector (7 Localities) */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 reveal-on-scroll">
+            {/* Left: Interactive Area Selector (2x2 Grid) */}
+            <div className="lg:col-span-7 grid grid-cols-2 gap-2.5 sm:gap-3 reveal-on-scroll">
               {SERVICEABLE_LOCATIONS.map((loc) => {
                 const isSelected = loc.name === selectedLocation;
                 return (
@@ -2062,28 +2062,22 @@ export default function Home() {
                     key={loc.name}
                     type="button"
                     onClick={() => setSelectedLocation(loc.name)}
-                    className={`flex min-h-[60px] items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all cursor-pointer ${
+                    className={`last:col-span-2 flex min-h-[56px] sm:min-h-[60px] items-center justify-between gap-2 sm:gap-3 rounded-2xl border px-3 py-2.5 sm:px-4 sm:py-3.5 text-left transition-all cursor-pointer ${
                       isSelected
                         ? "border-brand-green bg-brand-green text-white shadow-md dark:border-homefit-green dark:bg-brand-green"
                         : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-homefit-green/60 hover:bg-slate-50 dark:hover:bg-slate-800/70"
                     }`}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                          isSelected
-                            ? "bg-homefit-green text-white"
-                            : "bg-brand-green/8 text-brand-green dark:bg-slate-800 dark:text-homefit-green"
-                        }`}
-                      >
+                    <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                      <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-homefit-green text-white">
                         <MapPin className="h-4 w-4" />
                       </span>
                       <div className="min-w-0">
-                        <p className="font-bold text-sm sm:text-base truncate">
+                        <p className="font-bold text-xs sm:text-base truncate">
                           {loc.name}
                         </p>
                         <p
-                          className={`text-[11px] truncate ${
+                          className={`text-[10px] sm:text-[11px] truncate ${
                             isSelected ? "text-slate-200" : "text-slate-500 dark:text-slate-400"
                           }`}
                         >
@@ -2092,7 +2086,7 @@ export default function Home() {
                       </div>
                     </div>
                     <ChevronRight
-                      className={`h-4 w-4 shrink-0 ${
+                      className={`hidden sm:block h-4 w-4 shrink-0 ${
                         isSelected ? "text-homefit-green" : "text-slate-400"
                       }`}
                     />
