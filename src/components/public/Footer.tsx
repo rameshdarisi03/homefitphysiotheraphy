@@ -3,17 +3,41 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, Clock } from "lucide-react";
+import { getClinicConfig, ClinicConfig, DEFAULT_CLINIC_CONFIG } from "@/lib/db";
+import { getPrimaryDialNumber } from "@/lib/phoneUtils";
 
 export default function Footer() {
   const pathname = usePathname();
+  const [clinicConfig, setClinicConfig] = useState<ClinicConfig>(DEFAULT_CLINIC_CONFIG);
 
-  const isPortalSubroute = pathname?.startsWith("/dashboard") || pathname?.startsWith("/patienthub") || pathname === "/login";
+  useEffect(() => {
+    let mounted = true;
+    getClinicConfig()
+      .then((conf) => {
+        if (mounted && conf) setClinicConfig(conf);
+      })
+      .catch((err) => console.error("Footer config load error:", err));
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const isPortalSubroute =
+    pathname?.startsWith("/dashboard") ||
+    pathname?.startsWith("/patienthub") ||
+    pathname === "/login";
   if (isPortalSubroute) {
     return null;
   }
 
   const currentYear = new Date().getFullYear();
+  const displayPhone = clinicConfig.phone || "+91 60029 17410";
+  const displayEmail = clinicConfig.email || "souravroyphysio@gmail.com";
+  const hoursParts = (clinicConfig.operationalHoursText || DEFAULT_CLINIC_CONFIG.operationalHoursText)
+    .split("|")
+    .map((s) => s.trim())
+    .filter(Boolean);
 
   const footerLinks = [
     { name: "Services Directory", href: "/services" },
@@ -29,16 +53,21 @@ export default function Footer() {
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2.5 font-semibold group select-none">
               <img
-                src="/images/gait_physio_logo.png"
-                alt="Gait Physio Clinic Logo"
+                src="/images/homefit_logo.png"
+                alt="HomeFit Physiotherapy Logo"
                 className="h-9 w-9 object-contain shrink-0 group-hover:scale-105 transition-transform duration-300 drop-shadow-2xs"
               />
-              <span className="text-xl font-black tracking-tight text-brand-green dark:text-white group-hover:opacity-90 transition-opacity">
-                Gait Physio Clinic
+              <span
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                className="text-base sm:text-lg font-bold tracking-tight whitespace-nowrap group-hover:opacity-90 transition-opacity"
+              >
+                <span className="text-brand-green dark:text-white">HOME</span>
+                <span className="text-homefit-green">FIT</span>{" "}
+                <span className="text-brand-green dark:text-white">PHYSIOTHERAPY</span>
               </span>
             </Link>
             <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-              Specialized physiotherapy, biomechanical gait analysis, and sports rehabilitation clinic helping you move better, live pain-free, and perform at your highest potential in Whitefield, Bengaluru.
+              Expert Physiotherapy. Comfort of Home. Personalized 1-on-1 home-visit physiotherapy and rehabilitation across East Bengaluru.
             </p>
           </div>
 
@@ -61,51 +90,57 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact Details */}
+          {/* Contact Details (No physical clinic address) */}
           <div>
             <h3 className="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-4">
               Contact Us
             </h3>
             <ul className="space-y-3 text-sm text-slate-600 dark:text-slate-400">
-              <li className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 text-brand-green mt-0.5 shrink-0" />
-                <span>Shop 26 & 06, ITPL Main Rd, Prasanth Extension, Near Hope Farm Signal, Whitefield, Bengaluru - 560066</span>
-              </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-brand-green shrink-0" />
-                <a href="tel:+918904456243" className="hover:text-brand-green transition-colors">
-                  +91 89044 56243
+                <a
+                  href={`tel:${getPrimaryDialNumber(displayPhone)}`}
+                  className="hover:text-brand-green transition-colors"
+                >
+                  {displayPhone}
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-brand-green shrink-0" />
-                <a href="mailto:info@gaitphysioclinic.com" className="hover:text-brand-green transition-colors">
-                  info@gaitphysioclinic.com
+                <a
+                  href={`mailto:${displayEmail}`}
+                  className="hover:text-brand-green transition-colors"
+                >
+                  {displayEmail}
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Business Hours */}
+          {/* Visiting Hours (Synced from Settings) */}
           <div>
             <h3 className="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-4">
-              Clinic Hours
+              Visiting Hours
             </h3>
             <ul className="space-y-3 text-sm text-slate-600 dark:text-slate-400">
-              <li className="flex gap-2">
-                <Clock className="h-4 w-4 text-brand-green shrink-0" />
-                <div>
-                  <p className="font-medium text-slate-800 dark:text-slate-300">Mon - Sat</p>
-                  <p className="text-xs">09:30 AM - 08:00 PM</p>
-                </div>
-              </li>
-              <li className="flex gap-2">
-                <Clock className="h-4 w-4 text-brand-green shrink-0" />
-                <div>
-                  <p className="font-medium text-slate-800 dark:text-slate-300">Sunday</p>
-                  <p className="text-xs text-brand-green font-semibold">09:00 AM - 05:00 PM</p>
-                </div>
-              </li>
+              {hoursParts.map((part, idx) => {
+                const colonIdx = part.indexOf(":");
+                const label = colonIdx > 0 ? part.slice(0, colonIdx).trim() : null;
+                const time = colonIdx > 0 ? part.slice(colonIdx + 1).trim() : part;
+                return (
+                  <li key={idx} className="flex gap-2">
+                    <Clock className="h-4 w-4 text-brand-green shrink-0 mt-0.5" />
+                    <div>
+                      {label && (
+                        <p className="font-medium text-slate-800 dark:text-slate-300">
+                          {label}
+                        </p>
+                      )}
+                      <p className="text-xs">{time}</p>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
@@ -113,18 +148,14 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-8 border-t border-slate-200 dark:border-slate-850 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            &copy; {currentYear} Gait Physio Clinic. All rights reserved.
+            &copy; {currentYear} HomeFit Physiotherapy. All rights reserved.
           </p>
           <div className="flex gap-4 text-xs text-slate-500 dark:text-slate-400">
             <Link href="/privacy" className="hover:text-brand-green transition-colors">
               Privacy Policy
             </Link>
             <Link href="/terms" className="hover:text-brand-green transition-colors">
-              Terms & Conditions
-            </Link>
-            <span className="text-slate-300 dark:text-slate-700">|</span>
-            <Link href="/login" className="font-medium text-slate-700 hover:text-brand-green dark:text-slate-300 dark:hover:text-brand-green/80 transition-colors">
-              Staff Portal Login
+              Terms &amp; Conditions
             </Link>
           </div>
         </div>
