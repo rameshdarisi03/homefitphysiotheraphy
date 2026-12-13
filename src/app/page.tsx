@@ -999,9 +999,9 @@ export default function Home() {
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                   className="text-[18px] sm:text-3xl lg:text-[40px] xl:text-[46px] font-bold tracking-tight leading-none whitespace-nowrap drop-shadow-2xs"
                 >
-                  <span className="text-homefit-navy dark:text-white">HOME</span>
+                  <span className="text-brand-green dark:text-white">HOME</span>
                   <span className="text-homefit-green">FIT</span>{" "}
-                  <span className="text-homefit-navy dark:text-white">PHYSIOTHERAPY</span>
+                  <span className="text-brand-green dark:text-white">PHYSIOTHERAPY</span>
                 </h1>
                 <p className="text-sm sm:text-lg lg:text-xl font-semibold text-slate-700 dark:text-slate-200 tracking-tight">
                   Expert Physiotherapy. Comfort of Home.
@@ -1037,7 +1037,7 @@ export default function Home() {
                       window.history.pushState(null, "", "#services");
                     }
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-homefit-navy hover:bg-homefit-navy-hover text-white px-4 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold shadow-md hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-green hover:bg-brand-green-hover text-white px-4 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold shadow-md hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer whitespace-nowrap"
                 >
                   <span>Our Services</span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
@@ -1053,7 +1053,7 @@ export default function Home() {
                       window.history.pushState(null, "", "#locations");
                     }
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-homefit-navy/85 bg-white/90 hover:bg-homefit-navy hover:text-white text-homefit-navy px-4 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold shadow-sm hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer whitespace-nowrap backdrop-blur-md dark:bg-slate-900/90 dark:text-white dark:border-slate-700 dark:hover:bg-homefit-navy"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-brand-green/85 bg-white/90 hover:bg-brand-green hover:text-white text-brand-green px-4 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold shadow-sm hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer whitespace-nowrap backdrop-blur-md dark:bg-slate-900/90 dark:text-white dark:border-slate-700 dark:hover:bg-brand-green"
                 >
                   <MapPin className="h-4 w-4 shrink-0" />
                   <span>Our Locations</span>
@@ -1224,23 +1224,23 @@ export default function Home() {
             </span>
             <h2
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-homefit-navy dark:text-white"
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-brand-green dark:text-white"
             >
               Care Built Around Your Home
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              At <span className="font-bold text-homefit-navy dark:text-white">Home</span><span className="font-bold text-homefit-green">Fit</span> <span className="font-bold text-homefit-navy dark:text-white">Physiotherapy</span>, we eliminate the stress of clinic commutes and waiting rooms. Our physiotherapists bring hospital-grade portable equipment and focused 1-on-1 care straight to your doorstep.
+              At <span className="font-bold text-brand-green dark:text-white">Home</span><span className="font-bold text-homefit-green">Fit</span> <span className="font-bold text-brand-green dark:text-white">Physiotherapy</span>, we eliminate the stress of clinic commutes and waiting rooms. Our physiotherapists bring hospital-grade portable equipment and focused 1-on-1 care straight to your doorstep.
             </p>
           </div>
 
           {/* 3 Pillars */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-5xl mx-auto reveal-on-scroll">
             <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-homefit-navy/10 text-homefit-navy dark:bg-slate-800 dark:text-homefit-green">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green dark:bg-slate-800 dark:text-homefit-green">
                 <HeartHandshake className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-homefit-navy dark:text-white">1-on-1 Doorstep Care</h3>
+                <h3 className="text-sm font-bold text-brand-green dark:text-white">1-on-1 Doorstep Care</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                   Uninterrupted personal attention in the comfort and privacy of your home.
                 </p>
@@ -1252,7 +1252,7 @@ export default function Home() {
                 <Zap className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-homefit-navy dark:text-white">Portable Clinical Kit</h3>
+                <h3 className="text-sm font-bold text-brand-green dark:text-white">Portable Clinical Kit</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                   TENS, IFT, Ultrasound, dry needling, and cupping brought directly to you.
                 </p>
@@ -1260,11 +1260,11 @@ export default function Home() {
             </div>
 
             <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-homefit-navy/10 text-homefit-navy dark:bg-slate-800 dark:text-homefit-green">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green dark:bg-slate-800 dark:text-homefit-green">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-homefit-navy dark:text-white">Root-Cause Recovery</h3>
+                <h3 className="text-sm font-bold text-brand-green dark:text-white">Root-Cause Recovery</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                   Evidence-based rehab plans tailored to your daily routine and recovery pace.
                 </p>
@@ -1292,18 +1292,18 @@ export default function Home() {
                 >
                   <div>
                     {/* Brand Navy -> Green Accent Bar */}
-                    <div className="h-1.5 w-full bg-gradient-to-r from-homefit-navy to-homefit-green" />
+                    <div className="h-1.5 w-full bg-gradient-to-r from-brand-green to-homefit-green" />
 
                     <div className="p-6 sm:p-7 space-y-4">
                       {/* Monogram + Name Header */}
                       <div className="flex items-center gap-4">
-                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-homefit-navy text-white font-bold text-lg tracking-tight ring-2 ring-homefit-green/40">
+                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-green text-white font-bold text-lg tracking-tight ring-2 ring-homefit-green/40">
                           {initials ? `D${initials[0]}` : "PT"}
                         </div>
                         <div className="min-w-0">
                           <h3
                             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-                            className="text-xl sm:text-2xl font-bold text-homefit-navy dark:text-white leading-tight"
+                            className="text-xl sm:text-2xl font-bold text-brand-green dark:text-white leading-tight"
                           >
                             {doctor.name}
                           </h3>
@@ -1354,7 +1354,7 @@ export default function Home() {
 
                     <Link
                       href={`/team#${doctor.id}`}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 text-xs sm:text-sm font-bold py-2.5 px-4 rounded-xl transition-colors bg-slate-50 dark:bg-slate-800/70 hover:bg-homefit-navy hover:text-white text-homefit-navy dark:text-slate-200 border border-slate-200 dark:border-slate-700"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 text-xs sm:text-sm font-bold py-2.5 px-4 rounded-xl transition-colors bg-slate-50 dark:bg-slate-800/70 hover:bg-brand-green hover:text-white text-brand-green dark:text-slate-200 border border-slate-200 dark:border-slate-700"
                     >
                       <span>View Profile</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -2327,7 +2327,7 @@ export default function Home() {
               <Navigation className="h-3.5 w-3.5" />
               Doorstep Coverage
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-homefit-navy dark:text-white">
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-brand-green dark:text-white">
               Serviceable Locations
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
@@ -2348,7 +2348,7 @@ export default function Home() {
                     onClick={() => setSelectedLocation(loc.name)}
                     className={`flex min-h-[60px] items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all cursor-pointer ${
                       isSelected
-                        ? "border-homefit-navy bg-homefit-navy text-white shadow-md dark:border-homefit-green dark:bg-homefit-navy"
+                        ? "border-brand-green bg-brand-green text-white shadow-md dark:border-homefit-green dark:bg-brand-green"
                         : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-homefit-green/60 hover:bg-slate-50 dark:hover:bg-slate-800/70"
                     }`}
                   >
@@ -2357,7 +2357,7 @@ export default function Home() {
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                           isSelected
                             ? "bg-homefit-green text-white"
-                            : "bg-homefit-navy/8 text-homefit-navy dark:bg-slate-800 dark:text-homefit-green"
+                            : "bg-brand-green/8 text-brand-green dark:bg-slate-800 dark:text-homefit-green"
                         }`}
                       >
                         <MapPin className="h-4 w-4" />
@@ -2393,7 +2393,7 @@ export default function Home() {
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Active Home-Visit Zone
                   </span>
-                  <h3 className="text-2xl font-black text-homefit-navy dark:text-white">
+                  <h3 className="text-2xl font-black text-brand-green dark:text-white">
                     {activeLocation.name}
                   </h3>
                 </div>
@@ -2404,7 +2404,7 @@ export default function Home() {
 
               <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3">
-                  <MapPin className="h-4 w-4 text-homefit-navy dark:text-homefit-green mt-0.5 shrink-0" />
+                  <MapPin className="h-4 w-4 text-brand-green dark:text-homefit-green mt-0.5 shrink-0" />
                   <div>
                     <p className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wide">
                       Coverage Around {activeLocation.name}
@@ -2416,7 +2416,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Clock className="h-4 w-4 text-homefit-navy dark:text-homefit-green mt-0.5 shrink-0" />
+                  <Clock className="h-4 w-4 text-brand-green dark:text-homefit-green mt-0.5 shrink-0" />
                   <div>
                     <p className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wide">
                       Visit Timings
@@ -2428,7 +2428,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Mail className="h-4 w-4 text-homefit-navy dark:text-homefit-green mt-0.5 shrink-0" />
+                  <Mail className="h-4 w-4 text-brand-green dark:text-homefit-green mt-0.5 shrink-0" />
                   <div>
                     <p className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wide">
                       Direct Inquiries

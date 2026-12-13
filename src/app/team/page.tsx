@@ -27,11 +27,11 @@ export default async function TeamPage() {
         {/* Core Pillars */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-xs flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-homefit-navy/10 text-homefit-navy dark:bg-slate-800 dark:text-homefit-green flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-brand-green/10 text-brand-green dark:bg-slate-800 dark:text-homefit-green flex items-center justify-center shrink-0">
               <Award className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-sm font-black text-homefit-navy dark:text-white">Certified Specialists</h3>
+              <h3 className="text-sm font-black text-brand-green dark:text-white">Certified Specialists</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                 Qualified physiotherapists trained in manual therapy, dry needling, cupping, and electrotherapy modalities.
               </p>
@@ -43,7 +43,7 @@ export default async function TeamPage() {
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-sm font-black text-homefit-navy dark:text-white">Portable Clinical Care</h3>
+              <h3 className="text-sm font-black text-brand-green dark:text-white">Portable Clinical Care</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                 We bring TENS, IFT, Ultrasound, and rehab tools directly to your home — no traffic or waiting rooms.
               </p>
@@ -51,11 +51,11 @@ export default async function TeamPage() {
           </div>
 
           <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-xs flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-homefit-navy/10 text-homefit-navy dark:bg-slate-800 dark:text-homefit-green flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-brand-green/10 text-brand-green dark:bg-slate-800 dark:text-homefit-green flex items-center justify-center shrink-0">
               <HeartHandshake className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-sm font-black text-homefit-navy dark:text-white">1-on-1 Dedicated Time</h3>
+              <h3 className="text-sm font-black text-brand-green dark:text-white">1-on-1 Dedicated Time</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                 Every home visit gives you uninterrupted hands-on treatment and guided recovery exercises.
               </p>
@@ -83,16 +83,16 @@ export default async function TeamPage() {
                 className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xs flex flex-col justify-between scroll-mt-28"
               >
                 <div>
-                  <div className="h-1.5 w-full bg-gradient-to-r from-homefit-navy to-homefit-green" />
+                  <div className="h-1.5 w-full bg-gradient-to-r from-brand-green to-homefit-green" />
                   <div className="p-6 sm:p-8 space-y-5">
                     <div className="flex items-center gap-4">
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-homefit-navy text-white font-bold text-lg ring-2 ring-homefit-green/40">
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-green text-white font-bold text-lg ring-2 ring-homefit-green/40">
                         {initials ? `D${initials[0]}` : "PT"}
                       </div>
                       <div>
                         <h2
                           style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-                          className="text-xl sm:text-2xl font-bold text-homefit-navy dark:text-white"
+                          className="text-xl sm:text-2xl font-bold text-brand-green dark:text-white"
                         >
                           {member.name}
                         </h2>

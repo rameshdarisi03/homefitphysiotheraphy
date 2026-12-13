@@ -197,9 +197,9 @@ export default function Navbar() {
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             className="text-xs sm:text-sm lg:text-base xl:text-lg font-bold tracking-tight whitespace-nowrap group-hover:opacity-90 transition-opacity"
           >
-            <span className="text-homefit-navy dark:text-white">HOME</span>
+            <span className="text-brand-green dark:text-white">HOME</span>
             <span className="text-homefit-green">FIT</span>{" "}
-            <span className="text-homefit-navy dark:text-white">PHYSIOTHERAPY</span>
+            <span className="text-brand-green dark:text-white">PHYSIOTHERAPY</span>
           </span>
         </Link>
 
