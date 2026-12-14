@@ -109,49 +109,44 @@ function ScrollTriggeredCounter({
 }
 
 export default function Home() {
-  // Integrated Treatments data
-  const treatmentList = [
+  const CONDITIONS_WE_TREAT = [
+    "Low back pain",
+    "Heel pain",
+    "Neck pain",
+    "Post Surgical Rehab",
+    "Shoulder pain",
+    "Knee pain",
+    "Ankle Sprain",
+    "Frozen shoulder",
+    "Arthritis",
+    "Bell's palsy / Facial palsy",
+    "Radiating Pain",
+  ];
+
+  const TREATMENT_APPROACHES = [
     {
-      title: "Musculoskeletal (Orthopaedic) Rehab",
-      slug: "musculoskeletal",
-      desc: "Treats bones, joints, ligaments, and muscles. It resolves conditions like back pain, arthritis, sciatica, and scoliosis.",
-      image: "/images/services/musculoskeletal.webp",
+      name: "TENS",
+      desc: "Drug-free nerve stimulation for fast pain relief",
     },
     {
-      title: "Post-Surgical Rehabilitation",
-      slug: "post-surgical",
-      desc: "Restores mobility and strength after operations. Common focus areas include joint replacements, ACL reconstructions, and fracture repairs.",
-      image: "/images/services/postsurgical.webp",
+      name: "IFT & Ultrasound",
+      desc: "Deep tissue electrotherapy to calm inflammation",
     },
     {
-      title: "Neurological Rehabilitation",
-      slug: "neurological",
-      desc: "Retrains the nervous system after injury. It improves balance and mobility for stroke, Parkinson's disease, and spinal cord injuries.",
-      image: "/images/services/neurological.webp",
+      name: "Dry Needling",
+      desc: "Precision trigger-point release for tight muscle knots",
     },
     {
-      title: "Sports Injury Management",
-      slug: "sports-injury",
-      desc: "Focuses on athletic recovery and prevention. It treats sprains, strains, rotator cuff tears, and tennis elbow.",
-      image: "/images/services/sports.webp",
+      name: "Cupping",
+      desc: "Myofascial decompression to boost local circulation",
     },
     {
-      title: "Cardiopulmonary Physiotherapy",
-      slug: "cardiopulmonary",
-      desc: "Improves heart and lung function. It benefits individuals recovering from heart attacks, bypass surgeries, or managing COPD.",
-      image: "/images/services/cardiopulmonary.webp",
+      name: "Manual Therapy",
+      desc: "Hands-on joint mobilization & guided stretching",
     },
     {
-      title: "Geriatric Physiotherapy",
-      slug: "geriatric",
-      desc: "Addresses age-related mobility issues. It focuses on fall prevention, arthritis management, and maintaining independence.",
-      image: "/images/services/geriatric.webp",
-    },
-    {
-      title: "Pelvic Floor Rehab",
-      slug: "pelvic-floor",
-      desc: "Strengthens pelvic muscles. It treats urinary incontinence, pelvic pain, and aids in pre- and post-pregnancy recovery.",
-      image: "/images/services/pelvic.webp",
+      name: "Myofascial Release",
+      desc: "Sustained gentle release for deep tissue stiffness",
     },
   ];
 
@@ -1092,97 +1087,124 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services / Treatments Section */}
-      <section id="services" className="py-20 bg-brand-bg dark:bg-slate-950 scroll-mt-16 sm:scroll-mt-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
-          
-          <div className="max-w-3xl space-y-2 reveal-on-scroll">
-            <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-brand-green dark:text-brand-luminous block">
-              HEALING ELEVATED
+      {/* Services / Conditions & Treatment Approach Hub */}
+      <section id="services" className="py-16 sm:py-20 bg-brand-bg dark:bg-slate-950 scroll-mt-16 sm:scroll-mt-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+
+          <div className="text-center max-w-2xl mx-auto space-y-3 reveal-on-scroll">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-homefit-green bg-homefit-green/10 px-3 py-1 rounded-full">
+              Home-Visit Care
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-brand-charcoal dark:text-white tracking-tight">
-              Our Comprehensive Services
+            <h2
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              className="text-3xl sm:text-5xl font-bold tracking-tight text-brand-green dark:text-white"
+            >
+              Our Services
             </h2>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+              Tap any condition we treat to book, or explore the portable clinical therapies we bring straight to your home.
+            </p>
           </div>
 
-          <div className="space-y-6">
-            {/* Top Row: 4 Services */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {treatmentList.slice(0, 4).map((t, idx) => (
-                <Link
-                  key={t.title}
-                  href={`/services/${t.slug}`}
-                  className={`group flex flex-col h-full bg-brand-sand/40 dark:bg-slate-900/60 rounded-3xl border border-brand-muted/30 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer reveal-on-scroll ${
-                    idx === 0 ? "" : idx === 1 ? "delay-75" : idx === 2 ? "delay-150" : "delay-225"
-                  }`}
-                >
-                  <div className="relative w-full aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-800">
-                    <img
-                      src={t.image}
-                      alt={t.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  
-                  <div className="p-5 flex flex-col flex-grow justify-between space-y-4">
-                    <div className="space-y-2">
-                      <h3 className="text-sm font-black text-brand-charcoal dark:text-white group-hover:text-brand-green dark:group-hover:text-teal-400 transition-colors duration-250 leading-tight">
-                        {t.title}
-                      </h3>
-                      
-                      <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-normal">
-                        {t.desc}
-                      </p>
-                    </div>
+          {/* Mobile & Tablet (< lg): Condition Bubbles Cloud above Central Treatment Hub */}
+          <div className="lg:hidden space-y-6">
+            <div className="space-y-3">
+              <p className="text-center text-xs font-bold uppercase tracking-wider text-brand-green dark:text-teal-400">
+                Conditions We Treat
+              </p>
+              <div className="flex flex-wrap justify-center gap-2">
+                {CONDITIONS_WE_TREAT.map((condition) => (
+                  <Link
+                    key={condition}
+                    href={`/book?condition=${encodeURIComponent(condition)}`}
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 shadow-2xs hover:border-homefit-green hover:text-brand-green transition-colors active:scale-95"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5 text-homefit-green shrink-0" />
+                    <span>{condition}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
 
-                    <div className="flex items-center gap-1.5 pt-3 text-[11px] font-black text-brand-green dark:text-teal-400 group-hover:text-brand-green-hover transition-colors duration-200 border-t border-slate-200/50 dark:border-slate-800/60">
-                      <span>Read More</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                    </div>
-                  </div>
+          {/* Desktop (lg+): Left 6 Bubbles | Center Treatment Hub | Right 5 Bubbles */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-5 items-center">
+
+            {/* Left Bubbles (Desktop only) */}
+            <div className="hidden lg:flex lg:col-span-3 flex-col items-end gap-3">
+              {CONDITIONS_WE_TREAT.slice(0, 6).map((condition) => (
+                <Link
+                  key={condition}
+                  href={`/book?condition=${encodeURIComponent(condition)}`}
+                  className="group inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-200 shadow-xs hover:border-brand-green hover:bg-brand-green hover:text-white transition-all"
+                >
+                  <CheckCircle2 className="h-4 w-4 text-homefit-green group-hover:text-white shrink-0 transition-colors" />
+                  <span className="whitespace-nowrap">{condition}</span>
                 </Link>
               ))}
             </div>
 
-            {/* Bottom Row: 3 Services (Centered) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto gap-6">
-              {treatmentList.slice(4).map((t, idx) => (
-                <Link
-                  key={t.title}
-                  href={`/services/${t.slug}`}
-                  className={`group flex flex-col h-full bg-brand-sand/40 dark:bg-slate-900/60 rounded-3xl border border-brand-muted/30 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer reveal-on-scroll ${
-                    idx === 0 ? "" : idx === 1 ? "delay-75" : "delay-150"
-                  }`}
-                >
-                  <div className="relative w-full aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-800">
-                    <img
-                      src={t.image}
-                      alt={t.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  
-                  <div className="p-5 flex flex-col flex-grow justify-between space-y-4">
-                    <div className="space-y-2">
-                      <h3 className="text-sm font-black text-brand-charcoal dark:text-white group-hover:text-brand-green dark:group-hover:text-teal-400 transition-colors duration-250 leading-tight">
-                        {t.title}
-                      </h3>
-                      
-                      <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-normal">
-                        {t.desc}
+            {/* Center Hub: Our Treatment Approach (All breakpoints) */}
+            <div className="lg:col-span-6 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-md">
+              <div className="h-1.5 w-full bg-gradient-to-r from-brand-green to-homefit-green" />
+              <div className="p-5 sm:p-7 space-y-5">
+                <div className="text-center space-y-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-homefit-green">
+                    Portable &amp; Hands-On
+                  </span>
+                  <h3
+                    style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                    className="text-xl sm:text-2xl font-bold text-brand-green dark:text-white"
+                  >
+                    Our Treatment Approach
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {TREATMENT_APPROACHES.map((item) => (
+                    <div
+                      key={item.name}
+                      className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-brand-bg/70 dark:bg-slate-950/60 p-3.5 sm:p-4 space-y-1"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="h-2 w-2 rounded-full bg-homefit-green shrink-0" />
+                        <h4 className="text-sm font-bold text-brand-green dark:text-white">
+                          {item.name}
+                        </h4>
+                      </div>
+                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed pl-4">
+                        {item.desc}
                       </p>
                     </div>
+                  ))}
+                </div>
 
-                    <div className="flex items-center gap-1.5 pt-3 text-[11px] font-black text-brand-green dark:text-teal-400 group-hover:text-brand-green-hover transition-colors duration-200 border-t border-slate-200/50 dark:border-slate-800/60">
-                      <span>Read More</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                    </div>
-                  </div>
+                <div className="pt-1">
+                  <Link
+                    href="/book"
+                    className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] px-6 py-3 text-sm sm:text-base font-bold text-white shadow-sm transition-colors"
+                  >
+                    <CalendarCheck className="h-4.5 w-4.5" />
+                    <span>Book Home Visit</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Bubbles (Desktop only) */}
+            <div className="hidden lg:flex lg:col-span-3 flex-col items-start gap-3">
+              {CONDITIONS_WE_TREAT.slice(6).map((condition) => (
+                <Link
+                  key={condition}
+                  href={`/book?condition=${encodeURIComponent(condition)}`}
+                  className="group inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-200 shadow-xs hover:border-brand-green hover:bg-brand-green hover:text-white transition-all"
+                >
+                  <CheckCircle2 className="h-4 w-4 text-homefit-green group-hover:text-white shrink-0 transition-colors" />
+                  <span className="whitespace-nowrap">{condition}</span>
                 </Link>
               ))}
             </div>
+
           </div>
         </div>
       </section>
