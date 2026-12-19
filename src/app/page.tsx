@@ -1674,161 +1674,106 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Patient Hub Section */}
-      <section id="patient-hub" className="py-16 sm:py-20 bg-brand-bg dark:bg-slate-955 border-t border-slate-200/60 dark:border-slate-800">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
-          
-          <div className="text-center max-w-3xl mx-auto space-y-3 reveal-on-scroll">
-            <span className="text-[10px] font-black uppercase tracking-widest text-brand-green dark:text-brand-luminous bg-brand-green/10 dark:bg-brand-luminous/15 px-3 py-1.5 rounded-full inline-block">
-              PATIENT DIGITAL PORTAL
+      {/* Patient Hub Section (Compact HomeFit Light Theme) */}
+      <section id="patient-hub" className="py-14 sm:py-18 bg-brand-bg border-t border-slate-200/60">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
+
+          <div className="text-center max-w-2xl mx-auto space-y-2.5 reveal-on-scroll">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-homefit-green bg-homefit-green/10 px-3 py-1 rounded-full">
+              Patient Digital Portal
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-brand-charcoal dark:text-white">
+            <h2
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              className="text-3xl sm:text-4xl font-bold tracking-tight text-brand-green"
+            >
               Patient Hub
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 font-medium">
-              Everything you need for your ongoing rehabilitation, directly accessible on your smartphone.
+            <p className="text-sm sm:text-base text-slate-600">
+              Your guided home exercises, visit schedule, and treatment records — all in one place.
             </p>
           </div>
 
-          <div className="max-w-5xl mx-auto bg-gradient-to-br from-brand-charcoal via-slate-900 to-slate-950 text-white rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 lg:p-12 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.4)] relative overflow-hidden border border-white/10">
-            {/* Subtle luminous ambient glow */}
-            <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-brand-green/25 blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
+          <div className="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <div className="h-1.5 w-full bg-gradient-to-r from-brand-green to-homefit-green" />
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              
-              {/* Left Column: 5 Core Features & Primary Action Buttons */}
-              <div className="lg:col-span-7 space-y-6">
-                
-                {/* 5 Real Features (No Fluff) */}
-                <div className="space-y-3">
-                  <div className="flex items-start gap-3 bg-white/5 border border-white/5 rounded-2xl p-3 sm:p-3.5 transition-colors hover:bg-white/10">
-                    <div className="w-8 h-8 rounded-xl bg-brand-green/30 flex items-center justify-center shrink-0 text-brand-luminous mt-0.5">
-                      <Dumbbell className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-black text-white">Prescribed Video Workouts</h4>
-                      <p className="text-[11px] text-slate-300 font-normal leading-relaxed">
-                        HD guided exercise routines with custom sets, reps, and hold timers prescribed by Dr. Kinnera.
-                      </p>
-                    </div>
+            <div className="p-5 sm:p-8 space-y-6">
+              {/* Compact 2x2 Feature Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-brand-bg/60 p-4">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green">
+                    <Dumbbell className="h-4.5 w-4.5" />
                   </div>
-
-                  <div className="flex items-start gap-3 bg-white/5 border border-white/5 rounded-2xl p-3 sm:p-3.5 transition-colors hover:bg-white/10">
-                    <div className="w-8 h-8 rounded-xl bg-brand-green/30 flex items-center justify-center shrink-0 text-brand-luminous mt-0.5">
-                      <CalendarCheck className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-black text-white">Smart Session Calendar</h4>
-                      <p className="text-[11px] text-slate-300 font-normal leading-relaxed">
-                        Track upcoming clinic appointments, check slot availability, and book follow-up visits.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3 bg-white/5 border border-white/5 rounded-2xl p-3 sm:p-3.5 transition-colors hover:bg-white/10">
-                    <div className="w-8 h-8 rounded-xl bg-brand-green/30 flex items-center justify-center shrink-0 text-brand-luminous mt-0.5">
-                      <FileText className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-black text-white">Clinical Records & Invoices</h4>
-                      <p className="text-[11px] text-slate-300 font-normal leading-relaxed">
-                        Instant access to doctor assessment notes, posture scans, and itemized GST insurance receipts.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3 bg-white/5 border border-white/5 rounded-2xl p-3 sm:p-3.5 transition-colors hover:bg-white/10">
-                    <div className="w-8 h-8 rounded-xl bg-brand-green/30 flex items-center justify-center shrink-0 text-brand-luminous mt-0.5">
-                      <Users className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-black text-white">Family Circle Switcher</h4>
-                      <p className="text-[11px] text-slate-300 font-normal leading-relaxed">
-                        Manage rehabilitation protocols for family members (spouse, children, parents) in 1 tap.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3 bg-white/5 border border-white/5 rounded-2xl p-3 sm:p-3.5 transition-colors hover:bg-white/10">
-                    <div className="w-8 h-8 rounded-xl bg-brand-green/30 flex items-center justify-center shrink-0 text-brand-luminous mt-0.5">
-                      <Flame className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-black text-white">Daily Streak & Progress Tracker</h4>
-                      <p className="text-[11px] text-slate-300 font-normal leading-relaxed">
-                        Mark completed days, monitor mobility improvements, and receive WhatsApp clinic reminders.
-                      </p>
-                    </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-brand-green">Prescribed Exercise Videos</h3>
+                    <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                      Guided routines with custom sets, reps, and hold timers from your physiotherapist.
+                    </p>
                   </div>
                 </div>
 
-                {/* Primary Action Buttons - Mobile First Focus */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-start gap-3 pt-2">
-                  <a
-                    href={patientHubHref}
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-brand-green hover:bg-brand-green-hover text-white text-xs sm:text-sm font-black transition-all shadow-lg hover:shadow-brand-green/30 active:scale-95 text-center cursor-pointer shrink-0"
+                <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-brand-bg/60 p-4">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-homefit-green/12 text-homefit-green">
+                    <CalendarCheck className="h-4.5 w-4.5" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-brand-green">Home-Visit Schedule</h3>
+                    <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                      Track upcoming doorstep visits, check slot availability, and book follow-ups.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-brand-bg/60 p-4">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-homefit-green/12 text-homefit-green">
+                    <FileText className="h-4.5 w-4.5" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-brand-green">Records &amp; Invoices</h3>
+                    <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                      Instant access to assessment notes, progress reports, and session receipts.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-brand-bg/60 p-4">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green">
+                    <Flame className="h-4.5 w-4.5" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-brand-green">Daily Progress &amp; Family</h3>
+                    <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                      Log completed exercises and switch between family member profiles in 1 tap.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-1">
+                <a
+                  href={patientHubHref}
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] text-white text-sm font-bold transition-colors shadow-sm text-center cursor-pointer"
+                >
+                  <span>{isPatientActive ? "Open Patient Hub" : "Log in to Patient Hub"}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+
+                {!isStandaloneApp ? (
+                  <button
+                    type="button"
+                    onClick={handleInstallClick}
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 px-6 py-3 rounded-full border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white text-sm font-bold transition-colors text-center cursor-pointer"
                   >
-                    <span>{isPatientActive ? "Open Patient Hub" : "Log in to Patient Hub"}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-
-                  {!isStandaloneApp ? (
-                    <div className="flex flex-col items-center sm:items-start gap-1.5">
-                      <button
-                        type="button"
-                        onClick={handleInstallClick}
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-black transition-all border border-white/20 active:scale-95 text-center cursor-pointer group"
-                      >
-                        <Download className="w-4 h-4 text-brand-luminous group-hover:animate-bounce" />
-                        <span>Install GaitPhysio PatientHub App</span>
-                      </button>
-                      <p className="text-[11px] text-slate-300/80 font-normal pl-1">
-                        Already installed? Look for <strong>GaitPhysio</strong> on your home screen or Start menu.
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold self-center sm:self-auto">
-                      <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                      Running in GaitPhysio App Mode
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Right Column: Authentic Smartphone App Showcase */}
-              <div className="hidden lg:flex lg:col-span-5 justify-center items-center">
-                <div className="relative group">
-                  {/* Subtle Ambient Glow */}
-                  <div className="absolute -inset-4 bg-gradient-to-r from-brand-green/25 to-teal-500/25 rounded-[48px] blur-2xl opacity-60 group-hover:opacity-85 transition-opacity duration-500" />
-
-                  {/* Floating Live Badge */}
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-900/95 border border-white/20 shadow-lg backdrop-blur-md">
-                    <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-[10px] font-black tracking-wider uppercase text-emerald-300">
-                      Live Patient Hub
-                    </span>
+                    <Download className="w-4 h-4" />
+                    <span>Install HomeFit Patient App</span>
+                  </button>
+                ) : (
+                  <div className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-homefit-green/10 border border-homefit-green/30 text-homefit-green text-xs font-bold">
+                    <span className="h-2 w-2 rounded-full bg-homefit-green animate-pulse" />
+                    Running in HomeFit App Mode
                   </div>
-
-                  {/* Smartphone Chassis Frame */}
-                  <div className="relative w-[280px] sm:w-[290px] rounded-[38px] p-2 bg-gradient-to-b from-slate-700 via-slate-800 to-slate-950 border border-white/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-black/50">
-                    {/* Screen Container */}
-                    <div className="relative rounded-[30px] overflow-hidden bg-slate-950 shadow-inner aspect-[1/2]">
-                      <Image
-                        src="/images/patienthub_app_preview.jpg"
-                        alt="Gait Physio Patient Hub Portal"
-                        width={512}
-                        height={1024}
-                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                        priority
-                      />
-                      {/* Subtle Glass Reflection */}
-                      <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.03] to-white/[0.10] pointer-events-none rounded-[30px]" />
-                    </div>
-                  </div>
-                </div>
+                )}
               </div>
-
             </div>
           </div>
 
@@ -1853,7 +1798,7 @@ export default function Home() {
                     App Already Installed!
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1 leading-relaxed">
-                    <strong>GaitPhysio Patient Hub</strong> is already installed on your device. You can launch it directly from your home screen, app drawer, or Windows Start Menu anytime!
+                    <strong>HomeFit Patient Hub</strong> is already installed on your device. You can launch it directly from your home screen, app drawer, or Windows Start Menu anytime!
                   </p>
                 </div>
 
@@ -2011,7 +1956,7 @@ export default function Home() {
                     Install on Your Computer
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1 leading-relaxed">
-                    Install the <strong>GaitPhysio Patient Hub</strong> directly to your Windows or Mac desktop for 1-click access:
+                    Install the <strong>HomeFit Patient Hub</strong> directly to your Windows or Mac desktop for 1-click access:
                   </p>
                 </div>
 
@@ -2022,7 +1967,7 @@ export default function Home() {
                   </div>
                   <div className="flex items-start gap-2.5">
                     <span className="w-5 h-5 rounded-full bg-brand-green text-white text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">2</span>
-                    <span>Click <strong>Install</strong> to add GaitPhysio to your Desktop &amp; Start Menu.</span>
+                    <span>Click <strong>Install</strong> to add HomeFit to your Desktop &amp; Start Menu.</span>
                   </div>
                 </div>
 
