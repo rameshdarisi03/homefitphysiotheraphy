@@ -1,5 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getFirebaseAdmin } from "@/lib/firebaseAdmin";
+import {
+  verifyFirebaseIdTokenRest,
+  getFirestoreDocRest,
+  patchFirestoreDocRest,
+} from "@/lib/firebaseRestAdmin";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 const ADMIN_PROFILES: Record<string, { name: string; role: "admin" }> = {
   "souravroyphysio@gmail.com": { name: "Dr. Sourav", role: "admin" },
@@ -15,8 +22,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Missing authorization token." }, { status: 401 });
     }
 
-    const { auth, db } = getFirebaseAdmin();
-    const decoded = await auth.verifyIdToken(token);
+    const decoded = await verifyFirebaseIdTokenRest(token);
+    if (!decoded) {
+      return NextResponse.json({ error: "Invalid or expired authorization token." }, { status: 401 });
+    }
+
     const email = (decoded.email || "").trim().toLowerCase();
     const adminMeta = ADMIN_PROFILES[email];
 
@@ -24,18 +34,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Not authorized for admin bootstrap." }, { status: 403 });
     }
 
-    const userRef = db.collection("users").doc(decoded.uid);
-    const existing = await userRef.get();
-
-    if (existing.exists) {
-      const data = existing.data() || {};
+    const existing = await getFirestoreDocRest("users", decoded.uid);
+    if (existing) {
       return NextResponse.json({
         success: true,
         profile: {
           uid: decoded.uid,
-          email: data.email || email,
-          role: data.role || adminMeta.role,
-          name: data.name || adminMeta.name,
+          email: existing.email || email,
+          role: existing.role || adminMeta.role,
+          name: existing.name || adminMeta.name,
         },
       });
     }
@@ -48,7 +55,7 @@ export async function POST(req: NextRequest) {
       createdAt: new Date().toISOString(),
     };
 
-    await userRef.set(profile);
+    await patchFirestoreDocRest("users", decoded.uid, profile);
 
     return NextResponse.json({ success: true, profile });
   } catch (err: any) {
