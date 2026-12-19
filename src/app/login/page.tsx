@@ -337,36 +337,41 @@ export default function Login() {
   const showProfilePicker = savedProfiles.length > 0 && !selectedProfile && !showDirectForm;
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center min-h-[92vh] px-4 py-10 sm:px-6 lg:px-8 bg-[#070d12] text-white relative overflow-hidden select-none">
+    <div className="flex flex-1 flex-col items-center justify-center min-h-[92vh] px-4 py-10 sm:px-6 lg:px-8 bg-brand-bg text-slate-900 relative overflow-hidden select-none">
       
       {/* Background Ambient Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-teal-950/40 via-[#070d12] to-[#04080b] pointer-events-none" />
-      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-brand-green/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="fixed inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute -top-40 -left-40 w-96 h-96 bg-brand-green/5 rounded-full blur-3xl" />
+        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-homefit-green/8 rounded-full blur-3xl" />
+      </div>
 
-      {/* Top Left Clinic Brand Star */}
+      {/* Top Left Clinic Brand */}
       <div className="absolute top-6 left-6 sm:top-8 sm:left-10 flex items-center gap-2.5 z-20">
-        <div className="w-8 h-8 rounded-xl bg-teal-900/40 border border-teal-500/30 p-1 flex items-center justify-center shadow-lg">
-          <img
-            src="/images/gait_physio_emblem.png"
-            alt="Gait Physio Clinic"
-            className="w-full h-full object-contain"
-          />
-        </div>
-        <span className="text-xs sm:text-sm font-black tracking-wider uppercase text-teal-300 hidden sm:inline">
-          Gait Physio Portal
+        <img
+          src="/images/homefit_logo.png"
+          alt="HomeFit Physiotherapy"
+          className="h-9 w-9 object-contain drop-shadow-sm"
+        />
+        <span
+          style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+          className="text-xs sm:text-sm font-bold tracking-tight hidden sm:inline whitespace-nowrap"
+        >
+          <span className="text-brand-green">HOME</span>
+          <span className="text-homefit-green">FIT</span>{" "}
+          <span className="text-brand-green">PHYSIOTHERAPY</span>
         </span>
       </div>
 
-      {/* Top Right "Edit" Button (Hotstar style - placed in top corner so it never overlaps title text) */}
+      {/* Top Right "Edit" Button */}
       {showProfilePicker && (
         <div className="absolute top-6 right-6 sm:top-8 sm:right-10 z-20">
           <button
             type="button"
             onClick={() => setIsEditMode(!isEditMode)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer shadow-md backdrop-blur-md ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer shadow-xs ${
               isEditMode
-                ? "bg-emerald-500 text-white shadow-emerald-500/30 ring-2 ring-emerald-400"
-                : "bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700"
+                ? "bg-[#4f8a0f] text-white ring-2 ring-[#4f8a0f]/30"
+                : "bg-white hover:bg-slate-50 text-slate-700 border border-slate-200"
             }`}
           >
             {isEditMode ? (
@@ -376,7 +381,7 @@ export default function Login() {
               </>
             ) : (
               <>
-                <Edit3 className="w-3.5 h-3.5 text-slate-300" />
+                <Edit3 className="w-3.5 h-3.5 text-slate-500" />
                 <span>Edit</span>
               </>
             )}
@@ -385,18 +390,18 @@ export default function Login() {
       )}
 
       {/* ========================================================================= */}
-      {/* SCENARIO 1: HOTSTAR "WHO'S LOGGING IN?" PROFILE SELECTION GRID             */}
+      {/* SCENARIO 1: "WHO'S LOGGING IN?" PROFILE SELECTION GRID                    */}
       {/* ========================================================================= */}
       {showProfilePicker && (
         <div className="w-full max-w-4xl mx-auto text-center z-10 space-y-10 animate-fade-in px-4">
           
-          {/* Header Row with Hotstar Title */}
+          {/* Header Row */}
           <div className="flex flex-col items-center justify-center pt-8 sm:pt-4">
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white drop-shadow-md">
+            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-brand-green">
               Who&apos;s logging in?
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 font-semibold mt-2 max-w-md mx-auto leading-relaxed">
-              Select your staff profile to enter your password and access clinic records.
+            <p className="text-xs sm:text-sm text-slate-500 font-semibold mt-2 max-w-md mx-auto leading-relaxed">
+              Select your staff profile to enter your password and access records.
             </p>
           </div>
 
@@ -413,7 +418,7 @@ export default function Login() {
                   <button
                     type="button"
                     onClick={(e) => handleDeleteProfile(e, prof.email)}
-                    className="absolute -top-1.5 -right-1.5 z-30 w-7 h-7 rounded-full bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center shadow-xl border-2 border-[#070d12] animate-bounce"
+                    className="absolute -top-1.5 -right-1.5 z-30 w-7 h-7 rounded-full bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center shadow-lg border-2 border-white animate-bounce"
                     title={`Remove ${prof.name} shortcut`}
                   >
                     <X className="w-4 h-4 font-black" />
@@ -422,11 +427,11 @@ export default function Login() {
 
                 {/* Circular Avatar */}
                 <div
-                  className={`w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr ${prof.avatarBg} p-1 shadow-2xl transition-transform duration-300 ${
-                    isEditMode ? "animate-pulse" : "group-hover:scale-108 group-hover:shadow-[0_0_25px_rgba(20,184,166,0.5)] group-active:scale-95"
+                  className={`w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-brand-green to-homefit-green p-1 shadow-md transition-transform duration-300 ${
+                    isEditMode ? "animate-pulse" : "group-hover:scale-105 group-hover:shadow-lg group-active:scale-95"
                   }`}
                 >
-                  <div className="w-full h-full rounded-full bg-[#0d141b] flex flex-col items-center justify-center text-white relative overflow-hidden border-2 border-white/20">
+                  <div className="w-full h-full rounded-full bg-white flex flex-col items-center justify-center text-slate-900 relative overflow-hidden border-2 border-white">
                     <span className="text-3xl sm:text-4xl select-none">
                       {prof.avatarEmoji || "🩺"}
                     </span>
@@ -434,16 +439,16 @@ export default function Login() {
                 </div>
 
                 {/* Profile Name & Role */}
-                <span className="mt-3.5 text-sm sm:text-base font-bold text-slate-200 group-hover:text-white transition-colors truncate max-w-[120px]">
+                <span className="mt-3.5 text-sm sm:text-base font-bold text-slate-800 group-hover:text-brand-green transition-colors truncate max-w-[120px]">
                   {prof.name}
                 </span>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-400/80 mt-0.5">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-homefit-green mt-0.5">
                   {prof.role}
                 </span>
               </div>
             ))}
 
-            {/* "+ Add" Staff Profile Tile (Hotstar style) */}
+            {/* "+ Add" Staff Profile Tile */}
             <div
               onClick={() => {
                 setShowDirectForm(true);
@@ -453,13 +458,13 @@ export default function Login() {
               }}
               className="group flex flex-col items-center cursor-pointer transition-all duration-300"
             >
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-dashed border-slate-700 group-hover:border-teal-400 bg-slate-900/60 group-hover:bg-slate-800/80 flex items-center justify-center text-slate-500 group-hover:text-teal-300 group-hover:scale-108 group-hover:shadow-[0_0_20px_rgba(20,184,166,0.3)] transition-all duration-300 group-active:scale-95">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-dashed border-slate-300 group-hover:border-brand-green bg-white group-hover:bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-brand-green group-hover:scale-105 shadow-xs transition-all duration-300 group-active:scale-95">
                 <Plus className="w-8 h-8 sm:w-10 sm:h-10" />
               </div>
-              <span className="mt-3.5 text-sm sm:text-base font-bold text-slate-400 group-hover:text-slate-200 transition-colors">
+              <span className="mt-3.5 text-sm sm:text-base font-bold text-slate-600 group-hover:text-brand-green transition-colors">
                 Add Staff
               </span>
-              <span className="text-[10px] font-semibold text-slate-600 mt-0.5">
+              <span className="text-[10px] font-semibold text-slate-400 mt-0.5">
                 New Login
               </span>
             </div>
@@ -470,14 +475,14 @@ export default function Login() {
             <button
               type="button"
               onClick={() => handleOpenForgotPassword()}
-              className="text-xs text-slate-400 hover:text-teal-300 transition-colors font-medium flex items-center gap-1.5 cursor-pointer"
+              className="text-xs text-slate-500 hover:text-brand-green transition-colors font-medium flex items-center gap-1.5 cursor-pointer"
             >
-              <KeyRound className="w-3.5 h-3.5 text-teal-400" />
+              <KeyRound className="w-3.5 h-3.5 text-brand-green" />
               <span>Forgot Password? Reset via Authenticator</span>
             </button>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-[10px] text-slate-500 font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5 text-teal-500" />
-              Protected by Enterprise Clinical Security
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-[10px] text-slate-500 font-semibold shadow-xs">
+              <ShieldCheck className="w-3.5 h-3.5 text-homefit-green" />
+              Protected by HomeFit Clinical Security
             </span>
           </div>
         </div>
@@ -488,13 +493,15 @@ export default function Login() {
       {/* ========================================================================= */}
       {selectedProfile && (
         <div className="w-full max-w-md mx-auto z-10 animate-fade-in px-4">
-          <div className="bg-slate-900/95 backdrop-blur-xl p-8 sm:p-10 rounded-3xl border border-slate-800 shadow-2xl space-y-6 relative overflow-hidden">
+          <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden relative">
+            <div className="h-1.5 w-full bg-gradient-to-r from-brand-green to-homefit-green" />
+            <div className="p-8 sm:p-10 space-y-6">
             
             {/* Back Button */}
             <button
               type="button"
               onClick={handleBackToProfiles}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-green hover:text-brand-green-hover hover:underline transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to profiles</span>
@@ -502,17 +509,17 @@ export default function Login() {
 
             {/* Profile Avatar Header */}
             <div className="text-center space-y-3 pt-2">
-              <div className="mx-auto w-20 h-20 rounded-full bg-gradient-to-tr from-teal-500 to-emerald-500 p-1 shadow-xl">
-                <div className="w-full h-full rounded-full bg-[#0d141b] flex items-center justify-center text-3xl">
+              <div className="mx-auto w-20 h-20 rounded-full bg-gradient-to-tr from-brand-green to-homefit-green p-1 shadow-md">
+                <div className="w-full h-full rounded-full bg-white flex items-center justify-center text-3xl">
                   {selectedProfile.avatarEmoji || "🩺"}
                 </div>
               </div>
 
               <div>
-                <h2 className="text-xl font-black text-white">
+                <h2 className="text-xl font-black text-slate-900">
                   {selectedProfile.name}
                 </h2>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-950/80 border border-teal-800 text-[10px] font-black uppercase tracking-wider text-teal-300 mt-1">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-green/10 border border-brand-green/20 text-[10px] font-black uppercase tracking-wider text-brand-green mt-1">
                   <UserCheck className="w-3 h-3" />
                   <span>{selectedProfile.role}</span>
                 </div>
@@ -521,7 +528,7 @@ export default function Login() {
 
             {/* Error Message */}
             {error && (
-              <div className="p-3.5 bg-red-950/40 border border-red-800 text-red-300 text-xs font-bold rounded-2xl animate-shake">
+              <div className="p-3.5 bg-red-50 border border-red-200 text-red-700 text-xs font-bold rounded-2xl animate-shake">
                 {error}
               </div>
             )}
@@ -529,29 +536,29 @@ export default function Login() {
             {/* Password Form (Email Locked) */}
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+                <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-2">
                   Account Email (Locked)
                 </label>
                 <div className="relative">
-                  <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-500" />
+                  <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
                   <input
                     type="email"
                     disabled
                     value={selectedProfile.email}
-                    className="w-full rounded-2xl border border-slate-800 bg-slate-950/70 pl-11 pr-4 py-3 text-xs font-semibold text-slate-300 cursor-not-allowed opacity-80"
+                    className="w-full rounded-2xl border border-slate-200 bg-slate-100 pl-11 pr-4 py-3 text-xs font-semibold text-slate-500 cursor-not-allowed"
                   />
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                  <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider">
                     Enter Password
                   </label>
                   <button
                     type="button"
                     onClick={() => handleOpenForgotPassword(selectedProfile.email)}
-                    className="text-[11px] font-semibold text-teal-400 hover:text-teal-300 transition-colors cursor-pointer"
+                    className="text-[11px] font-semibold text-brand-green hover:text-brand-green-hover hover:underline transition-colors cursor-pointer"
                   >
                     Forgot Password?
                   </button>
@@ -565,12 +572,12 @@ export default function Login() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full rounded-2xl border border-slate-700 bg-slate-950 pl-11 pr-11 py-3 text-xs font-semibold outline-none focus:border-teal-400 transition-colors text-white"
+                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-11 py-3 text-xs font-semibold outline-none focus:border-brand-green transition-colors text-slate-900"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3.5 top-3.5 text-slate-400 hover:text-slate-200"
+                    className="absolute right-3.5 top-3.5 text-slate-400 hover:text-slate-600 cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -580,7 +587,7 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-brand-green hover:from-emerald-500 hover:to-teal-500 text-white py-3.5 text-xs font-black shadow-lg shadow-emerald-950/50 transition-all duration-200 hover:scale-102 active:scale-98 disabled:opacity-50 cursor-pointer"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-green hover:bg-brand-green-hover text-white py-3.5 text-xs font-black shadow-md transition-all duration-200 active:scale-98 disabled:opacity-50 cursor-pointer"
               >
                 {loading ? (
                   <>
@@ -597,10 +604,11 @@ export default function Login() {
               <button
                 type="button"
                 onClick={handleBackToProfiles}
-                className="text-xs text-slate-400 hover:text-teal-300 transition-colors font-medium"
+                className="text-xs text-slate-500 hover:text-brand-green transition-colors font-medium cursor-pointer"
               >
                 Not {selectedProfile.name}? <span className="underline font-bold">Switch Account</span>
               </button>
+            </div>
             </div>
           </div>
         </div>
@@ -611,13 +619,15 @@ export default function Login() {
       {/* ========================================================================= */}
       {(showDirectForm || savedProfiles.length === 0) && !selectedProfile && (
         <div className="w-full max-w-md mx-auto z-10 animate-fade-in px-4">
-          <div className="bg-slate-900/95 backdrop-blur-xl p-8 sm:p-10 rounded-3xl border border-slate-800 shadow-2xl space-y-6 relative overflow-hidden">
+          <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden relative">
+            <div className="h-1.5 w-full bg-gradient-to-r from-brand-green to-homefit-green" />
+            <div className="p-8 sm:p-10 space-y-6">
             
             {savedProfiles.length > 0 && (
               <button
                 type="button"
                 onClick={handleBackToProfiles}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-green hover:text-brand-green-hover hover:underline transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back to profile picker</span>
@@ -625,29 +635,36 @@ export default function Login() {
             )}
 
             {/* Header */}
-            <div className="text-center space-y-2">
-              <div className="flex justify-center">
-                <div className="h-12 w-12 rounded-2xl bg-teal-950/80 border border-teal-500/30 flex items-center justify-center text-teal-400 shadow-lg">
-                  <Sparkles className="h-6 w-6" />
-                </div>
+            <div className="text-center flex flex-col items-center space-y-2">
+              <img
+                src="/images/homefit_logo.png"
+                alt="HomeFit Physiotherapy Logo"
+                className="h-14 w-14 object-contain drop-shadow-sm"
+              />
+              <div>
+                <h1
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                  className="text-lg sm:text-xl font-bold tracking-tight flex items-center justify-center whitespace-nowrap"
+                >
+                  <span className="text-brand-green">HOME</span>
+                  <span className="text-homefit-green">FIT</span>{" "}
+                  <span className="text-brand-green ml-1">PHYSIOTHERAPY</span>
+                </h1>
+                <p className="text-[10px] text-homefit-green font-extrabold uppercase tracking-[0.2em] mt-1">
+                  Staff Management Login
+                </p>
               </div>
-              <h2 className="text-2xl font-black tracking-tight text-white">
-                Staff Management Login
-              </h2>
-              <p className="text-xs text-slate-400 font-medium">
-                Log in with your clinic credentials. A 1-tap fast profile shortcut will be created for this device.
-              </p>
             </div>
 
             {error && (
-              <div className="p-3.5 bg-red-950/40 border border-red-800 text-red-300 text-xs font-bold rounded-2xl animate-shake">
+              <div className="p-3.5 bg-red-50 border border-red-200 text-red-700 text-xs font-bold rounded-2xl animate-shake">
                 {error}
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+                <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-2">
                   Staff Email Address
                 </label>
                 <div className="relative">
@@ -657,21 +674,21 @@ export default function Login() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="doctor@gaitphysio.com"
-                    className="w-full rounded-2xl border border-slate-700 bg-slate-950 pl-11 pr-4 py-3 text-xs font-semibold outline-none focus:border-teal-400 transition-colors text-white"
+                    placeholder="doctor@homefitphysio.com"
+                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-4 py-3 text-xs font-semibold outline-none focus:border-brand-green transition-colors text-slate-900"
                   />
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                  <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider">
                     Password
                   </label>
                   <button
                     type="button"
                     onClick={() => handleOpenForgotPassword(email)}
-                    className="text-[11px] font-semibold text-teal-400 hover:text-teal-300 transition-colors cursor-pointer"
+                    className="text-[11px] font-semibold text-brand-green hover:text-brand-green-hover hover:underline transition-colors cursor-pointer"
                   >
                     Forgot Password?
                   </button>
@@ -684,12 +701,12 @@ export default function Login() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full rounded-2xl border border-slate-700 bg-slate-950 pl-11 pr-11 py-3 text-xs font-semibold outline-none focus:border-teal-400 transition-colors text-white"
+                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-11 py-3 text-xs font-semibold outline-none focus:border-brand-green transition-colors text-slate-900"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3.5 top-3.5 text-slate-400 hover:text-slate-200"
+                    className="absolute right-3.5 top-3.5 text-slate-400 hover:text-slate-600 cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -699,7 +716,7 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-brand-green hover:from-emerald-500 hover:to-teal-500 text-white py-3.5 text-xs font-black shadow-lg shadow-emerald-950/50 transition-all duration-200 hover:scale-102 active:scale-98 disabled:opacity-50 cursor-pointer mt-2"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-green hover:bg-brand-green-hover text-white py-3.5 text-xs font-black shadow-md transition-all duration-200 active:scale-98 disabled:opacity-50 cursor-pointer mt-2"
               >
                 {loading ? (
                   <>
@@ -707,16 +724,17 @@ export default function Login() {
                     <span>Signing in...</span>
                   </>
                 ) : (
-                  <span>Sign In & Create Profile</span>
+                  <span>Sign In &amp; Create Profile</span>
                 )}
               </button>
             </form>
 
             <div className="text-center pt-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/80 border border-slate-800 text-slate-500 text-[9px] font-bold tracking-wider">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-slate-500 text-[9px] font-bold tracking-wider">
+                <span className="h-1.5 w-1.5 rounded-full bg-homefit-green animate-pulse" />
                 MANAGEMENT PORTAL PWA (MULTI-ACCOUNT ENGINE)
               </span>
+            </div>
             </div>
           </div>
         </div>
@@ -726,74 +744,76 @@ export default function Login() {
       {/* FORGOT PASSWORD MODAL (GOOGLE/MICROSOFT AUTHENTICATOR TOTP)              */}
       {/* ========================================================================= */}
       {isForgotModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-slate-900 border border-slate-700/80 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative space-y-5 text-left">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden max-w-md w-full shadow-2xl relative text-left">
+            <div className="h-1.5 w-full bg-gradient-to-r from-brand-green to-homefit-green" />
+            <div className="p-6 sm:p-8 space-y-5 relative">
             {/* Close Button */}
             <button
               type="button"
               onClick={() => setIsForgotModalOpen(false)}
-              className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+              className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
 
             {/* Modal Header */}
             <div className="flex items-center gap-3">
-              <div className="h-11 w-11 rounded-2xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-400 shrink-0">
+              <div className="h-11 w-11 rounded-2xl bg-brand-green/10 border border-brand-green/20 flex items-center justify-center text-brand-green shrink-0">
                 <Smartphone className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-white">Reset Password</h3>
-                <p className="text-xs text-slate-400">Via Google/Microsoft Authenticator</p>
+                <h3 className="text-lg font-black text-slate-900">Reset Password</h3>
+                <p className="text-xs text-slate-500">Via Google/Microsoft Authenticator</p>
               </div>
             </div>
 
             {/* How it works guidance */}
-            <div className="p-3 bg-teal-950/40 border border-teal-800/40 rounded-2xl text-[11px] text-teal-200/90 leading-relaxed space-y-1">
-              <div className="flex items-center gap-1.5 font-bold text-teal-300">
-                <QrCode className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+            <div className="p-3 bg-brand-green/5 border border-brand-green/20 rounded-2xl text-[11px] text-slate-700 leading-relaxed space-y-1">
+              <div className="flex items-center gap-1.5 font-bold text-brand-green">
+                <QrCode className="w-3.5 h-3.5 text-brand-green shrink-0" />
                 <span>How to get your 6-digit code:</span>
               </div>
-              <p className="text-[10.5px] text-slate-300 leading-normal">
+              <p className="text-[10.5px] text-slate-600 leading-normal">
                 This code comes from the <strong>Google Authenticator</strong> app on your mobile phone after scanning your staff QR code (generated in <em>Dashboard → Staff Management</em>).
               </p>
             </div>
 
             {forgotSuccess ? (
               <div className="space-y-4 py-2 text-center">
-                <div className="mx-auto w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <div className="mx-auto w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[#4f8a0f]">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <div>
-                  <h4 className="text-base font-bold text-white">Password Reset Successful!</h4>
-                  <p className="text-xs text-slate-300 mt-1">
+                  <h4 className="text-base font-bold text-slate-900">Password Reset Successful!</h4>
+                  <p className="text-xs text-slate-600 mt-1">
                     Your password has been securely updated. You can now unlock your portal session with your new password.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsForgotModalOpen(false)}
-                  className="w-full py-3 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-lg shadow-teal-950/40 transition-all cursor-pointer"
+                  className="w-full py-3 rounded-full bg-brand-green hover:bg-brand-green-hover text-white font-bold text-xs shadow-md transition-all cursor-pointer"
                 >
-                  Done & Back to Login
+                  Done &amp; Back to Login
                 </button>
               </div>
             ) : (
               <form onSubmit={handleForgotSubmit} className="space-y-4">
                 {/* Account Email */}
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                  <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
                     Staff Email Address
                   </label>
                   <div className="relative">
-                    <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-500" />
+                    <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
                     <input
                       type="email"
                       required
                       value={forgotEmail}
                       onChange={(e) => setForgotEmail(e.target.value)}
-                      placeholder="doctor@gaitphysio.com"
-                      className="w-full rounded-2xl border border-slate-700 bg-slate-950 pl-11 pr-4 py-2.5 text-xs font-semibold text-white outline-none focus:border-teal-400 transition-colors"
+                      placeholder="doctor@homefitphysio.com"
+                      className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-4 py-2.5 text-xs font-semibold text-slate-900 outline-none focus:border-brand-green transition-colors"
                     />
                   </div>
                 </div>
@@ -801,10 +821,10 @@ export default function Login() {
                 {/* 6-Digit Authenticator Code */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider">
                       6-Digit Authenticator Code
                     </label>
-                    <span className="text-[10px] text-teal-400 font-medium">From Authenticator App</span>
+                    <span className="text-[10px] text-brand-green font-medium">From Authenticator App</span>
                   </div>
                   <div className="relative">
                     <Smartphone className="absolute left-3.5 top-3.5 h-4 w-4 text-brand-green" />
@@ -818,17 +838,17 @@ export default function Login() {
                       value={totpCode}
                       onChange={(e) => setTotpCode(e.target.value)}
                       placeholder="123 456"
-                      className="w-full rounded-2xl border border-slate-700 bg-slate-950 pl-11 pr-4 py-2.5 text-sm font-mono font-bold tracking-widest text-teal-300 outline-none focus:border-teal-400 transition-colors"
+                      className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-4 py-2.5 text-sm font-mono font-bold tracking-widest text-brand-green outline-none focus:border-brand-green transition-colors"
                     />
                   </div>
-                  <p className="text-[10px] text-slate-400 mt-1">
-                    Open Google Authenticator, Microsoft Authenticator, or Apple Passwords and enter the current code for Gait Physio Clinic.
+                  <p className="text-[10px] text-slate-500 mt-1">
+                    Open Google Authenticator, Microsoft Authenticator, or Apple Passwords and enter the current code for HomeFit Physiotherapy.
                   </p>
                 </div>
 
                 {/* New Password */}
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                  <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
                     New Password (Min 6 Characters)
                   </label>
                   <div className="relative">
@@ -839,12 +859,12 @@ export default function Login() {
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full rounded-2xl border border-slate-700 bg-slate-950 pl-11 pr-11 py-2.5 text-xs font-semibold text-white outline-none focus:border-teal-400 transition-colors"
+                      className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-11 py-2.5 text-xs font-semibold text-slate-900 outline-none focus:border-brand-green transition-colors"
                     />
                     <button
                       type="button"
                       onClick={() => setShowNewPassword(!showNewPassword)}
-                      className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-200"
+                      className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 cursor-pointer"
                     >
                       {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -853,7 +873,7 @@ export default function Login() {
 
                 {/* Confirm Password */}
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                  <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
                     Confirm New Password
                   </label>
                   <div className="relative">
@@ -864,7 +884,7 @@ export default function Login() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full rounded-2xl border border-slate-700 bg-slate-950 pl-11 pr-4 py-2.5 text-xs font-semibold text-white outline-none focus:border-teal-400 transition-colors"
+                      className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-4 py-2.5 text-xs font-semibold text-slate-900 outline-none focus:border-brand-green transition-colors"
                     />
                   </div>
                 </div>
@@ -873,15 +893,15 @@ export default function Login() {
                 {forgotError && (
                   <div className={`p-3 rounded-2xl border text-xs font-medium ${
                     notConfigured 
-                      ? "bg-amber-950/40 border-amber-600/50 text-amber-200" 
-                      : "bg-red-950/40 border-red-800 text-red-300"
+                      ? "bg-amber-50 border-amber-200 text-amber-800" 
+                      : "bg-red-50 border-red-200 text-red-700"
                   }`}>
                     <div className="flex items-start gap-2">
                       <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                       <div>
                         {forgotError}
                         {notConfigured && (
-                          <div className="mt-2 text-[11px] text-amber-300/90 bg-black/30 p-2 rounded-xl border border-amber-500/20">
+                          <div className="mt-2 text-[11px] text-amber-700 bg-white/80 p-2 rounded-xl border border-amber-200">
                             <strong>Clinic Safety Net:</strong> Ask your Lead Administrator to go to <em>Dashboard → Staff Management</em>. They can reset your password immediately or provide your Authenticator QR code.
                           </div>
                         )}
@@ -894,7 +914,7 @@ export default function Login() {
                 <button
                   type="submit"
                   disabled={forgotLoading}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white py-3 text-xs font-black shadow-lg shadow-teal-950/50 transition-all cursor-pointer disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-green hover:bg-brand-green-hover text-white py-3 text-xs font-black shadow-md transition-all cursor-pointer disabled:opacity-50"
                 >
                   {forgotLoading ? (
                     <>
@@ -902,19 +922,20 @@ export default function Login() {
                       <span>Verifying TOTP Code...</span>
                     </>
                   ) : (
-                    <span>Verify Code & Reset Password</span>
+                    <span>Verify Code &amp; Reset Password</span>
                   )}
                 </button>
 
                 {/* Footnote */}
                 <div className="text-center pt-1">
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-500">
                     Haven&apos;t set up Authenticator yet or lost your phone?{" "}
-                    <span className="text-teal-400 font-semibold">Contact Clinic Admin</span> for an instant password override.
+                    <span className="text-brand-green font-semibold">Contact Clinic Admin</span> for an instant password override.
                   </p>
                 </div>
               </form>
             )}
+            </div>
           </div>
         </div>
       )}
