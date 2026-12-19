@@ -1,36 +1,36 @@
 {
-  "id": "gaitphysio-patient-hub-portal",
-  "name": "GaitPhysio Patient Hub",
-  "short_name": "Patient Hub",
-  "description": "Patient recovery dashboard, exercise routines, and appointment manager for Gait Physio Clinic",
+  "id": "homefit-patient-hub-portal",
+  "name": "HomeFit Patient Hub",
+  "short_name": "HomeFit Hub",
+  "description": "Home-visit exercise routines, visit schedule, and recovery tracker for HomeFit Physiotherapy",
   "start_url": "/patienthub",
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "background_color": "#ffffff",
-  "theme_color": "#062e36",
+  "theme_color": "#1a4b84",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/images/gait_pwa_icon_192.png",
+      "src": "/images/homefit_pwa_192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/images/gait_pwa_splash.png",
+      "src": "/images/homefit_pwa_512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/images/gait_pwa_icon_192.png",
+      "src": "/images/homefit_pwa_192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/images/gait_pwa_splash.png",
+      "src": "/images/homefit_pwa_512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -40,8 +40,7 @@
     {
       "platform": "webapp",
       "url": "/manifest-patient.json",
-      "id": "gaitphysio-patient-hub-portal"
+      "id": "homefit-patient-hub-portal"
     }
   ]
 }
-

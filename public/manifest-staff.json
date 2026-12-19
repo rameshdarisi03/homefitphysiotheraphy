@@ -1,37 +1,37 @@
 {
-  "id": "gaitphysio-staff-management-portal",
-  "name": "Gait Physio Portal",
-  "short_name": "Gait Physio Portal",
-  "description": "Exclusive staff management portal, clinic appointments, patient clinical database, and billing operations for Gait Physio Clinic",
+  "id": "homefit-therapist-portal",
+  "name": "HomeFit Therapist Portal",
+  "short_name": "HomeFit Portal",
+  "description": "Therapist management portal, home-visit appointments, patient records, and billing for HomeFit Physiotherapy",
   "start_url": "/dashboard",
   "scope": "/dashboard/",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "background_color": "#ffffff",
-  "theme_color": "#062e36",
+  "theme_color": "#1a4b84",
   "orientation": "any",
   "categories": ["medical", "business", "productivity"],
   "icons": [
     {
-      "src": "/images/gait_pwa_icon_192.png",
+      "src": "/images/homefit_pwa_192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/images/gait_pwa_splash.png",
+      "src": "/images/homefit_pwa_512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/images/gait_pwa_icon_192.png",
+      "src": "/images/homefit_pwa_192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/images/gait_pwa_splash.png",
+      "src": "/images/homefit_pwa_512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -41,8 +41,7 @@
     {
       "platform": "webapp",
       "url": "/manifest-staff.json",
-      "id": "gaitphysio-staff-management-portal"
+      "id": "homefit-therapist-portal"
     }
   ]
 }
-
