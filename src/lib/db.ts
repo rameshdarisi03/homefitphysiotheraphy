@@ -120,6 +120,7 @@ export const DEFAULT_TEAM_MEMBERS: TeamDoctorProfile[] = [
 
 export interface ClinicConfig {
   enablePublicBooking?: boolean; // Master toggle for public online booking access
+  showRecoveryStories?: boolean; // Master toggle for Patient Recovery Stories video section on homepage
   weeklyHolidays: {
     sunday: boolean;
     monday: boolean;
@@ -172,6 +173,7 @@ export interface HeroPresetOption {
 // Default Configuration fallback
 export const DEFAULT_CLINIC_CONFIG: ClinicConfig = {
   enablePublicBooking: true,
+  showRecoveryStories: false,
   weeklyHolidays: {
     sunday: false,
     monday: false,

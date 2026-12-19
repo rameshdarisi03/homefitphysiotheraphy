@@ -1364,8 +1364,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Patient Recovery Stories Video Showcase (Right after Team) */}
-      <RecoveryStoriesCarousel />
+      {/* Patient Recovery Stories Video Showcase (Controlled from Dashboard Settings) */}
+      {clinicConfig.showRecoveryStories === true && <RecoveryStoriesCarousel />}
 
       {/* Real Google Reviews Showcase (Patient Stories) */}
       <section id="testimonials" className="bg-brand-sand/40 dark:bg-slate-955 py-24 overflow-hidden relative border-y border-slate-200/60 dark:border-slate-850">

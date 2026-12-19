@@ -97,6 +97,14 @@ function computeConfigDiff(
     });
   }
 
+  // 1b. Recovery Stories toggle
+  if (Boolean(initial.showRecoveryStories) !== Boolean(current.showRecoveryStories)) {
+    diffs.push({
+      category: "Recovery Stories",
+      detail: current.showRecoveryStories ? "Shown on Homepage" : "Hidden from Homepage",
+    });
+  }
+
   // 2. Slot duration
   if (initial.slotDuration !== current.slotDuration) {
     diffs.push({
@@ -1540,6 +1548,63 @@ export default function DashboardSettings() {
                 >
                   <Power className="w-3.5 h-3.5" />
                   <span>{config.enablePublicBooking !== false ? "Disable Online Booking" : "Enable Online Booking"}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Patient Recovery Stories Videos Toggle Card */}
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 rounded-[2rem] shadow-sm space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 ${
+                    config.showRecoveryStories === true
+                      ? "bg-emerald-500/10 text-brand-green"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-500"
+                  }`}>
+                    <Sparkles className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-black text-brand-charcoal dark:text-white text-sm sm:text-base leading-none">
+                      Patient Recovery Stories (Videos)
+                    </h3>
+                    <p className="text-[10px] text-slate-400 mt-1 font-semibold">
+                      Show or hide the Recovery Stories video carousel on the homepage
+                    </p>
+                  </div>
+                </div>
+
+                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                  config.showRecoveryStories === true
+                    ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
+                    : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+                }`}>
+                  <span className={`h-1.5 w-1.5 rounded-full ${config.showRecoveryStories === true ? "bg-emerald-500 animate-pulse" : "bg-slate-400"}`} />
+                  {config.showRecoveryStories === true ? "Stories: Visible" : "Stories: Hidden"}
+                </span>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-50/80 dark:bg-slate-950 p-4.5 rounded-2xl border border-slate-200/60 dark:border-slate-800">
+                <p className="text-xs text-slate-600 dark:text-slate-300 font-semibold leading-relaxed max-w-md">
+                  {config.showRecoveryStories === true
+                    ? "Visible: Patient recovery story videos are displayed on the public homepage."
+                    : "Hidden: Recovery story videos are hidden from the public homepage until you upload your videos and turn this on."}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfig((prev) => ({ ...prev, showRecoveryStories: prev.showRecoveryStories !== true }));
+                    setIsDirty(true);
+                    setSavedSuccess(false);
+                  }}
+                  className={`px-4 py-2.5 rounded-xl font-black text-xs transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
+                    config.showRecoveryStories === true
+                      ? "bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300"
+                      : "bg-brand-green text-white hover:bg-brand-green-hover shadow-sm"
+                  }`}
+                >
+                  <Power className="w-3.5 h-3.5" />
+                  <span>{config.showRecoveryStories === true ? "Hide Stories on Homepage" : "Show Stories on Homepage"}</span>
                 </button>
               </div>
             </div>

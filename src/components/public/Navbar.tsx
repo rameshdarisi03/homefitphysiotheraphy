@@ -109,7 +109,7 @@ export default function Navbar() {
   const primaryNavLinks: NavItem[] = [
     { name: "Services", href: "/#services", sectionId: "services" },
     { name: "Team", href: "/#team", sectionId: "team" },
-    { name: "Stories", href: "/#stories", sectionId: "stories" },
+    ...(clinicConfig.showRecoveryStories === true ? [{ name: "Stories", href: "/#stories", sectionId: "stories" }] : []),
     { name: "Locations", href: "/#locations", sectionId: "locations" },
     ...(FEATURES.enablePatientHub ? [{ name: "Patient Hub", href: "/#patient-hub", sectionId: "patient-hub" }] : [])
   ];
@@ -122,7 +122,7 @@ export default function Navbar() {
     { name: "Home", href: "/#home", sectionId: "home" },
     { name: "Services", href: "/#services", sectionId: "services" },
     { name: "Team", href: "/#team", sectionId: "team" },
-    { name: "Stories", href: "/#stories", sectionId: "stories" },
+    ...(clinicConfig.showRecoveryStories === true ? [{ name: "Stories", href: "/#stories", sectionId: "stories" }] : []),
     { name: "Locations", href: "/#locations", sectionId: "locations" },
     ...(FEATURES.enablePatientHub ? [{ name: "Patient Hub", href: "/#patient-hub", sectionId: "patient-hub" }] : [])
   ];
