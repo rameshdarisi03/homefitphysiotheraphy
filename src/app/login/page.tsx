@@ -728,13 +728,6 @@ export default function Login() {
                 )}
               </button>
             </form>
-
-            <div className="text-center pt-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-slate-500 text-[9px] font-bold tracking-wider">
-                <span className="h-1.5 w-1.5 rounded-full bg-homefit-green animate-pulse" />
-                MANAGEMENT PORTAL PWA (MULTI-ACCOUNT ENGINE)
-              </span>
-            </div>
             </div>
           </div>
         </div>
