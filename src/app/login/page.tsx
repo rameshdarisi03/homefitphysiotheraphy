@@ -242,7 +242,36 @@ export default function Login() {
     }
   };
 
-  // Submit Login (Handles both Hotstar Profile selection and new staff login)
+  const isDefaultAdminEmail = (targetEmail: string) =>
+    targetEmail === "souravroyphysio@gmail.com" || targetEmail === "rameshdarisi01@gmail.com";
+
+  const bootstrapAdminDoc = async (fbUser: { uid: string; email: string | null }, targetEmail: string) => {
+    const defaultRole = "admin" as const;
+    const defaultName =
+      targetEmail === "souravroyphysio@gmail.com" ? "Dr. Sourav" : "Ramesh Darisi";
+    const userDocRef = doc(db, "users", fbUser.uid);
+    const profile = {
+      uid: fbUser.uid,
+      email: fbUser.email || targetEmail,
+      role: defaultRole,
+      name: defaultName,
+      createdAt: Timestamp.now(),
+    };
+    await setDoc(userDocRef, profile);
+
+    localStorage.setItem("gpc_user", JSON.stringify(profile));
+    document.cookie = `gpc_session=${defaultRole}; path=/`;
+
+    persistStaffProfile({
+      email: profile.email,
+      name: profile.name,
+      role: profile.role,
+    });
+
+    router.replace("/dashboard");
+  };
+
+  // Submit Login (Handles both profile selection and direct staff login)
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -272,7 +301,7 @@ export default function Login() {
         localStorage.setItem("gpc_user", JSON.stringify(userSession));
         document.cookie = `gpc_session=${userSession.role}; path=/`;
 
-        // Automatically save profile to Hotstar multi-profile switcher
+        // Automatically save profile to multi-profile switcher
         persistStaffProfile({
           email: userSession.email,
           name: userSession.name,
@@ -280,6 +309,9 @@ export default function Login() {
         });
 
         router.replace("/dashboard");
+      } else if (isDefaultAdminEmail(targetEmail)) {
+        await bootstrapAdminDoc(fbUser, targetEmail);
+        return;
       } else {
         setError("Access Denied. Your profile was not found in the staff database.");
         setLoading(false);
@@ -288,36 +320,10 @@ export default function Login() {
       console.warn("Login attempt failed. Checking bootstrap rules...", err.code);
 
       // 3. Fallback Bootstrapping for HomeFit Physiotherapy Admin Accounts
-      if (
-        (targetEmail === "souravroyphysio@gmail.com" && password === "def12345") ||
-        (targetEmail === "rameshdarisi01@gmail.com" && password === "def12345")
-      ) {
+      if (isDefaultAdminEmail(targetEmail) && password === "def12345") {
         try {
-          const defaultRole = "admin" as const;
-          const defaultName =
-            targetEmail === "souravroyphysio@gmail.com" ? "Dr. Sourav" : "Ramesh Darisi";
-
           const cred = await createUserWithEmailAndPassword(auth, targetEmail, password);
-          const userDocRef = doc(db, "users", cred.user.uid);
-          const profile = {
-            uid: cred.user.uid,
-            email: targetEmail,
-            role: defaultRole,
-            name: defaultName,
-            createdAt: Timestamp.now(),
-          };
-          await setDoc(userDocRef, profile);
-
-          localStorage.setItem("gpc_user", JSON.stringify(profile));
-          document.cookie = `gpc_session=${defaultRole}; path=/`;
-
-          persistStaffProfile({
-            email: profile.email,
-            name: profile.name,
-            role: profile.role,
-          });
-
-          router.replace("/dashboard");
+          await bootstrapAdminDoc(cred.user, targetEmail);
           return;
         } catch (createErr: any) {
           console.error("Auto bootstrap registration failed:", createErr);
