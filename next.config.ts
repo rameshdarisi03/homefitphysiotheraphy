@@ -37,7 +37,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/locate-us",
-        destination: "/#locate-us",
+        destination: "/#locations",
         permanent: true,
       },
     ];

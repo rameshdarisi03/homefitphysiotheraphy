@@ -1337,25 +1337,17 @@ export default function Home() {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-2 flex flex-col sm:flex-row gap-2.5">
-                    {clinicConfig.enablePublicBooking !== false && (
+                  {clinicConfig.enablePublicBooking !== false && (
+                    <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-2">
                       <Link
                         href={`/book?therapist=${encodeURIComponent(doctor.name)}`}
-                        className="flex-1 inline-flex min-h-[44px] items-center justify-center gap-2 bg-[#4f8a0f] hover:bg-[#3f710a] text-white text-sm font-bold py-2.5 px-4 rounded-xl shadow-xs transition-colors"
+                        className="w-full inline-flex min-h-[44px] items-center justify-center gap-2 bg-[#4f8a0f] hover:bg-[#3f710a] text-white text-sm font-bold py-2.5 px-4 rounded-xl shadow-xs transition-colors"
                       >
                         <Calendar className="w-4 h-4" />
                         <span>Book Home Visit</span>
                       </Link>
-                    )}
-
-                    <Link
-                      href={`/team#${doctor.id}`}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 text-xs sm:text-sm font-bold py-2.5 px-4 rounded-xl transition-colors bg-slate-50 dark:bg-slate-800/70 hover:bg-brand-green hover:text-white text-brand-green dark:text-slate-200 border border-slate-200 dark:border-slate-700"
-                    >
-                      <span>View Profile</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
+                    </div>
+                  )}
                 </div>
               );
             })}

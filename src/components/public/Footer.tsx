@@ -40,8 +40,8 @@ export default function Footer() {
     .filter(Boolean);
 
   const footerLinks = [
-    { name: "Services Directory", href: "/services" },
-    { name: "Our Specialists", href: "/team" },
+    { name: "Services Directory", href: "/#services" },
+    { name: "Our Specialists", href: "/#team" },
     { name: "Serviceable Locations", href: "/#locations" },
   ];
 
