@@ -862,7 +862,7 @@ export async function queryFirestoreCollectionRest(
 
 
 /**
- * Verifies a Firebase ID token using Google's public OAuth2 tokeninfo endpoint.
+ * Verifies a Firebase Auth ID token using Firebase Identity Toolkit's accounts:lookup REST API.
  * 100% serverless safe - requires zero native SDKs.
  */
 export async function verifyFirebaseIdTokenRest(
@@ -870,14 +870,24 @@ export async function verifyFirebaseIdTokenRest(
 ): Promise<{ uid: string; email?: string } | null> {
   if (!idToken || typeof idToken !== "string") return null;
   try {
+    const accessToken = await getGoogleAccessToken();
+    const { projectId } = getCredentials();
     const res = await fetch(
-      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`
+      `https://identitytoolkit.googleapis.com/v1/projects/${projectId}/accounts:lookup`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ idToken }),
+      }
     );
     if (!res.ok) return null;
     const data = await res.json();
-    const projectId = process.env.FIREBASE_PROJECT_ID || DEFAULT_PROJECT_ID;
-    if (data.sub && (data.aud === projectId || String(data.aud).includes(projectId))) {
-      return { uid: data.sub, email: data.email };
+    const user = Array.isArray(data.users) ? data.users[0] : null;
+    if (user?.localId) {
+      return { uid: user.localId, email: user.email };
     }
     return null;
   } catch {
