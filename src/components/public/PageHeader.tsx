@@ -10,13 +10,20 @@ export default function PageHeader({ title, description, subtitle }: PageHeaderP
   const displayText = description || subtitle || "";
 
   return (
-    <section className="relative overflow-hidden bg-brand-sand dark:bg-slate-900/80 py-14 sm:py-16 text-center border-b border-slate-200/60 dark:border-slate-800 transition-colors">
-      {/* Decorative blurred circles for an organic, clinical feel */}
-      <div className="absolute top-0 right-10 w-32 h-32 bg-brand-green/10 dark:bg-brand-green/15 rounded-full blur-2xl" />
-      <div className="absolute bottom-0 left-10 w-44 h-44 bg-brand-green/5 dark:bg-brand-green/10 rounded-full blur-3xl" />
+    <section
+      className={`relative overflow-hidden bg-brand-sand dark:bg-slate-900/80 ${
+        displayText ? "py-12 sm:py-14" : "py-9 sm:py-11"
+      } text-center border-b border-slate-200/70 dark:border-slate-800 transition-colors`}
+    >
+      {/* Decorative blurred circles in HomeFit Royal Blue & Fit Green */}
+      <div className="absolute -top-6 right-10 w-36 h-36 bg-homefit-green/12 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute -bottom-8 left-10 w-44 h-44 bg-brand-green/8 rounded-full blur-3xl pointer-events-none" />
       
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 relative z-10 space-y-3 sm:space-y-4">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-brand-charcoal dark:text-white">
+        <h1
+          style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+          className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-brand-green dark:text-white"
+        >
           {title}
         </h1>
         {displayText && (

@@ -74,12 +74,16 @@ function BookingFormContent() {
 
   const servicesList = [
     "General Physiotherapy Consultation",
-    "Gait & Biomechanical Analysis",
-    "Sports Injury Rehabilitation",
-    "Spine & Musculoskeletal Care",
-    "Post-Operative Orthopedic Care",
-    "Dry Needling & Myofascial Release",
-    "Custom Insoles & Orthotics Fitment",
+    "Low Back Pain & Sciatica",
+    "Neck Pain & Stiffness",
+    "Post-Surgical Rehabilitation",
+    "Shoulder Pain & Frozen Shoulder",
+    "Knee Pain & Arthritis",
+    "Heel Pain & Ankle Sprain",
+    "Bell's Palsy / Facial Palsy",
+    "Dry Needling & Cupping Therapy",
+    "Manual Therapy & Myofascial Release",
+    "TENS, IFT & Ultrasound Therapy",
   ];
 
   // Load clinic config
@@ -356,10 +360,7 @@ function BookingFormContent() {
 
   return (
     <div className="flex flex-col w-full min-h-screen">
-      <PageHeader
-        title="Schedule an Appointment"
-        description="Book your physical therapy session or gait analysis. View real-time availability on the right and fill in your details to reserve your slot."
-      />
+      <PageHeader title="Book Home Visit" />
 
       <section className="py-16 bg-brand-bg dark:bg-slate-900 flex-grow">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
@@ -724,7 +725,7 @@ function BookingFormContent() {
                   <button
                     type="submit"
                     disabled={submitting || !formData.slot || isWeeklyHoliday || !acceptedPolicy}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-brand-green hover:bg-brand-green-hover text-white px-10 py-4 text-sm font-bold shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105 active:scale-95"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] text-white px-10 py-4 text-sm font-bold shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105 active:scale-95"
                   >
                     {submitting ? (
                       <>
