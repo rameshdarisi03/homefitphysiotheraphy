@@ -466,69 +466,38 @@ export default function Home() {
 
 
 
-  // Real Google Reviews from Gait Physio Clinic Profile (4.9 Rating • 117+ Reviews)
+  // Real Google Reviews from HomeFit Physiotherapy Profile (5.0 Rating)
   const googleReviews = [
     {
-      name: "Krutika Kulkarni",
-      avatarText: "K",
-      avatarBg: "bg-emerald-600",
-      reviewsCount: "2 reviews • 1 photo",
-      rating: 5,
-      timeAgo: "2 months ago",
-      condition: "Tailbone Pain (Coccydynia)",
-      comment: "I visited Gait Physio Clinic for treatment of coccydynia (tailbone pain), which developed after a long flight while traveling with my child. After reading reviews on Practo, I decided to visit the clinic and initially enrolled for 7 sessions. Dr. Charmi and Dr. Kinnera diagnosed the issue accurately and provided tailored manual therapy with ultrasound. I experienced significant relief and could sit comfortably again.",
-    },
-    {
-      name: "Priya Satheesh",
-      avatarText: "P",
-      avatarBg: "bg-teal-600",
-      reviewsCount: "4 reviews",
-      rating: 5,
-      timeAgo: "3 months ago",
-      condition: "Post-Knee Surgery Recovery",
-      comment: "I had an incredible recovery experience at Gait Physio Clinic following my knee surgery. Madam Kinnera, Dr. Mohammad, and Charmi are an absolute dream team of professionals. They are all compassionate, encouraging, and ensure you do every exercise with proper biomechanics. Highly recommend!",
-    },
-    {
-      name: "Akhila Hubli",
-      avatarText: "A",
-      avatarBg: "bg-rose-600",
-      isLocalGuide: true,
-      reviewsCount: "Local Guide • 15 reviews",
-      rating: 5,
-      timeAgo: "a month ago",
-      condition: "Lower Back Pain & Spine",
-      comment: "I visited Gait Physio Clinic for treatment of my lower back pain, and I had a great experience. Dr Charmi was kind, understanding, and took the time to clearly explain the issue and the treatment plan. The consultation was thorough, and within 2 weeks my posture and morning stiffness improved drastically.",
-    },
-    {
-      name: "Vishruthaa B",
-      avatarText: "V",
-      avatarBg: "bg-indigo-600",
-      reviewsCount: "2 reviews",
-      rating: 5,
-      timeAgo: "a month ago",
-      condition: "Chronic Knee Injury",
-      comment: "I've had a long-standing knee injury and have been through physiotherapy before, but I finally feel like I'm making meaningful progress rather than just getting by. The systematic gait analysis and targeted quadriceps strengthening exercises under Dr. Kinnera's guidance completely changed my recovery trajectory.",
-    },
-    {
-      name: "Srinivas Gowda",
-      avatarText: "S",
-      avatarBg: "bg-amber-600",
+      name: "Carlos",
+      avatarText: "C",
+      avatarBg: "bg-orange-600",
       reviewsCount: "3 reviews",
       rating: 5,
       timeAgo: "5 months ago",
-      condition: "Knee Replacement Rehab",
-      comment: "Had my knee replacement last year. The home rehab exercises Dr. Kinnera and team prescribed helped me walk again without a walker in record time. Excellent clinic with caring therapists and modern equipment in Whitefield.",
+      condition: "Post-Knee Surgery Recovery",
+      comment: "Amazing experience and skills. Had a knee surgery, Dr. Anand really helped me recover faster. Highly recommended.",
     },
     {
-      name: "Ramesh Kumar",
-      avatarText: "R",
-      avatarBg: "bg-sky-600",
+      name: "Daniel Peter",
+      avatarText: "D",
+      avatarBg: "bg-brand-green",
+      reviewsCount: "3 reviews • 4 photos",
+      rating: 5,
+      timeAgo: "5 months ago",
+      condition: "ACL Injury Rehab",
+      comment: "I had an ACL injury. Dr. Sourav really helped me with my recovery with his immense understanding about this particular case.",
+    },
+    {
+      name: "Sl Warthang aimol",
+      avatarText: "S",
+      avatarBg: "bg-homefit-green",
       isLocalGuide: true,
-      reviewsCount: "Local Guide • 8 reviews",
+      reviewsCount: "Local Guide • 25 reviews • 32 photos",
       rating: 5,
       timeAgo: "4 months ago",
-      condition: "Sports Ankle Sprain",
-      comment: "Excellent clinic in Whitefield with cutting-edge equipment. The digital gait treadmill analysis was an eye-opener for my recurring ankle sprains. The therapists explain the root cause and provide structured recovery routines.",
+      condition: "Neck Stiffness & Pain",
+      comment: "Had a neck stiffness for a while, consulted Dr. Sourav and now I am feeling much better.",
     },
   ];
 
@@ -1074,11 +1043,11 @@ export default function Home() {
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1">
-                    <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-white leading-none">4.9</span>
+                    <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-white leading-none">5.0</span>
                     <Star className="h-3 w-3 sm:h-3.5 sm:w-3.5 fill-amber-400 text-amber-400 shrink-0" />
                   </div>
                   <p className="text-[10px] sm:text-xs font-bold text-slate-600 dark:text-slate-300 truncate mt-0.5 group-hover:text-brand-green transition-colors">
-                    117+ Google Reviews
+                    Google Reviews
                   </p>
                 </div>
               </a>
@@ -1393,7 +1362,7 @@ export default function Home() {
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-2xl font-black text-slate-900 dark:text-white leading-none">4.9</span>
+                    <span className="text-2xl font-black text-slate-900 dark:text-white leading-none">5.0</span>
                     <div className="flex text-amber-400">
                       {[...Array(5)].map((_, i) => (
                         <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
@@ -1401,14 +1370,14 @@ export default function Home() {
                     </div>
                   </div>
                   <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold mt-1">
-                    Based on <strong className="text-slate-800 dark:text-slate-200">117+ Google Reviews</strong>
+                    Verified <strong className="text-slate-800 dark:text-slate-200">Google Reviews</strong>
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 sm:border-l sm:border-slate-100 dark:sm:border-slate-800 sm:pl-6 w-full sm:w-auto">
                 <a
-                  href="https://www.google.com/search?q=gait+physio+clinic+reviews&sca_esv=ac66ab952f2308c4&sxsrf=APpeQnvs_Ka2WNm-D4w7ZuN-tEFoirdPMA%3A1786782907520&ei=uySAapGzH_iUhvcPtZzxkAI&oq=gait+physio+clinic&gs_lp=Egxnd3Mtd2l6LXNlcnAiEmdhaXQgcGh5c2lvIGNsaW5pYyoCCAAyChAAGEcY1gQYsAMyChAAGEcY1gQYsANIzg5QAFgAcAF4AJABAJgBX6ABX6oBATG4AQHIAQCYAgGgAgGYAwCIBgGQBgKSBwExoAecAbIHALgHAMIHAzAuMcgHAYAIAQ&sclient=gws-wiz-serp#lrd=0x4d6ba89778b9482b:0xbeeac3f05a9f5de7,1,,,,"
+                  href="https://share.google/ii8rvnftyNK7FQTI6"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 text-xs font-bold hover:bg-brand-green dark:hover:bg-brand-green dark:hover:text-white transition-all shadow-sm active:scale-95"
@@ -1661,12 +1630,12 @@ export default function Home() {
           {/* Bottom CTAs for Google */}
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <a
-              href="https://www.google.com/search?q=gait+physio+clinic+reviews&sca_esv=ac66ab952f2308c4&sxsrf=APpeQnvs_Ka2WNm-D4w7ZuN-tEFoirdPMA%3A1786782907520&ei=uySAapGzH_iUhvcPtZzxkAI&oq=gait+physio+clinic&gs_lp=Egxnd3Mtd2l6LXNlcnAiEmdhaXQgcGh5c2lvIGNsaW5pYyoCCAAyChAAGEcY1gQYsAMyChAAGEcY1gQYsANIzg5QAFgAcAF4AJABAJgBX6ABX6oBATG4AQHIAQCYAgGgAgGYAwCIBgGQBgKSBwExoAecAbIHALgHAMIHAzAuMcgHAYAIAQ&sclient=gws-wiz-serp#lrd=0x4d6ba89778b9482b:0xbeeac3f05a9f5de7,1,,,,"
+              href="https://share.google/ii8rvnftyNK7FQTI6"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-6 py-3 text-xs font-black text-brand-charcoal dark:text-white hover:border-brand-green dark:hover:border-teal-400 hover:text-brand-green transition-all shadow-sm"
             >
-              <span>Read all 117+ Reviews on Google</span>
+              <span>Read all Reviews on Google</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
