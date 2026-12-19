@@ -1,11 +1,11 @@
 ﻿import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Patient Recovery Stories & Testimonials",
+  title: "Patient Reviews | HomeFit Physiotherapy",
   description:
-    "Read real patient reviews and recovery stories from individuals who transformed their mobility, cured chronic pain, and regained strength at Gait Physio Clinic.",
+    "Read real patient reviews and recovery stories from individuals treated at home by HomeFit Physiotherapy across East Bengaluru.",
   alternates: {
-    canonical: "https://gaitphysioclinic.com/testimonials",
+    canonical: "https://homefitphysiotheraphy.vercel.app/testimonials",
   },
 };
 

@@ -1,11 +1,11 @@
 ﻿import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Book Physiotherapy Appointment Online",
+  title: "Book Home Visit",
   description:
-    "Schedule your in-clinic physiotherapy consultation, biomechanical gait analysis, or rehabilitation session at Gait Physio Clinic. Instant confirmation available.",
+    "Schedule your 1-on-1 home-visit physiotherapy session with HomeFit Physiotherapy across Whitefield, Varthur, ITPL, and East Bengaluru.",
   alternates: {
-    canonical: "https://gaitphysioclinic.com/book",
+    canonical: "https://homefitphysiotheraphy.vercel.app/book",
   },
 };
 

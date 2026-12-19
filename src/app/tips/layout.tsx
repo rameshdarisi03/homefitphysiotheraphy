@@ -3,9 +3,9 @@
 export const metadata: Metadata = {
   title: "Physiotherapy & Ergonomic Wellness Tips",
   description:
-    "Expert physiotherapy advice on daily posture correction, desk ergonomics, joint pain relief, and dynamic stretching routines from Gait Physio Clinic specialists.",
+    "Expert physiotherapy advice on daily posture correction, desk ergonomics, joint pain relief, and stretching routines from HomeFit Physiotherapy specialists.",
   alternates: {
-    canonical: "https://gaitphysioclinic.com/tips",
+    canonical: "https://homefitphysiotheraphy.vercel.app/tips",
   },
 };
 

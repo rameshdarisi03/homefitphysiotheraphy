@@ -36,30 +36,28 @@ const montserratFont = Montserrat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gaitphysioclinic.com"),
+  metadataBase: new URL("https://homefitphysiotheraphy.vercel.app"),
   title: {
-    default: "Gait Physio Clinic in Whitefield, Bengaluru",
-    template: "%s | Gait Physio Clinic",
+    default: "HomeFit Physiotherapy | Home-Visit Care in East Bengaluru",
+    template: "%s | HomeFit Physiotherapy",
   },
   description:
-    "Specialized physiotherapy, biomechanical gait analysis, posture correction, and sports rehabilitation by Dr. Madem Kinnera in Whitefield, Bengaluru. Book online today.",
+    "Expert Physiotherapy. Comfort of Home. Personalized 1-on-1 home-visit physiotherapy and rehabilitation by Dr. Sourav (PT) & Dr. Anand (PT) across Whitefield, Varthur, ITPL, and East Bengaluru.",
   keywords: [
-    "physiotherapy clinic Whitefield",
-    "physiotherapy clinic Bengaluru",
-    "Gait Physio Clinic Whitefield",
-    "physiotherapist near Hope Farm Whitefield",
-    "gait analysis Bangalore",
-    "sports injury rehabilitation ITPL",
-    "posture correction Whitefield",
-    "orthopedic physio Bangalore",
-    "ACL rehabilitation Whitefield",
-    "back pain physiotherapy ITPL Bangalore",
-    "Dr. Madem Kinnera physiotherapist",
-    "Dr. Kinnera Gait Physio Clinic",
+    "home visit physiotherapy Whitefield",
+    "home physiotherapy Bengaluru",
+    "HomeFit Physiotherapy",
+    "physiotherapist at home Hope Farm Circle",
+    "physiotherapy Varthur Channasandra",
+    "post surgical rehab home visit ITPL",
+    "back pain physiotherapy Hoodi",
+    "dry needling cupping home visit Bengaluru",
+    "Dr. Sourav physiotherapist",
+    "Dr. Anand physiotherapist",
   ],
-  authors: [{ name: "Dr. Madem Kinnera", url: "https://gaitphysioclinic.com" }],
-  creator: "Gait Physio Clinic",
-  publisher: "Gait Physio Clinic",
+  authors: [{ name: "HomeFit Physiotherapy", url: "https://homefitphysiotheraphy.vercel.app" }],
+  creator: "HomeFit Physiotherapy",
+  publisher: "HomeFit Physiotherapy",
   formatDetection: {
     email: false,
     address: false,
@@ -69,40 +67,40 @@ export const metadata: Metadata = {
     icon: [
       { url: "/icon.png", sizes: "192x192", type: "image/png" },
       { url: "/favicon.ico" },
-      { url: "/images/gait_pwa_splash.png", sizes: "512x512", type: "image/png" }
+      { url: "/images/homefit_pwa_512.png", sizes: "512x512", type: "image/png" }
     ],
     shortcut: "/favicon.ico",
     apple: [
       { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
-      { url: "/images/gait_pwa_splash.png" }
+      { url: "/images/homefit_pwa_512.png" }
     ],
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://gaitphysioclinic.com",
-    title: "Gait Physio Clinic in Whitefield, Bengaluru",
+    url: "https://homefitphysiotheraphy.vercel.app",
+    title: "HomeFit Physiotherapy | Expert Physiotherapy. Comfort of Home.",
     description:
-      "Specialized physiotherapy, biomechanical gait analysis, sports rehabilitation, and orthopedic recovery by Dr. Madem Kinnera in Whitefield, Bengaluru.",
-    siteName: "Gait Physio Clinic",
+      "Personalized 1-on-1 home-visit physiotherapy, pain relief, and post-surgical rehabilitation across Whitefield, Varthur, Channasandra, ITPL, and East Bengaluru.",
+    siteName: "HomeFit Physiotherapy",
     images: [
       {
-        url: "/images/hero_physio_session.webp",
-        width: 1200,
-        height: 630,
-        alt: "Gait Physio Clinic - Specialized Physiotherapy & Biomechanical Gait Analysis in Whitefield, Bengaluru",
+        url: "/images/homefit_pwa_512.png",
+        width: 512,
+        height: 512,
+        alt: "HomeFit Physiotherapy - Home-Visit Physiotherapy in East Bengaluru",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Gait Physio Clinic in Whitefield, Bengaluru",
+    card: "summary",
+    title: "HomeFit Physiotherapy | Expert Physiotherapy. Comfort of Home.",
     description:
-      "Specialized physiotherapy, biomechanical gait analysis, and rehabilitation in Whitefield, Bengaluru. Book online today.",
-    images: ["/images/hero_physio_session.webp"],
+      "Personalized 1-on-1 home-visit physiotherapy across Whitefield, Varthur, ITPL & East Bengaluru. Book a home visit today.",
+    images: ["/images/homefit_pwa_512.png"],
   },
   alternates: {
-    canonical: "https://gaitphysioclinic.com",
+    canonical: "https://homefitphysiotheraphy.vercel.app",
   },
 };
 
@@ -111,22 +109,20 @@ const clinicStructuredData = {
   "@graph": [
     {
       "@type": "PhysiotherapyClinic",
-      "@id": "https://gaitphysioclinic.com/#clinic",
-      name: "Gait Physio Clinic",
-      alternateName: ["Gait Physio & Rehab", "Gait Physio Clinic Whitefield"],
-      url: "https://gaitphysioclinic.com",
-      logo: "https://gaitphysioclinic.com/images/gait_physio_logo.png",
-      image: "https://gaitphysioclinic.com/images/hero_physio_session.webp",
+      "@id": "https://homefitphysiotheraphy.vercel.app/#clinic",
+      name: "HomeFit Physiotherapy",
+      alternateName: ["HomeFit Physiotherapy Bengaluru", "HomeFit Physio"],
+      url: "https://homefitphysiotheraphy.vercel.app",
+      logo: "https://homefitphysiotheraphy.vercel.app/images/homefit_logo.png",
+      image: "https://homefitphysiotheraphy.vercel.app/images/homefit_pwa_512.png",
       description:
-        "Specialized physiotherapy, biomechanical gait analysis, sports injury rehabilitation, and post-operative orthopedic recovery at Gait Physio Clinic, Whitefield, Bengaluru.",
-      telephone: "+91 89044 56243",
+        "Personalized 1-on-1 home-visit physiotherapy, manual therapy, dry needling, cupping, and post-surgical rehabilitation across East Bengaluru.",
+      telephone: "+91 60029 17410",
       priceRange: "₹₹",
       address: {
         "@type": "PostalAddress",
-        streetAddress:
-          "Shop No. 26, 2nd Floor & Shop No. 06, 3rd Floor, ITPL Main Road, Prasanth Extension, Near Hope Farm Signal",
         addressLocality: "Whitefield",
-        addressRegion: "Bangalore, Karnataka",
+        addressRegion: "Bengaluru, Karnataka",
         postalCode: "560066",
         addressCountry: "IN",
       },
@@ -137,20 +133,20 @@ const clinicStructuredData = {
       },
       areaServed: [
         "Whitefield",
+        "Varthur",
+        "Channasandra",
+        "Nagondanahalli",
+        "Hope Farm Circle",
         "ITPL",
-        "Hope Farm",
-        "Kadugodi",
         "Hoodi",
-        "Brookefield",
-        "Mahadevapura",
         "Bengaluru",
       ],
       medicalSpecialty: [
         "Physiotherapy",
         "Orthopedic Rehabilitation",
-        "Sports Medicine",
-        "Neurological Rehabilitation",
-        "Biomechanical Gait Analysis",
+        "Manual Therapy",
+        "Post-Surgical Rehabilitation",
+        "Pain Management",
       ],
       openingHoursSpecification: [
         {
@@ -163,20 +159,26 @@ const clinicStructuredData = {
             "Friday",
             "Saturday",
           ],
-          opens: "09:00",
+          opens: "09:30",
           closes: "20:00",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Sunday"],
+          opens: "09:00",
+          closes: "17:00",
         },
       ],
       founder: {
         "@type": "Person",
-        name: "Dr. Madem Kinnera",
-        jobTitle: "Lead Physiotherapist & Gait Specialist",
+        name: "Dr. Sourav (PT)",
+        jobTitle: "Home-Visit Physiotherapist",
       },
       potentialAction: {
         "@type": "ReserveAction",
         target: {
           "@type": "EntryPoint",
-          urlTemplate: "https://gaitphysioclinic.com/book",
+          urlTemplate: "https://homefitphysiotheraphy.vercel.app/book",
           inLanguage: "en-US",
           actionPlatform: [
             "http://schema.org/DesktopWebPlatform",
@@ -185,55 +187,55 @@ const clinicStructuredData = {
         },
         result: {
           "@type": "MedicalReservation",
-          name: "Book Physiotherapy Consultation",
+          name: "Book Home-Visit Physiotherapy",
         },
       },
     },
     {
       "@type": "WebSite",
-      "@id": "https://gaitphysioclinic.com/#website",
-      url: "https://gaitphysioclinic.com",
-      name: "Gait Physio Clinic",
-      description: "Specialized Physiotherapy & Gait Analysis in Whitefield, Bengaluru",
+      "@id": "https://homefitphysiotheraphy.vercel.app/#website",
+      url: "https://homefitphysiotheraphy.vercel.app",
+      name: "HomeFit Physiotherapy",
+      description: "Expert Physiotherapy. Comfort of Home. Home-visit physiotherapy in East Bengaluru.",
       publisher: {
-        "@id": "https://gaitphysioclinic.com/#clinic"
+        "@id": "https://homefitphysiotheraphy.vercel.app/#clinic"
       },
       hasPart: [
         {
           "@type": "SiteNavigationElement",
           name: "Our Services",
-          description: "Explore 7 specialized clinical treatments including sports rehab and biomechanical gait analysis",
-          url: "https://gaitphysioclinic.com/services"
+          description: "Explore home-visit conditions we treat and portable physiotherapy modalities",
+          url: "https://homefitphysiotheraphy.vercel.app/services"
         },
         {
           "@type": "SiteNavigationElement",
-          name: "Book Appointment",
-          description: "Schedule your consultation online with real-time slot selection",
-          url: "https://gaitphysioclinic.com/book"
+          name: "Book Home Visit",
+          description: "Schedule your 1-on-1 home-visit physiotherapy session online",
+          url: "https://homefitphysiotheraphy.vercel.app/book"
         },
         {
           "@type": "SiteNavigationElement",
           name: "Patient Hub",
-          description: "Access your prescribed home exercise routines, recovery plans, and treatment invoices",
-          url: "https://gaitphysioclinic.com/patienthub/login"
+          description: "Access your prescribed home exercise routines, visit schedule, and treatment records",
+          url: "https://homefitphysiotheraphy.vercel.app/patienthub/login"
         },
         {
           "@type": "SiteNavigationElement",
-          name: "Our Team",
-          description: "Meet Dr. Madem Kinnera and the certified clinical physiotherapy specialists",
-          url: "https://gaitphysioclinic.com/team"
+          name: "Our Specialists",
+          description: "Meet Dr. Sourav (PT) and Dr. Anand (PT), home-visit physiotherapy specialists",
+          url: "https://homefitphysiotheraphy.vercel.app/team"
         },
         {
           "@type": "SiteNavigationElement",
           name: "Patient Reviews",
-          description: "Read real 5-star patient recovery stories and verified Google testimonials",
-          url: "https://gaitphysioclinic.com/testimonials"
+          description: "Read verified 5-star Google patient reviews for HomeFit Physiotherapy",
+          url: "https://homefitphysiotheraphy.vercel.app/testimonials"
         },
         {
           "@type": "SiteNavigationElement",
-          name: "Locate Us",
-          description: "Clinic address near Hope Farm Signal Whitefield, map directions, and timings",
-          url: "https://gaitphysioclinic.com/locate-us"
+          name: "Serviceable Locations",
+          description: "Home-visit coverage across Whitefield, Varthur, Channasandra, ITPL, and Hoodi",
+          url: "https://homefitphysiotheraphy.vercel.app/locate-us"
         }
       ]
     }

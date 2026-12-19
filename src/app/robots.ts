@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://gaitphysioclinic.com";
+  const baseUrl = "https://homefitphysiotheraphy.vercel.app";
 
   return {
     rules: [

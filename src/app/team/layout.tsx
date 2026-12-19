@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Clinical Specialists & Physiotherapy Team",
+  title: "Our Specialists | HomeFit Physiotherapy",
   description:
-    "Meet Dr. Madem Kinnera and the certified clinical physiotherapy team at Gait Physio Clinic, Whitefield, Bengaluru. Evidence-based care and sports rehabilitation.",
+    "Meet Dr. Sourav (PT) and Dr. Anand (PT) at HomeFit Physiotherapy, providing 1-on-1 home-visit physiotherapy across East Bengaluru.",
   alternates: {
-    canonical: "https://gaitphysioclinic.com/team",
+    canonical: "https://homefitphysiotheraphy.vercel.app/team",
   },
   openGraph: {
-    title: "Our Clinical Team | Gait Physio Clinic Whitefield",
+    title: "Our Specialists | HomeFit Physiotherapy",
     description:
-      "Expert physical therapists specializing in biomechanical gait analysis, sports medicine, orthopedic rehab, and posture correction.",
-    url: "https://gaitphysioclinic.com/team",
+      "Home-visit physiotherapists specializing in manual therapy, dry needling, cupping, post-surgical rehab, and pain management.",
+    url: "https://homefitphysiotheraphy.vercel.app/team",
   },
 };
 

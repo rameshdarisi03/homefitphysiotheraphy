@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Locate Us & Clinic Address | Whitefield, Bengaluru",
+  title: "Serviceable Locations | East Bengaluru",
   description:
-    "Visit Gait Physio Clinic on ITPL Main Road, near Hope Farm Signal, Whitefield, Bengaluru. Get clinic directions, contact numbers, and operating hours.",
+    "HomeFit Physiotherapy provides doorstep home-visit physiotherapy across Whitefield, Varthur, Channasandra, Nagondanahalli, Hope Farm Circle, ITPL, and Hoodi.",
   alternates: {
-    canonical: "https://gaitphysioclinic.com/locate-us",
+    canonical: "https://homefitphysiotheraphy.vercel.app/locate-us",
   },
   openGraph: {
-    title: "Locate Gait Physio Clinic | Whitefield, Bengaluru",
+    title: "Serviceable Locations | HomeFit Physiotherapy",
     description:
-      "Clinic address, landmark near Hope Farm Signal, parking availability, metro connectivity, and working hours.",
-    url: "https://gaitphysioclinic.com/locate-us",
+      "1-on-1 home-visit physiotherapy across Whitefield, Varthur, Channasandra, Nagondanahalli, Hope Farm Circle, ITPL, and Hoodi.",
+    url: "https://homefitphysiotheraphy.vercel.app/locate-us",
   },
 };
 
