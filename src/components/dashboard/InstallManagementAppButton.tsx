@@ -52,6 +52,10 @@ export default function InstallManagementAppButton() {
       setIsAlreadyInstalled(true);
     }
 
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+
     if ("getInstalledRelatedApps" in navigator) {
       (navigator as any).getInstalledRelatedApps().then((relatedApps: any[]) => {
         if (Array.isArray(relatedApps)) {
@@ -59,6 +63,7 @@ export default function InstallManagementAppButton() {
             const id = (app.id || "").toLowerCase();
             const url = (app.url || "").toLowerCase();
             return (
+              id.includes("homefit") ||
               id.includes("staff") ||
               id.includes("portal") ||
               id.includes("dashboard") ||
@@ -174,10 +179,18 @@ export default function InstallManagementAppButton() {
       return;
     }
 
-    // 6. Desktop browser fallback: On desktop Chrome/Edge, if promptEvent is null on /dashboard,
-    // the app is already installed on the PC/Mac.
-    setShowAlreadyInstalledModal(true);
+    // 6. Desktop browser fallback
+    if (isAlreadyInstalled) {
+      setShowAlreadyInstalledModal(true);
+    } else {
+      setShowAndroidModal(true);
+    }
   };
+
+  // Hide the install button when already running inside the installed standalone app
+  if (isStandalone) {
+    return null;
+  }
 
   return (
     <>

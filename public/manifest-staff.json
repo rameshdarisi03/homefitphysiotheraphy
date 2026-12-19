@@ -4,7 +4,7 @@
   "short_name": "HomeFit Portal",
   "description": "Therapist management portal, home-visit appointments, patient records, and billing for HomeFit Physiotherapy",
   "start_url": "/dashboard",
-  "scope": "/dashboard/",
+  "scope": "/dashboard",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "background_color": "#ffffff",

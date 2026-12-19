@@ -22,6 +22,11 @@ export default function DynamicManifest() {
     } else if (existingLink.getAttribute("href") !== targetHref) {
       existingLink.setAttribute("href", targetHref);
     }
+
+    // Ensure Service Worker is registered for 1-tap PWA installability
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
   }, [pathname, isStaffPortal]);
 
   if (isStaffPortal) {
