@@ -23,7 +23,7 @@ import { FEATURES } from "@/lib/features";
 export default function LoginPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-[#f8fafc] dark:bg-slate-950">
+      <div className="min-h-screen flex items-center justify-center bg-brand-bg">
         <Loader2 className="h-8 w-8 animate-spin text-brand-green" />
       </div>
     }>
@@ -578,38 +578,40 @@ function LoginContent() {
   const loading = isSubmitting || authLoading;
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-10 sm:px-6 bg-[#F9F9F7] dark:bg-[#062e36] text-[#1A1C1B] dark:text-white relative gap-6 font-['Inter',sans-serif]">
+    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-10 sm:px-6 bg-brand-bg text-slate-900 relative gap-6 font-['Inter',sans-serif]">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#21444D]/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-[#f9ab55]/10 rounded-full blur-3xl" />
+        <div className="absolute -top-40 -left-40 w-96 h-96 bg-brand-green/5 rounded-full blur-3xl" />
+        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-homefit-green/8 rounded-full blur-3xl" />
       </div>
 
       {/* Main Login Card */}
-      <div className="w-full max-w-md bg-white dark:bg-[#121a1d] border border-[#21444D]/15 dark:border-white/10 p-7 sm:p-9 rounded-[32px] shadow-[0_16px_48px_rgba(6,46,54,0.08)] relative z-10 select-none animate-fade-in">
+      <div className="w-full max-w-md rounded-3xl border border-slate-200/90 bg-white shadow-sm overflow-hidden relative z-10 select-none animate-fade-in">
+        <div className="h-1.5 w-full bg-gradient-to-r from-brand-green to-homefit-green" />
+        <div className="p-7 sm:p-9">
         
         {/* Scenario: Pending Google Account Registration */}
         {pendingGoogle ? (
           <div className="space-y-5">
             <button
               onClick={() => setPendingGoogle(null)}
-              className="flex items-center gap-1.5 text-xs font-bold text-[#8a5100] dark:text-[#f9ab55] hover:underline cursor-pointer"
+              className="flex items-center gap-1.5 text-xs font-bold text-brand-green hover:text-brand-green-hover hover:underline cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4" /> Back to Login
             </button>
 
             <div className="text-center space-y-2">
-              <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#062e36] text-[#f9ab55] shadow-md mb-1">
+              <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-green text-white shadow-md mb-1">
                 <KeyRound className="h-7 w-7" />
               </div>
-              <h2 className="text-xl font-bold text-[#062e36] dark:text-white font-['Plus_Jakarta_Sans',sans-serif]">Link Google Account</h2>
-              <p className="text-xs text-[#41484A] dark:text-slate-300 leading-relaxed">
-                Enter your 8-character activation code to link <span className="font-bold text-[#062e36] dark:text-white">{pendingGoogle.email}</span>.
+              <h2 className="text-xl font-bold text-brand-green font-['Plus_Jakarta_Sans',sans-serif]">Link Google Account</h2>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Enter your 8-character activation code to link <span className="font-bold text-brand-green">{pendingGoogle.email}</span>.
               </p>
             </div>
 
             {error && (
-              <div className="flex gap-2.5 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/50 p-3.5 rounded-2xl text-xs text-red-700 dark:text-red-300 font-medium">
+              <div className="flex gap-2.5 bg-red-50 border border-red-200 p-3.5 rounded-2xl text-xs text-red-700 font-medium">
                 <ShieldAlert className="h-5 w-5 text-red-500 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -617,7 +619,7 @@ function LoginContent() {
 
             <form onSubmit={handleGoogleLinkActivation} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-300">Activation Code</label>
+                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-600">Activation Code</label>
                 <div className="relative">
                   <KeyRound className="absolute left-4 top-3.5 h-4 w-4 text-slate-400" />
                   <input
@@ -626,7 +628,7 @@ function LoginContent() {
                     value={activationCode}
                     onChange={(e) => setActivationCode(e.target.value)}
                     placeholder="e.g. TB32TBG5"
-                    className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#FAF9F9] dark:bg-slate-900 pl-11 pr-4 py-3 text-xs outline-none focus:border-[#062e36] dark:focus:border-[#f9ab55] font-black tracking-widest uppercase text-[#1A1C1B] dark:text-white transition-colors"
+                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-4 py-3 text-xs outline-none focus:border-brand-green font-black tracking-widest uppercase text-slate-900 transition-colors"
                   />
                 </div>
               </div>
@@ -634,7 +636,7 @@ function LoginContent() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center bg-[#f9ab55] hover:bg-[#e5971a] text-[#062e36] py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50"
+                className="flex w-full items-center justify-center bg-[#4f8a0f] hover:bg-[#3f710a] text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50"
               >
                 {loading ? (
                   <Loader2 className="h-4 w-4 animate-spin mr-2" />
@@ -656,7 +658,7 @@ function LoginContent() {
                 setSuccessMessage("");
                 setAuthMethod("options");
               }}
-              className="flex items-center gap-1.5 text-xs font-bold text-[#8a5100] dark:text-[#f9ab55] hover:underline cursor-pointer mb-2"
+              className="flex items-center gap-1.5 text-xs font-bold text-brand-green hover:text-brand-green-hover hover:underline cursor-pointer mb-2"
             >
               <ArrowLeft className="h-4 w-4" /> Back to Login Options
             </button>
@@ -679,28 +681,28 @@ function LoginContent() {
                   <span className="text-homefit-green">FIT</span>{" "}
                   <span className="text-brand-green ml-1">PHYSIOTHERAPY</span>
                 </h1>
-                <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-extrabold uppercase tracking-[0.2em] mt-0.5 flex items-center justify-center gap-1">
+                <p className="text-[10px] text-homefit-green font-extrabold uppercase tracking-[0.2em] mt-0.5 flex items-center justify-center gap-1">
                   <Smartphone className="w-3 h-3" /> WhatsApp OTP Sign In
                 </p>
               </div>
             </div>
 
             {error && (
-              <div className="flex gap-2.5 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/50 p-3.5 rounded-2xl text-xs text-red-700 dark:text-red-300 font-medium mb-4">
+              <div className="flex gap-2.5 bg-red-50 border border-red-200 p-3.5 rounded-2xl text-xs text-red-700 font-medium mb-4">
                 <ShieldAlert className="h-5 w-5 text-red-500 shrink-0" />
                 <span>{error}</span>
               </div>
             )}
 
             {successMessage && (
-              <div className="flex gap-2.5 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 p-3 rounded-2xl text-xs text-emerald-800 dark:text-emerald-300 font-medium mb-4">
+              <div className="flex gap-2.5 bg-emerald-50 border border-emerald-200 p-3 rounded-2xl text-xs text-emerald-800 font-medium mb-4">
                 <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
                 <span>{successMessage}</span>
               </div>
             )}
 
             <div className="text-center pb-2">
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+              <p className="text-[11px] text-slate-500 font-medium">
                 Enter your registered mobile number to receive a 6-digit WhatsApp OTP.
               </p>
             </div>
@@ -708,11 +710,11 @@ function LoginContent() {
             {otpStep === "idle" ? (
               <form onSubmit={handleSendPhoneOtp} className="space-y-3.5">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-300">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                     Registered Mobile Number
                   </label>
                   <div className="relative flex items-center">
-                    <div className="absolute left-4 flex items-center gap-1.5 text-xs font-bold text-slate-500 border-r border-slate-200 dark:border-slate-700 pr-2.5">
+                    <div className="absolute left-4 flex items-center gap-1.5 text-xs font-bold text-slate-500 border-r border-slate-200 pr-2.5">
                       <span>🇮🇳</span>
                       <span>+91</span>
                     </div>
@@ -724,10 +726,10 @@ function LoginContent() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                       placeholder="98765 43210"
-                      className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#FAF9F9] dark:bg-slate-900 pl-24 pr-4 py-3 text-xs outline-none focus:border-emerald-600 dark:focus:border-emerald-400 transition-colors text-slate-800 dark:text-slate-100 font-bold tracking-wider"
+                      className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-24 pr-4 py-3 text-xs outline-none focus:border-[#4f8a0f] transition-colors text-slate-800 font-bold tracking-wider"
                     />
                   </div>
-                  <p className="text-[10px] text-slate-400 dark:text-slate-500 pl-1">
+                  <p className="text-[10px] text-slate-400 pl-1">
                     *Must be registered in your patient profile
                   </p>
                 </div>
@@ -735,7 +737,7 @@ function LoginContent() {
                 <button
                   type="submit"
                   disabled={loading || phone.replace(/\D/g, "").length < 10}
-                  className="flex w-full items-center justify-center bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 mt-2 gap-2"
+                  className="flex w-full items-center justify-center bg-[#4f8a0f] hover:bg-[#3f710a] text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 mt-2 gap-2"
                 >
                   {loading ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -750,7 +752,7 @@ function LoginContent() {
             ) : (
               <form onSubmit={handleVerifyPhoneOtp} className="space-y-4">
                 <div className="space-y-1.5 text-center">
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-300">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                     Enter 6-Digit WhatsApp Code
                   </label>
                   <div className="relative">
@@ -763,7 +765,7 @@ function LoginContent() {
                       value={otp}
                       onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                       placeholder="• • • • • •"
-                      className="w-full text-center tracking-[0.5em] text-xl font-black py-3 rounded-2xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50/40 dark:bg-emerald-950/20 text-[#062e36] dark:text-emerald-300 outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
+                      className="w-full text-center tracking-[0.5em] text-xl font-black py-3 rounded-2xl border border-homefit-green/40 bg-homefit-green/5 text-brand-green outline-none focus:ring-2 focus:ring-homefit-green transition-all"
                     />
                   </div>
                 </div>
@@ -771,7 +773,7 @@ function LoginContent() {
                 <button
                   type="submit"
                   disabled={loading || otp.length < 6}
-                  className="flex w-full items-center justify-center bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 gap-2"
+                  className="flex w-full items-center justify-center bg-[#4f8a0f] hover:bg-[#3f710a] text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 gap-2"
                 >
                   {loading ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -782,13 +784,13 @@ function LoginContent() {
 
                 <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 pt-1 px-1">
                   {countdown > 0 ? (
-                    <span>Resend OTP in <strong className="text-emerald-600">{countdown}s</strong></span>
+                    <span>Resend OTP in <strong className="text-[#4f8a0f]">{countdown}s</strong></span>
                   ) : (
                     <button
                       type="button"
                       onClick={() => handleSendPhoneOtp()}
                       disabled={loading}
-                      className="text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer font-bold"
+                      className="text-[#4f8a0f] hover:underline flex items-center gap-1 cursor-pointer font-bold"
                     >
                       <RotateCcw className="h-3 w-3" /> Resend WhatsApp OTP
                     </button>
@@ -802,7 +804,7 @@ function LoginContent() {
                       setError("");
                       setSuccessMessage("");
                     }}
-                    className="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline cursor-pointer"
+                    className="text-slate-500 hover:text-slate-800 underline cursor-pointer"
                   >
                     Change Number
                   </button>
@@ -826,7 +828,7 @@ function LoginContent() {
                 setConfirmPassword("");
                 setEmailOtp("");
               }}
-              className="flex items-center gap-1.5 text-xs font-bold text-[#8a5100] dark:text-[#f9ab55] hover:underline cursor-pointer mb-2"
+              className="flex items-center gap-1.5 text-xs font-bold text-brand-green hover:text-brand-green-hover hover:underline cursor-pointer mb-2"
             >
               <ArrowLeft className="h-4 w-4" /> Back to Login Options
             </button>
@@ -849,21 +851,21 @@ function LoginContent() {
                   <span className="text-homefit-green">FIT</span>{" "}
                   <span className="text-brand-green ml-1">PHYSIOTHERAPY</span>
                 </h1>
-                <p className="text-[10px] text-teal-700 dark:text-teal-300 font-extrabold uppercase tracking-[0.2em] mt-0.5 flex items-center justify-center gap-1">
+                <p className="text-[10px] text-brand-green font-extrabold uppercase tracking-[0.2em] mt-0.5 flex items-center justify-center gap-1">
                   <Mail className="w-3 h-3" /> Email Portal Access
                 </p>
               </div>
             </div>
 
             {error && (
-              <div className="flex gap-2.5 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/50 p-3.5 rounded-2xl text-xs text-red-700 dark:text-red-300 font-medium mb-4">
+              <div className="flex gap-2.5 bg-red-50 border border-red-200 p-3.5 rounded-2xl text-xs text-red-700 font-medium mb-4">
                 <ShieldAlert className="h-5 w-5 text-red-500 shrink-0" />
                 <span>{error}</span>
               </div>
             )}
 
             {successMessage && (
-              <div className="flex gap-2.5 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 p-3 rounded-2xl text-xs text-emerald-800 dark:text-emerald-300 font-medium mb-4">
+              <div className="flex gap-2.5 bg-emerald-50 border border-emerald-200 p-3 rounded-2xl text-xs text-emerald-800 font-medium mb-4">
                 <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
                 <span>{successMessage}</span>
               </div>
@@ -873,14 +875,14 @@ function LoginContent() {
             {emailStep === "enter_email" && (
               <>
                 <div className="text-center pb-2">
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                  <p className="text-[11px] text-slate-500 font-medium">
                     Enter your registered email address to continue.
                   </p>
                 </div>
 
                 <form onSubmit={handleCheckEmail} className="space-y-4">
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-300">
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                       Registered Email Address
                     </label>
                     <div className="relative">
@@ -892,7 +894,7 @@ function LoginContent() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="e.g. name@example.com"
-                        className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#FAF9F9] dark:bg-slate-900 pl-11 pr-4 py-3 text-xs outline-none focus:border-teal-600 dark:focus:border-teal-400 transition-colors text-slate-800 dark:text-slate-100 font-medium"
+                        className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-4 py-3 text-xs outline-none focus:border-brand-green transition-colors text-slate-800 font-medium"
                       />
                     </div>
                   </div>
@@ -900,7 +902,7 @@ function LoginContent() {
                   <button
                     type="submit"
                     disabled={loading || !email.includes("@")}
-                    className="flex w-full items-center justify-center bg-[#062e36] hover:bg-[#093c47] text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 gap-2"
+                    className="flex w-full items-center justify-center bg-brand-green hover:bg-brand-green-hover text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 gap-2"
                   >
                     {loading ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -916,25 +918,25 @@ function LoginContent() {
             {emailStep === "password" && (
               <>
                 <div className="text-center pb-2">
-                  <p className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                  <p className="text-xs font-bold text-slate-800">
                     Welcome back, {patientName}!
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    Enter your password for <span className="font-semibold text-slate-700 dark:text-slate-300">{email}</span>
+                  <p className="text-[11px] text-slate-500 mt-0.5">
+                    Enter your password for <span className="font-semibold text-slate-700">{email}</span>
                   </p>
                 </div>
 
                 <form onSubmit={handlePasswordSignIn} className="space-y-4">
                   <div className="space-y-1">
                     <div className="flex items-center justify-between">
-                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-300">
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                         Password
                       </label>
                       <button
                         type="button"
                         onClick={handleInitiateForgotPassword}
                         disabled={loading}
-                        className="text-[11px] font-semibold text-teal-700 dark:text-teal-400 hover:underline cursor-pointer"
+                        className="text-[11px] font-semibold text-brand-green hover:text-brand-green-hover hover:underline cursor-pointer"
                       >
                         Forgot Password?
                       </button>
@@ -948,12 +950,12 @@ function LoginContent() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Enter your password"
-                        className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#FAF9F9] dark:bg-slate-900 pl-11 pr-11 py-3 text-xs outline-none focus:border-teal-600 dark:focus:border-teal-400 transition-colors text-slate-800 dark:text-slate-100 font-medium"
+                        className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-11 py-3 text-xs outline-none focus:border-brand-green transition-colors text-slate-800 font-medium"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 cursor-pointer"
+                        className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
                         title={showPassword ? "Hide password" : "Show password"}
                       >
                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -964,7 +966,7 @@ function LoginContent() {
                   <button
                     type="submit"
                     disabled={loading || !password}
-                    className="flex w-full items-center justify-center bg-[#062e36] hover:bg-[#093c47] text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 gap-2"
+                    className="flex w-full items-center justify-center bg-brand-green hover:bg-brand-green-hover text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 gap-2"
                   >
                     {loading ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -982,7 +984,7 @@ function LoginContent() {
                         setError("");
                         setSuccessMessage("");
                       }}
-                      className="text-[11px] text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline cursor-pointer"
+                      className="text-[11px] text-slate-500 hover:text-slate-800 underline cursor-pointer"
                     >
                       Use a different email address
                     </button>
@@ -995,17 +997,17 @@ function LoginContent() {
             {emailStep === "signup_otp" && (
               <>
                 <div className="text-center pb-2">
-                  <p className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                  <p className="text-xs font-bold text-slate-800">
                     Verify Your Email Address
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    We sent a 6-digit verification code to <span className="font-semibold text-slate-700 dark:text-slate-300">{email}</span>
+                  <p className="text-[11px] text-slate-500 mt-0.5">
+                    We sent a 6-digit verification code to <span className="font-semibold text-slate-700">{email}</span>
                   </p>
                 </div>
 
                 <form onSubmit={handleVerifySignupOtp} className="space-y-4">
                   <div className="space-y-1.5 text-center">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-300">
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                       Enter 6-Digit Email Code
                     </label>
                     <div className="relative">
@@ -1018,7 +1020,7 @@ function LoginContent() {
                         value={emailOtp}
                         onChange={(e) => setEmailOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                         placeholder="• • • • • •"
-                        className="w-full text-center tracking-[0.5em] text-xl font-black py-3 rounded-2xl border border-teal-300 dark:border-teal-700 bg-teal-50/40 dark:bg-teal-950/20 text-[#062e36] dark:text-teal-300 outline-none focus:ring-2 focus:ring-teal-500 transition-all"
+                        className="w-full text-center tracking-[0.5em] text-xl font-black py-3 rounded-2xl border border-brand-green/30 bg-brand-green/5 text-brand-green outline-none focus:ring-2 focus:ring-brand-green transition-all"
                       />
                     </div>
                   </div>
@@ -1026,7 +1028,7 @@ function LoginContent() {
                   <button
                     type="submit"
                     disabled={loading || emailOtp.length < 6}
-                    className="flex w-full items-center justify-center bg-teal-600 hover:bg-teal-700 text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 gap-2"
+                    className="flex w-full items-center justify-center bg-brand-green hover:bg-brand-green-hover text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 gap-2"
                   >
                     {loading ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -1037,13 +1039,13 @@ function LoginContent() {
 
                   <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 pt-1 px-1">
                     {countdown > 0 ? (
-                      <span>Resend code in <strong className="text-teal-600">{countdown}s</strong></span>
+                      <span>Resend code in <strong className="text-brand-green">{countdown}s</strong></span>
                     ) : (
                       <button
                         type="button"
                         onClick={() => handleResendEmailOtp("signup")}
                         disabled={loading}
-                        className="text-teal-700 dark:text-teal-400 hover:underline flex items-center gap-1 cursor-pointer font-bold"
+                        className="text-brand-green hover:text-brand-green-hover hover:underline flex items-center gap-1 cursor-pointer font-bold"
                       >
                         <RotateCcw className="h-3 w-3" /> Resend Code
                       </button>
@@ -1057,7 +1059,7 @@ function LoginContent() {
                         setError("");
                         setSuccessMessage("");
                       }}
-                      className="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline cursor-pointer"
+                      className="text-slate-500 hover:text-slate-800 underline cursor-pointer"
                     >
                       Change Email
                     </button>
@@ -1070,17 +1072,17 @@ function LoginContent() {
             {emailStep === "signup_password" && (
               <>
                 <div className="text-center pb-2">
-                  <p className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                  <p className="text-xs font-bold text-slate-800">
                     Welcome, {patientName}!
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-[11px] text-slate-500 mt-0.5">
                     Create a password to activate your portal. (Minimum 10 characters)
                   </p>
                 </div>
 
                 <form onSubmit={handleCompleteSignup} className="space-y-3.5">
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-300">
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                       Create Password
                     </label>
                     <div className="relative">
@@ -1093,12 +1095,12 @@ function LoginContent() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="At least 10 characters"
-                        className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#FAF9F9] dark:bg-slate-900 pl-11 pr-11 py-3 text-xs outline-none focus:border-teal-600 dark:focus:border-teal-400 transition-colors text-slate-800 dark:text-slate-100 font-medium"
+                        className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-11 py-3 text-xs outline-none focus:border-brand-green transition-colors text-slate-800 font-medium"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 cursor-pointer"
+                        className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
                         title={showPassword ? "Hide password" : "Show password"}
                       >
                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -1107,7 +1109,7 @@ function LoginContent() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-300">
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                       Confirm Password
                     </label>
                     <div className="relative">
@@ -1119,12 +1121,12 @@ function LoginContent() {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="Re-enter your password"
-                        className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#FAF9F9] dark:bg-slate-900 pl-11 pr-11 py-3 text-xs outline-none focus:border-teal-600 dark:focus:border-teal-400 transition-colors text-slate-800 dark:text-slate-100 font-medium"
+                        className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-11 py-3 text-xs outline-none focus:border-brand-green transition-colors text-slate-800 font-medium"
                       />
                       <button
                         type="button"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 cursor-pointer"
+                        className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
                         title={showConfirmPassword ? "Hide password" : "Show password"}
                       >
                         {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -1135,19 +1137,19 @@ function LoginContent() {
                   {/* Password Strength Helpers */}
                   <div className="space-y-1 pt-1 px-1 text-[10px]">
                     <div className="flex items-center gap-1.5">
-                      <div className={`h-3 w-3 rounded-full flex items-center justify-center ${password.length >= 10 ? "bg-emerald-500 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-400"}`}>
+                      <div className={`h-3 w-3 rounded-full flex items-center justify-center ${password.length >= 10 ? "bg-[#4f8a0f] text-white" : "bg-slate-200 text-slate-400"}`}>
                         <Check className="h-2 w-2" />
                       </div>
-                      <span className={password.length >= 10 ? "text-emerald-600 font-semibold" : "text-slate-400"}>
+                      <span className={password.length >= 10 ? "text-[#4f8a0f] font-semibold" : "text-slate-400"}>
                         Minimum 10 characters long
                       </span>
                     </div>
                     {confirmPassword && (
                       <div className="flex items-center gap-1.5">
-                        <div className={`h-3 w-3 rounded-full flex items-center justify-center ${password && password === confirmPassword ? "bg-emerald-500 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-400"}`}>
+                        <div className={`h-3 w-3 rounded-full flex items-center justify-center ${password && password === confirmPassword ? "bg-[#4f8a0f] text-white" : "bg-slate-200 text-slate-400"}`}>
                           <Check className="h-2 w-2" />
                         </div>
-                        <span className={password && password === confirmPassword ? "text-emerald-600 font-semibold" : "text-red-500"}>
+                        <span className={password && password === confirmPassword ? "text-[#4f8a0f] font-semibold" : "text-red-500"}>
                           {password === confirmPassword ? "Passwords match" : "Passwords do not match"}
                         </span>
                       </div>
@@ -1157,7 +1159,7 @@ function LoginContent() {
                   <button
                     type="submit"
                     disabled={loading || password.length < 10 || password !== confirmPassword}
-                    className="flex w-full items-center justify-center bg-teal-600 hover:bg-teal-700 text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 gap-2 mt-2"
+                    className="flex w-full items-center justify-center bg-[#4f8a0f] hover:bg-[#3f710a] text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 gap-2 mt-2"
                   >
                     {loading ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -1173,17 +1175,17 @@ function LoginContent() {
             {emailStep === "reset_otp" && (
               <>
                 <div className="text-center pb-2">
-                  <p className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                  <p className="text-xs font-bold text-slate-800">
                     Password Reset Verification
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    Enter the 6-digit code sent to <span className="font-semibold text-slate-700 dark:text-slate-300">{email}</span>
+                  <p className="text-[11px] text-slate-500 mt-0.5">
+                    Enter the 6-digit code sent to <span className="font-semibold text-slate-700">{email}</span>
                   </p>
                 </div>
 
                 <form onSubmit={handleVerifyResetOtp} className="space-y-4">
                   <div className="space-y-1.5 text-center">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-300">
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                       Enter 6-Digit Reset Code
                     </label>
                     <div className="relative">
@@ -1196,7 +1198,7 @@ function LoginContent() {
                         value={emailOtp}
                         onChange={(e) => setEmailOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                         placeholder="• • • • • •"
-                        className="w-full text-center tracking-[0.5em] text-xl font-black py-3 rounded-2xl border border-teal-300 dark:border-teal-700 bg-teal-50/40 dark:bg-teal-950/20 text-[#062e36] dark:text-teal-300 outline-none focus:ring-2 focus:ring-teal-500 transition-all"
+                        className="w-full text-center tracking-[0.5em] text-xl font-black py-3 rounded-2xl border border-brand-green/30 bg-brand-green/5 text-brand-green outline-none focus:ring-2 focus:ring-brand-green transition-all"
                       />
                     </div>
                   </div>
@@ -1204,7 +1206,7 @@ function LoginContent() {
                   <button
                     type="submit"
                     disabled={loading || emailOtp.length < 6}
-                    className="flex w-full items-center justify-center bg-teal-600 hover:bg-teal-700 text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 gap-2"
+                    className="flex w-full items-center justify-center bg-brand-green hover:bg-brand-green-hover text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 gap-2"
                   >
                     {loading ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -1215,13 +1217,13 @@ function LoginContent() {
 
                   <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 pt-1 px-1">
                     {countdown > 0 ? (
-                      <span>Resend code in <strong className="text-teal-600">{countdown}s</strong></span>
+                      <span>Resend code in <strong className="text-brand-green">{countdown}s</strong></span>
                     ) : (
                       <button
                         type="button"
                         onClick={() => handleResendEmailOtp("reset")}
                         disabled={loading}
-                        className="text-teal-700 dark:text-teal-400 hover:underline flex items-center gap-1 cursor-pointer font-bold"
+                        className="text-brand-green hover:text-brand-green-hover hover:underline flex items-center gap-1 cursor-pointer font-bold"
                       >
                         <RotateCcw className="h-3 w-3" /> Resend Code
                       </button>
@@ -1235,7 +1237,7 @@ function LoginContent() {
                         setError("");
                         setSuccessMessage("");
                       }}
-                      className="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline cursor-pointer"
+                      className="text-slate-500 hover:text-slate-800 underline cursor-pointer"
                     >
                       Back to Sign In
                     </button>
@@ -1248,17 +1250,17 @@ function LoginContent() {
             {emailStep === "reset_password" && (
               <>
                 <div className="text-center pb-2">
-                  <p className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                  <p className="text-xs font-bold text-slate-800">
                     Create New Password
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    Choose a new secure password (minimum 10 characters) for <span className="font-semibold text-slate-700 dark:text-slate-300">{email}</span>
+                  <p className="text-[11px] text-slate-500 mt-0.5">
+                    Choose a new secure password (minimum 10 characters) for <span className="font-semibold text-slate-700">{email}</span>
                   </p>
                 </div>
 
                 <form onSubmit={handleCompleteResetPassword} className="space-y-3.5">
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-300">
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                       New Password
                     </label>
                     <div className="relative">
@@ -1271,12 +1273,12 @@ function LoginContent() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="At least 10 characters"
-                        className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#FAF9F9] dark:bg-slate-900 pl-11 pr-11 py-3 text-xs outline-none focus:border-teal-600 dark:focus:border-teal-400 transition-colors text-slate-800 dark:text-slate-100 font-medium"
+                        className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-11 py-3 text-xs outline-none focus:border-brand-green transition-colors text-slate-800 font-medium"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 cursor-pointer"
+                        className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
                         title={showPassword ? "Hide password" : "Show password"}
                       >
                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -1285,7 +1287,7 @@ function LoginContent() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-300">
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                       Confirm New Password
                     </label>
                     <div className="relative">
@@ -1297,12 +1299,12 @@ function LoginContent() {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="Re-enter your new password"
-                        className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#FAF9F9] dark:bg-slate-900 pl-11 pr-11 py-3 text-xs outline-none focus:border-teal-600 dark:focus:border-teal-400 transition-colors text-slate-800 dark:text-slate-100 font-medium"
+                        className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-11 py-3 text-xs outline-none focus:border-brand-green transition-colors text-slate-800 font-medium"
                       />
                       <button
                         type="button"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 cursor-pointer"
+                        className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
                         title={showConfirmPassword ? "Hide password" : "Show password"}
                       >
                         {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -1313,19 +1315,19 @@ function LoginContent() {
                   {/* Password Strength Helpers */}
                   <div className="space-y-1 pt-1 px-1 text-[10px]">
                     <div className="flex items-center gap-1.5">
-                      <div className={`h-3 w-3 rounded-full flex items-center justify-center ${password.length >= 10 ? "bg-emerald-500 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-400"}`}>
+                      <div className={`h-3 w-3 rounded-full flex items-center justify-center ${password.length >= 10 ? "bg-[#4f8a0f] text-white" : "bg-slate-200 text-slate-400"}`}>
                         <Check className="h-2 w-2" />
                       </div>
-                      <span className={password.length >= 10 ? "text-emerald-600 font-semibold" : "text-slate-400"}>
+                      <span className={password.length >= 10 ? "text-[#4f8a0f] font-semibold" : "text-slate-400"}>
                         Minimum 10 characters long
                       </span>
                     </div>
                     {confirmPassword && (
                       <div className="flex items-center gap-1.5">
-                        <div className={`h-3 w-3 rounded-full flex items-center justify-center ${password && password === confirmPassword ? "bg-emerald-500 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-400"}`}>
+                        <div className={`h-3 w-3 rounded-full flex items-center justify-center ${password && password === confirmPassword ? "bg-[#4f8a0f] text-white" : "bg-slate-200 text-slate-400"}`}>
                           <Check className="h-2 w-2" />
                         </div>
-                        <span className={password && password === confirmPassword ? "text-emerald-600 font-semibold" : "text-red-500"}>
+                        <span className={password && password === confirmPassword ? "text-[#4f8a0f] font-semibold" : "text-red-500"}>
                           {password === confirmPassword ? "Passwords match" : "Passwords do not match"}
                         </span>
                       </div>
@@ -1335,7 +1337,7 @@ function LoginContent() {
                   <button
                     type="submit"
                     disabled={loading || password.length < 10 || password !== confirmPassword}
-                    className="flex w-full items-center justify-center bg-teal-600 hover:bg-teal-700 text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 gap-2 mt-2"
+                    className="flex w-full items-center justify-center bg-brand-green hover:bg-brand-green-hover text-white py-3.5 rounded-full text-xs font-black tracking-wide uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 gap-2 mt-2"
                   >
                     {loading ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -1378,7 +1380,7 @@ function LoginContent() {
 
             {/* Error Alert Box */}
             {error && (
-              <div className="flex gap-2.5 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/50 p-3.5 rounded-2xl text-xs text-red-700 dark:text-red-300 font-medium mb-4">
+              <div className="flex gap-2.5 bg-red-50 border border-red-200 p-3.5 rounded-2xl text-xs text-red-700 font-medium mb-4">
                 <ShieldAlert className="h-5 w-5 text-red-500 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -1386,18 +1388,11 @@ function LoginContent() {
 
             {/* Success Alert Box */}
             {successMessage && (
-              <div className="flex gap-2.5 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 p-3 rounded-2xl text-xs text-emerald-800 dark:text-emerald-300 font-medium mb-4">
+              <div className="flex gap-2.5 bg-emerald-50 border border-emerald-200 p-3 rounded-2xl text-xs text-emerald-800 font-medium mb-4">
                 <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
                 <span>{successMessage}</span>
               </div>
             )}
-
-            {/* Context Hint (Single Line) */}
-            <div className="text-center pb-4">
-              <p className="text-xs text-slate-500 font-medium">
-                Sign in to access your home exercises &amp; records.
-              </p>
-            </div>
 
             {/* Unified 3-Button Stack */}
             <div className="space-y-3">
@@ -1406,7 +1401,7 @@ function LoginContent() {
                 type="button"
                 onClick={handleGoogleLogin}
                 disabled={loading}
-                className="relative flex w-full items-center justify-center rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600 transition-all shadow-xs cursor-pointer disabled:opacity-50 group"
+                className="relative flex w-full items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-3.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:border-brand-green/40 transition-all shadow-xs cursor-pointer disabled:opacity-50 group"
               >
                 <div className="absolute left-5 flex items-center justify-center w-5 h-5 shrink-0 pointer-events-none">
                   <svg className="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24">
@@ -1441,10 +1436,10 @@ function LoginContent() {
                   setAuthMethod("otp");
                 }}
                 disabled={loading}
-                className="relative flex w-full items-center justify-center rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600 transition-all shadow-xs cursor-pointer disabled:opacity-50 group"
+                className="relative flex w-full items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-3.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:border-brand-green/40 transition-all shadow-xs cursor-pointer disabled:opacity-50 group"
               >
                 <div className="absolute left-5 flex items-center justify-center w-5 h-5 shrink-0 pointer-events-none">
-                  <PhoneVectorIcon className="h-5 w-5 text-slate-900 dark:text-white" />
+                  <PhoneVectorIcon className="h-5 w-5 text-brand-green" />
                 </div>
                 <span>Continue with Phone Number</span>
               </button>
@@ -1459,10 +1454,10 @@ function LoginContent() {
                   setAuthMethod("email");
                 }}
                 disabled={loading}
-                className="relative flex w-full items-center justify-center rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600 transition-all shadow-xs cursor-pointer disabled:opacity-50 group"
+                className="relative flex w-full items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-3.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:border-brand-green/40 transition-all shadow-xs cursor-pointer disabled:opacity-50 group"
               >
                 <div className="absolute left-5 flex items-center justify-center w-5 h-5 shrink-0 pointer-events-none">
-                  <EmailVectorIcon className="h-5 w-5 text-slate-900 dark:text-white" />
+                  <EmailVectorIcon className="h-5 w-5 text-brand-green" />
                 </div>
                 <span>Continue with Email ID</span>
               </button>
@@ -1476,6 +1471,7 @@ function LoginContent() {
             </div>
           </>
         )}
+        </div>
       </div>
 
       {/* Footer Branding */}
