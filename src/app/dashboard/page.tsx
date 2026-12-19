@@ -552,11 +552,6 @@ export default function DashboardOverview() {
       {/* 2. THERAPIST SWITCHER / FILTER TABS */}
       {/* ===================================================================== */}
       <div className="bg-white border border-slate-200/80 p-2 rounded-2xl shadow-2xs flex items-center gap-1.5 overflow-x-auto">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 pl-2.5 pr-1.5 select-none flex items-center gap-1 shrink-0">
-          <Filter className="h-3.5 w-3.5" />
-          <span>Roster:</span>
-        </span>
-        
         <button
           onClick={() => setSelectedTherapist("ALL")}
           className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 select-none cursor-pointer ${
