@@ -40,20 +40,9 @@ import {
   AlertTriangle,
   RefreshCw
 } from "lucide-react";
-import { Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import FastTrackPatientImportModal from "@/components/dashboard/FastTrackPatientImportModal";
 import { cleanPatientName, isPractoAppointment } from "@/lib/practoSync";
 import PractoBadge from "@/components/PractoBadge";
-
-const spaceGrotesk = Space_Grotesk({ 
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"]
-});
-
-const ibmPlexMono = IBM_Plex_Mono({ 
-  weight: ["400", "500", "600", "700"], 
-  subsets: ["latin"] 
-});
 
 interface UserProfile {
   uid: string;
@@ -537,46 +526,46 @@ export default function DashboardOverview() {
   }
 
   return (
-    <div className="space-y-8 pb-12">
+    <div className="space-y-5 sm:space-y-6 pb-8 font-sans">
       
       {/* ===================================================================== */}
-      {/* 1. HEADER & LIVE CLINIC PULSE BAR */}
+      {/* 1. HEADER & LIVE SHIFT PULSE BAR (MOBILE-FIRST ONE-HANDED) */}
       {/* ===================================================================== */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800/80 pb-6">
-        <div>
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-2xl bg-brand-green/10 text-brand-green flex items-center justify-center font-bold">
-              <Stethoscope className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className={`text-xl sm:text-2xl font-black text-brand-charcoal dark:text-white tracking-tight ${spaceGrotesk.className}`}>
-                Clinical Operations &amp; Therapy Overview
-              </h1>
-              <p className="text-xs text-slate-500 font-semibold mt-0.5">
-                {todayDisplayDate} • Patient flow, rehabilitation continuity &amp; active therapy capacity.
-              </p>
-            </div>
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200/80 pb-5">
+        <div className="flex items-center gap-3">
+          <div className="h-10 w-10 rounded-2xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+            <Stethoscope className="h-5 w-5" />
+          </div>
+          <div className="min-w-0">
+            <h1
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              className="text-lg sm:text-2xl font-bold text-brand-green tracking-tight truncate"
+            >
+              Practice Overview
+            </h1>
+            <p className="text-xs text-slate-500 font-medium mt-0.5 truncate">
+              {todayDisplayDate} • Home-visit schedule &amp; patient flow
+            </p>
           </div>
         </div>
 
         {/* Live Shift Status Pill + Fast Intake Trigger */}
-        <div className="flex items-center gap-3 flex-wrap">
-          
+        <div className="grid grid-cols-2 sm:flex items-center gap-2.5">
           {/* Shift Indicator */}
-          <div className={`px-4 py-2 rounded-2xl border flex items-center gap-2.5 text-xs font-bold ${shiftStatus.badgeColor}`}>
-            <span className={`h-2.5 w-2.5 rounded-full ${shiftStatus.dotColor}`} />
-            <div>
-              <span className="block font-black leading-tight">{shiftStatus.label}</span>
-              <span className={`text-[10px] opacity-80 ${ibmPlexMono.className}`}>{shiftStatus.timeWindow}</span>
+          <div className={`px-3.5 py-2.5 rounded-2xl border flex items-center gap-2 text-xs font-bold ${shiftStatus.badgeColor}`}>
+            <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${shiftStatus.dotColor}`} />
+            <div className="min-w-0">
+              <span className="block font-bold leading-tight truncate">{shiftStatus.label}</span>
+              <span className="text-[10px] opacity-80 block truncate">{shiftStatus.timeWindow}</span>
             </div>
           </div>
 
           {/* AI Intake Scan Button */}
           <button
             onClick={() => setFastTrackOpen(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-brand-green hover:bg-brand-green-hover text-white text-xs font-black shadow-md hover:scale-[1.02] active:scale-95 transition-all"
+            className="flex min-h-[44px] items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-[#4f8a0f] hover:bg-[#3f710a] text-white text-xs font-bold shadow-sm active:scale-95 transition-all cursor-pointer"
           >
-            <ScanLine className="h-4 w-4" />
+            <ScanLine className="h-4 w-4 shrink-0" />
             <span>FastTrack Intake</span>
           </button>
         </div>
@@ -585,21 +574,21 @@ export default function DashboardOverview() {
       {/* ===================================================================== */}
       {/* 2. THERAPIST SWITCHER / FILTER TABS */}
       {/* ===================================================================== */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-2 rounded-2xl shadow-sm flex items-center gap-1.5 overflow-x-auto">
-        <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 pl-3 pr-2 select-none flex items-center gap-1 shrink-0">
+      <div className="bg-white border border-slate-200/80 p-2 rounded-2xl shadow-2xs flex items-center gap-1.5 overflow-x-auto">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 pl-2.5 pr-1.5 select-none flex items-center gap-1 shrink-0">
           <Filter className="h-3.5 w-3.5" />
           <span>Roster:</span>
         </span>
         
         <button
           onClick={() => setSelectedTherapist("ALL")}
-          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 select-none ${
+          className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 select-none cursor-pointer ${
             selectedTherapist === "ALL"
-              ? "bg-brand-green text-white shadow-sm"
-              : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+              ? "bg-brand-green text-white shadow-xs"
+              : "text-slate-600 hover:bg-slate-100"
           }`}
         >
-          All Clinic Flow ({confirmedToday.length} today)
+          All ({confirmedToday.length} today)
         </button>
 
         {therapistsList.map((docName) => {
@@ -616,15 +605,15 @@ export default function DashboardOverview() {
             <button
               key={docName}
               onClick={() => setSelectedTherapist(docName)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 select-none ${
+              className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 select-none cursor-pointer ${
                 isSelected
-                  ? "bg-brand-green text-white shadow-sm"
-                  : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  ? "bg-brand-green text-white shadow-xs"
+                  : "text-slate-600 hover:bg-slate-100"
               }`}
             >
               <span>{docName}</span>
-              <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                isSelected ? "bg-white/20 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500"
+              <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                isSelected ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"
               }`}>
                 {docTodayCount}
               </span>
@@ -634,395 +623,171 @@ export default function DashboardOverview() {
       </div>
 
       {/* ===================================================================== */}
-      {/* 3. SECTION: 4 HIGH-IMPACT CLINICAL VITALS (NON-FINANCIAL) */}
+      {/* 3. SECTION: 4 HIGH-IMPACT VITALS (2x2 ON MOBILE FOR ONE-HANDED USE) */}
       {/* ===================================================================== */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         
         {/* Vital 1: Today's Confirmed Sessions */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-3xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Today&apos;s Sessions</span>
-            <div className="h-9 w-9 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center font-bold">
+        <div className="bg-white border border-slate-200/80 p-4 sm:p-5 rounded-3xl shadow-2xs flex flex-col justify-between space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Today&apos;s Visits</span>
+            <div className="h-8 w-8 rounded-xl bg-homefit-green/12 text-homefit-green flex items-center justify-center shrink-0">
               <CalendarCheck className="h-4 w-4" />
             </div>
           </div>
           <div>
-            <div className="flex items-baseline gap-2">
-              <span className={`text-3xl font-black text-brand-charcoal dark:text-white ${ibmPlexMono.className}`}>
+            <div className="flex items-baseline gap-1.5">
+              <span
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                className="text-2xl sm:text-3xl font-bold text-brand-green tabular-nums"
+              >
                 {confirmedToday.length}
               </span>
-              <span className="text-xs text-slate-400 font-semibold">confirmed</span>
+              <span className="text-[11px] text-slate-400 font-semibold">confirmed</span>
             </div>
-            <p className="text-[11px] text-slate-500 font-medium mt-1">
-              {todayAppointments.length} total scheduled • {todayAppointments.filter(a => a.type === "manual").length} walk-ins
+            <p className="text-[11px] text-slate-500 font-medium mt-1 truncate">
+              {todayAppointments.length} scheduled • {todayAppointments.filter(a => a.type === "manual").length} walk-in
             </p>
           </div>
-          <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
             <div 
-              className="h-full bg-emerald-500 rounded-full"
+              className="h-full bg-homefit-green rounded-full"
               style={{ width: `${Math.min((confirmedToday.length / 15) * 100, 100)}%` }}
             />
           </div>
         </div>
 
         {/* Vital 2: Next Patient in Queue */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-3xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Next Up in Clinic</span>
-            <div className={`h-9 w-9 rounded-2xl flex items-center justify-center font-bold ${
+        <div className="bg-white border border-slate-200/80 p-4 sm:p-5 rounded-3xl shadow-2xs flex flex-col justify-between space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Next Visit</span>
+            <div className={`h-8 w-8 rounded-xl flex items-center justify-center shrink-0 ${
               nextPatient?.isLiveNow 
                 ? "bg-amber-100 text-amber-700 animate-pulse" 
-                : "bg-teal-50 dark:bg-teal-950/40 text-teal-600"
+                : "bg-brand-green/10 text-brand-green"
             }`}>
               <Clock className="h-4 w-4" />
             </div>
           </div>
           {nextPatient ? (
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-black text-brand-charcoal dark:text-white truncate max-w-[160px]" title={cleanPatientName(nextPatient.patientName)}>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-sm font-bold text-slate-900 truncate max-w-[120px]" title={cleanPatientName(nextPatient.patientName)}>
                   {cleanPatientName(nextPatient.patientName)}
                 </span>
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                   nextPatient.isLiveNow 
-                    ? "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
-                    : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                    ? "bg-amber-100 text-amber-800"
+                    : "bg-slate-100 text-slate-600"
                 }`}>
                   {nextPatient.slot}
                 </span>
               </div>
               <p className="text-[11px] text-slate-500 font-medium truncate mt-1">
-                {nextPatient.serviceId || "Physiotherapy Session"}
+                {nextPatient.serviceId || "Home Visit"}
               </p>
             </div>
           ) : (
             <div>
-              <span className="text-sm font-bold text-slate-400">No appointments active</span>
-              <p className="text-[11px] text-slate-400 font-medium mt-1">Tables open for walk-ins</p>
+              <span className="text-xs sm:text-sm font-bold text-slate-400">No active visits</span>
+              <p className="text-[11px] text-slate-400 font-medium mt-1">Slots open</p>
             </div>
           )}
-          <div className="text-[10px] text-slate-400 font-semibold flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800">
-            <span>Assigned: {nextPatient?.assignedTherapist || nextPatient?.actionedByName || "Reception Desk"}</span>
+          <div className="text-[10px] text-slate-400 font-semibold truncate pt-1 border-t border-slate-100">
+            {nextPatient?.assignedTherapist || nextPatient?.actionedByName || "Unassigned"}
           </div>
         </div>
 
         {/* Vital 3: Pending Inquiries Queue */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-3xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Pending Approvals</span>
-            <div className="h-9 w-9 rounded-2xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 flex items-center justify-center font-bold">
+        <Link
+          href="/dashboard/appointments"
+          className="bg-white border border-slate-200/80 hover:border-brand-green/40 p-4 sm:p-5 rounded-3xl shadow-2xs flex flex-col justify-between space-y-3 transition-colors active:scale-[0.98]"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Approvals</span>
+            <div className="h-8 w-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
               <AlertCircle className="h-4 w-4" />
             </div>
           </div>
           <div>
-            <div className="flex items-baseline gap-2">
-              <span className={`text-3xl font-black text-brand-charcoal dark:text-white ${ibmPlexMono.className}`}>
+            <div className="flex items-baseline gap-1.5">
+              <span
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                className="text-2xl sm:text-3xl font-bold text-brand-green tabular-nums"
+              >
                 {pendingApprovals.length}
               </span>
-              <span className="text-xs text-slate-400 font-semibold">requests</span>
+              <span className="text-[11px] text-slate-400 font-semibold">pending</span>
             </div>
-            <p className="text-[11px] text-slate-500 font-medium mt-1">
-              Online portal booking requests waiting for doctor confirmation
+            <p className="text-[11px] text-slate-500 font-medium mt-1 line-clamp-1">
+              Booking requests
             </p>
           </div>
-          <Link
-            href="/dashboard/appointments"
-            className="text-[11px] font-bold text-brand-green hover:underline flex items-center gap-1 pt-1 border-t border-slate-100 dark:border-slate-800"
-          >
-            <span>Open Approvals Desk</span>
+          <span className="text-[11px] font-bold text-brand-green flex items-center gap-1 pt-1 border-t border-slate-100">
+            <span>Review</span>
             <ArrowRight className="h-3 w-3" />
-          </Link>
-        </div>
+          </span>
+        </Link>
 
         {/* Vital 4: Active Care Cohort */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-3xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Rehabilitation Cohort</span>
-            <div className="h-9 w-9 rounded-2xl bg-sky-50 dark:bg-sky-950/40 text-sky-600 flex items-center justify-center font-bold">
+        <Link
+          href="/dashboard/patients"
+          className="bg-white border border-slate-200/80 hover:border-brand-green/40 p-4 sm:p-5 rounded-3xl shadow-2xs flex flex-col justify-between space-y-3 transition-colors active:scale-[0.98]"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Patients</span>
+            <div className="h-8 w-8 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
               <HeartPulse className="h-4 w-4" />
             </div>
           </div>
           <div>
-            <div className="flex items-baseline gap-2">
-              <span className={`text-3xl font-black text-brand-charcoal dark:text-white ${ibmPlexMono.className}`}>
+            <div className="flex items-baseline gap-1.5">
+              <span
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                className="text-2xl sm:text-3xl font-bold text-brand-green tabular-nums"
+              >
                 {activePatients.length}
               </span>
-              <span className="text-xs text-slate-400 font-semibold">active patients</span>
+              <span className="text-[11px] text-slate-400 font-semibold">active</span>
             </div>
-            <p className="text-[11px] text-slate-500 font-medium mt-1">
-              {exerciseCount} clinical exercise protocols available in digital library
+            <p className="text-[11px] text-slate-500 font-medium mt-1 line-clamp-1">
+              {exerciseCount} exercise videos
             </p>
           </div>
-          <Link
-            href="/dashboard/patients"
-            className="text-[11px] font-bold text-sky-600 hover:underline flex items-center gap-1 pt-1 border-t border-slate-100 dark:border-slate-800"
-          >
-            <span>View Patient Registry</span>
+          <span className="text-[11px] font-bold text-brand-green flex items-center gap-1 pt-1 border-t border-slate-100">
+            <span>Registry</span>
             <ArrowRight className="h-3 w-3" />
-          </Link>
-        </div>
-
-      </div>
-
-      {/* ===================================================================== */}
-      {/* 4. VISUAL INFOGRAPHICS ROW: PEAK TIMES + PATIENT MIX (DONUT) */}
-      {/* ===================================================================== */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-        
-        {/* INFOGRAPHIC 1: Patient Peak Times & Hour-by-Hour Traffic Flow (2 cols) */}
-        <div className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 rounded-3xl shadow-sm flex flex-col justify-between space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-brand-green" />
-                <h3 className={`text-base font-black text-brand-charcoal dark:text-white ${spaceGrotesk.className}`}>
-                  Patient Peak Times &amp; Hourly Flow
-                </h3>
-              </div>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Traffic density distribution across Morning (09:30 AM–01:00 PM) &amp; Evening (02:00 PM–08:00 PM) shifts.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 text-[10px] font-bold text-slate-500">
-              <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-emerald-500" /> Morning</span>
-              <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#D9A441]" /> Evening</span>
-            </div>
-          </div>
-
-          {/* Bar Chart Infographic */}
-          <div className="pt-2">
-            <div className="h-44 w-full flex items-end justify-between gap-2 sm:gap-3 px-2">
-              {peakTimeData.buckets.map((b) => (
-                <div key={b.slot} className="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
-                  <div className="text-[10px] font-bold text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">
-                    {b.displayCount}
-                  </div>
-                  <div className="w-full max-w-[28px] bg-slate-100 dark:bg-slate-800 rounded-t-xl overflow-hidden flex flex-col justify-end h-full">
-                    <div
-                      className={`w-full rounded-t-xl transition-all duration-500 group-hover:brightness-110 ${
-                        b.shift === "morning" ? "bg-emerald-500" : "bg-[#D9A441]"
-                      }`}
-                      style={{ height: `${b.barHeightPct}%` }}
-                    />
-                  </div>
-                  <span className={`text-[9px] sm:text-[10px] font-semibold text-slate-400 truncate max-w-[42px] select-none ${ibmPlexMono.className}`}>
-                    {b.label.split(" ")[0]}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Bottom Insights Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
-            <div className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/30">
-              <Flame className="h-4 w-4 text-emerald-600 shrink-0" />
-              <div>
-                <span className="block font-black text-emerald-900 dark:text-emerald-300 text-[11px]">Primary Morning Peak</span>
-                <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">{peakTimeData.busiestMorning}</span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/30">
-              <Activity className="h-4 w-4 text-amber-600 shrink-0" />
-              <div>
-                <span className="block font-black text-amber-900 dark:text-amber-300 text-[11px]">Primary Evening Peak</span>
-                <span className="text-[10px] text-amber-700 dark:text-amber-400 font-medium">{peakTimeData.busiestShift}</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        {/* INFOGRAPHIC 2: Patient Mix Donut Chart (New vs Returning Care) */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 rounded-3xl shadow-sm flex flex-col justify-between space-y-6">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#D9A441]" />
-              <h3 className={`text-base font-black text-brand-charcoal dark:text-white ${spaceGrotesk.className}`}>
-                Patient Mix &amp; Retention
-              </h3>
-            </div>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">
-              First-time evaluations vs. ongoing therapy protocols.
-            </p>
-          </div>
-
-          {/* Donut Chart Display */}
-          <div className="flex items-center justify-center relative my-2">
-            <svg className="w-40 h-40 transform -rotate-90" viewBox="0 0 100 100">
-              {/* Background Circle */}
-              <circle
-                cx="50"
-                cy="50"
-                r="38"
-                className="stroke-slate-100 dark:stroke-slate-800"
-                strokeWidth="11"
-                fill="none"
-              />
-              {patientMixData.hasData && (
-                <>
-                  {/* Returning Patients Arc */}
-                  <circle
-                    cx="50"
-                    cy="50"
-                    r="38"
-                    className="stroke-brand-green transition-all duration-1000"
-                    strokeWidth="11"
-                    strokeDasharray={`${patientMixData.returningPercent * 2.38} 238`}
-                    strokeLinecap="round"
-                    fill="none"
-                  />
-                  {/* New Patients Arc */}
-                  <circle
-                    cx="50"
-                    cy="50"
-                    r="38"
-                    className="stroke-[#D9A441] transition-all duration-1000"
-                    strokeWidth="11"
-                    strokeDasharray={`${patientMixData.newPercent * 2.38} 238`}
-                    strokeDashoffset={`-${patientMixData.returningPercent * 2.38}`}
-                    strokeLinecap="round"
-                    fill="none"
-                  />
-                </>
-              )}
-            </svg>
-
-            {/* Center Stat */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className={`text-2xl font-black text-brand-charcoal dark:text-white ${ibmPlexMono.className}`}>
-                {patientMixData.hasData ? `${patientMixData.retentionRate}%` : "0%"}
-              </span>
-              <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                Retention
-              </span>
-            </div>
-          </div>
-
-          {/* Legend and Counts */}
-          <div className="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-            <div className="flex items-center justify-between font-semibold">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-brand-green" />
-                <span className="text-slate-700 dark:text-slate-300">Returning / Care Plan</span>
-              </div>
-              <span className={`font-bold text-slate-800 dark:text-white ${ibmPlexMono.className}`}>
-                {patientMixData.returningCount} ({patientMixData.returningPercent}%)
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between font-semibold">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#D9A441]" />
-                <span className="text-slate-700 dark:text-slate-300">New Evaluations</span>
-              </div>
-              <span className={`font-bold text-slate-800 dark:text-white ${ibmPlexMono.className}`}>
-                {patientMixData.newCount} ({patientMixData.newPercent}%)
-              </span>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-      {/* ===================================================================== */}
-      {/* 5. VISUAL INFOGRAPHIC: SPLIT HOURS ACCORDING TO SERVICES */}
-      {/* ===================================================================== */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 rounded-3xl shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-teal-600" />
-              <h3 className={`text-base font-black text-brand-charcoal dark:text-white ${spaceGrotesk.className}`}>
-                Clinical Hours &amp; Service Allocation
-              </h3>
-            </div>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">
-              Breakdown of clinical therapy time spent across active treatment categories.
-            </p>
-          </div>
-
-          <span className={`text-xs font-bold text-slate-500 px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 ${ibmPlexMono.className}`}>
-            5 Active Clinical Disciplines
           </span>
-        </div>
+        </Link>
 
-        {/* Multi-segment Colored Stacked Bar Infographic */}
-        <div className="space-y-3">
-          {serviceHourAllocations.some(s => s.percentage > 0) ? (
-            <div className="h-3 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden flex">
-              {serviceHourAllocations.map((svc) => (
-                <div
-                  key={svc.id}
-                  style={{ width: `${svc.percentage}%`, backgroundColor: svc.color }}
-                  className="h-full transition-all duration-700 hover:opacity-90"
-                  title={`${svc.name}: ${svc.percentage}% (${svc.sessionsCount} sessions)`}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="h-3 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden flex items-center justify-center">
-              <div className="w-full h-full bg-slate-200/60 dark:bg-slate-700/50" />
-            </div>
-          )}
-
-          {/* Cards for Each Service Category */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 pt-2">
-            {serviceHourAllocations.map((svc) => (
-              <div 
-                key={svc.id}
-                className={`p-3.5 rounded-2xl border ${svc.bgLight} ${svc.borderLight} flex flex-col justify-between space-y-2`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: svc.color }} />
-                  <span className={`text-[10px] font-black text-slate-500 ${ibmPlexMono.className}`}>
-                    {svc.percentage}%
-                  </span>
-                </div>
-                <div>
-                  <h4 className="text-xs font-black text-slate-900 dark:text-white truncate">
-                    {svc.name}
-                  </h4>
-                  <p className="text-[10px] text-slate-500 font-medium truncate mt-0.5">
-                    {svc.category}
-                  </p>
-                </div>
-                <div className="text-[10px] font-bold text-slate-600 dark:text-slate-400 pt-1 border-t border-black/5 dark:border-white/5 flex justify-between">
-                  <span>{svc.sessionsCount} sessions</span>
-                  <span className={ibmPlexMono.className}>{Math.round(svc.totalMinutes / 60)} hrs</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
 
       {/* ===================================================================== */}
-      {/* 6. TODAY'S CLINICAL QUEUE & AT-RISK CONTINUITY FLAGS */}
+      {/* 4. TODAY'S HOME-VISIT SCHEDULE & PATIENT MIX */}
       {/* ===================================================================== */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
         
-        {/* Left 2 Cols: Today's Treatment Queue */}
-        <div className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 rounded-3xl shadow-sm space-y-5">
-          <div className="flex items-center justify-between">
+        {/* Left 2 Cols: Today's Treatment Schedule */}
+        <div className="lg:col-span-2 bg-white border border-slate-200/80 p-5 sm:p-6 rounded-3xl shadow-2xs space-y-4">
+          <div className="flex items-center justify-between gap-2">
             <div>
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                <h3 className={`text-base font-black text-brand-charcoal dark:text-white ${spaceGrotesk.className}`}>
-                  Today&apos;s Treatment Schedule
+                <span className="h-2.5 w-2.5 rounded-full bg-homefit-green shrink-0" />
+                <h3
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                  className="text-base font-bold text-brand-green"
+                >
+                  Today&apos;s Visit Schedule
                 </h3>
               </div>
               <p className="text-xs text-slate-500 font-medium mt-0.5">
-                {selectedTherapist === "ALL" ? "All active doctors" : selectedTherapist} • Chronological patient arrivals.
+                {selectedTherapist === "ALL" ? "All physiotherapists" : selectedTherapist} • Chronological visits
               </p>
             </div>
 
             <Link
               href="/dashboard/walkin"
-              className="text-xs font-bold text-brand-green hover:underline flex items-center gap-1"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-brand-green/10 hover:bg-brand-green hover:text-white px-3.5 py-1.5 text-xs font-bold text-brand-green transition-colors shrink-0"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add Walk-in</span>
@@ -1034,38 +799,38 @@ export default function DashboardOverview() {
               {confirmedToday.map((app) => (
                 <div
                   key={app.id}
-                  className="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850/50 hover:bg-white dark:hover:bg-slate-800 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
+                  className="p-4 rounded-2xl border border-slate-200/80 bg-brand-bg/50 hover:bg-white transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="h-10 w-10 rounded-2xl bg-brand-green/10 text-brand-green font-black text-xs flex items-center justify-center shrink-0">
+                    <div className="h-10 w-10 rounded-2xl bg-brand-green/10 text-brand-green font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">
                       {app.slot?.split(" ")[0]}
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-slate-900 dark:text-white truncate" title={cleanPatientName(app.patientName)}>
+                        <span className="text-sm font-bold text-slate-900 truncate" title={cleanPatientName(app.patientName)}>
                           {cleanPatientName(app.patientName)}
                         </span>
                         {isPractoAppointment(app) ? (
                           <PractoBadge size="sm" />
                         ) : (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-homefit-green/12 text-[#4f8a0f]">
                             {app.type === "manual" ? "Walk-in" : "Online"}
                           </span>
                         )}
                       </div>
                       <p className="text-xs text-slate-500 truncate mt-0.5">
-                        {app.serviceId || "General Physical Therapy Session"}
+                        {app.serviceId || "Home-Visit Physiotherapy"}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                     <span className="text-xs font-semibold text-slate-500">
-                      {app.assignedTherapist || app.actionedByName || "Dr. Kinnera"}
+                      {app.assignedTherapist || app.actionedByName || "Dr. Sourav"}
                     </span>
                     <Link
                       href="/dashboard/patients"
-                      className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-green text-xs font-bold text-slate-700 dark:text-slate-300 group-hover:text-brand-green transition-all"
+                      className="min-h-[36px] inline-flex items-center px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-brand-green text-xs font-bold text-brand-green transition-all"
                     >
                       Case Sheet
                     </Link>
@@ -1074,183 +839,120 @@ export default function DashboardOverview() {
               ))}
             </div>
           ) : (
-            <div className="py-10 px-4 text-center border-2 border-dashed border-slate-200/80 dark:border-slate-800 rounded-2xl space-y-3">
-              <div className="h-12 w-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+            <div className="py-10 px-4 text-center border-2 border-dashed border-slate-200/80 rounded-2xl space-y-3">
+              <div className="h-12 w-12 rounded-full bg-homefit-green/12 text-[#4f8a0f] flex items-center justify-center mx-auto">
                 <CheckCircle2 className="h-6 w-6" />
               </div>
-              <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                All treatment tables open for today
+              <h4 className="text-sm font-bold text-slate-800">
+                No home visits scheduled for today
               </h4>
               <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                No active bookings scheduled currently. Front desk is prepared for walk-in arrivals and urgent rehabilitation cases.
+                Your schedule is currently open for incoming home-visit bookings or manual walk-in registrations.
               </p>
-              <div className="pt-2">
+              <div className="pt-1">
                 <Link
                   href="/dashboard/walkin"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-green text-white text-xs font-bold hover:scale-105 active:scale-95 transition-all shadow-sm"
+                  className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] text-white text-xs font-bold active:scale-95 transition-all shadow-sm"
                 >
                   <Plus className="h-4 w-4" />
-                  <span>Register Walk-in Patient</span>
+                  <span>Add Walk-in Patient</span>
                 </Link>
               </div>
             </div>
           )}
         </div>
 
-        {/* Right 1 Col: Rehab Continuity & At-Risk Follow-Up Flags */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 rounded-3xl shadow-sm space-y-5">
+        {/* Right 1 Col: Patient Mix Donut Chart (New vs Returning Care) */}
+        <div className="bg-white border border-slate-200/80 p-5 sm:p-6 rounded-3xl shadow-2xs flex flex-col justify-between space-y-5">
           <div>
             <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
-              <h3 className={`text-base font-black text-brand-charcoal dark:text-white ${spaceGrotesk.className}`}>
-                Rehab Continuity Alerts
+              <span className="h-2.5 w-2.5 rounded-full bg-brand-green shrink-0" />
+              <h3
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                className="text-base font-bold text-brand-green"
+              >
+                Patient Mix &amp; Retention
               </h3>
             </div>
             <p className="text-xs text-slate-500 font-medium mt-0.5">
-              Active care plan patients with no visit in &gt;7 days.
+              First-time evaluations vs. ongoing care plans.
             </p>
           </div>
 
-          {lapsedPatients.length > 0 ? (
-            <div className="space-y-3">
-              {lapsedPatients.map(({ patient, daysAgo }) => (
-                <div
-                  key={patient.id}
-                  className="p-3.5 rounded-2xl border border-rose-100 dark:border-rose-900/30 bg-rose-50/40 dark:bg-rose-950/20 space-y-2.5"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-black text-slate-900 dark:text-white">
-                      {patient.name}
-                    </span>
-                    <span className="text-[10px] font-extrabold text-rose-600 bg-rose-100 dark:bg-rose-950/80 px-2 py-0.5 rounded-full">
-                      {daysAgo}d inactive
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-400 font-medium truncate">
-                    {patient.treatmentPlan || "Rehabilitation Care Plan"}
-                  </p>
-                  <div className="flex items-center justify-between pt-1 border-t border-rose-200/60 dark:border-rose-900/40">
-                    <span className="text-[10px] text-slate-500 font-semibold">
-                      {patient.therapistName || "Lead Therapist"}
-                    </span>
-                    {patient.phone && (
-                      <button
-                        onClick={() => handleWhatsAppCheckIn(patient.phone, patient.name)}
-                        className="flex items-center gap-1.5 text-[10px] font-black text-emerald-700 dark:text-emerald-400 hover:underline"
-                      >
-                        <MessageCircle className="h-3 w-3" />
-                        <span>WhatsApp Check-in</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="py-8 px-4 text-center border border-slate-100 dark:border-slate-800 rounded-2xl space-y-2">
-              <ShieldCheck className="h-8 w-8 text-emerald-500 mx-auto" />
-              <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                100% Care Continuity
-              </p>
-              <p className="text-[11px] text-slate-400">
-                No active patients overdue for their rehabilitation sessions.
-              </p>
-            </div>
-          )}
+          {/* Donut Chart Display */}
+          <div className="flex items-center justify-center relative my-1">
+            <svg className="w-36 h-36 transform -rotate-90" viewBox="0 0 100 100">
+              <circle
+                cx="50"
+                cy="50"
+                r="38"
+                className="stroke-slate-100"
+                strokeWidth="11"
+                fill="none"
+              />
+              {patientMixData.hasData && (
+                <>
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="38"
+                    className="stroke-brand-green transition-all duration-1000"
+                    strokeWidth="11"
+                    strokeDasharray={`${patientMixData.returningPercent * 2.38} 238`}
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="38"
+                    className="stroke-homefit-green transition-all duration-1000"
+                    strokeWidth="11"
+                    strokeDasharray={`${patientMixData.newPercent * 2.38} 238`}
+                    strokeDashoffset={`-${patientMixData.returningPercent * 2.38}`}
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                </>
+              )}
+            </svg>
 
-          {/* Quick Roster Breakdown Card */}
-          <div className="p-4 rounded-2xl bg-brand-sand/60 dark:bg-slate-850 border border-brand-green/20 space-y-2">
-            <span className="text-[10px] font-black uppercase tracking-wider text-brand-green">Active Care Protocols</span>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
-              Patients with prescribed Home Exercise Programs (HEPs) can access video guides inside the Patient Hub.
-            </p>
-            <div className="pt-1">
-              <Link
-                href="/dashboard/exercises"
-                className="text-xs font-black text-brand-green hover:underline flex items-center gap-1"
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                className="text-2xl font-bold text-brand-green tabular-nums"
               >
-                <span>Browse 31 Exercise Videos</span>
-                <ArrowRight className="h-3 w-3" />
-              </Link>
+                {patientMixData.hasData ? `${patientMixData.retentionRate}%` : "0%"}
+              </span>
+              <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                Retention
+              </span>
             </div>
           </div>
 
+          <div className="space-y-2.5 pt-2 border-t border-slate-100 text-xs">
+            <div className="flex items-center justify-between font-semibold">
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-green" />
+                <span className="text-slate-700">Returning / Care Plan</span>
+              </div>
+              <span className="font-bold text-slate-900 tabular-nums">
+                {patientMixData.returningCount} ({patientMixData.returningPercent}%)
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between font-semibold">
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-homefit-green" />
+                <span className="text-slate-700">New Evaluations</span>
+              </div>
+              <span className="font-bold text-slate-900 tabular-nums">
+                {patientMixData.newCount} ({patientMixData.newPercent}%)
+              </span>
+            </div>
+          </div>
         </div>
 
-      </div>
-
-      {/* ===================================================================== */}
-      {/* 7. THERAPIST RAPID CLINICAL ACTION PAD */}
-      {/* ===================================================================== */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 rounded-3xl shadow-sm space-y-4">
-        <div>
-          <h3 className={`text-base font-black text-brand-charcoal dark:text-white ${spaceGrotesk.className}`}>
-            Clinical Action Pad
-          </h3>
-          <p className="text-xs text-slate-500 font-medium mt-0.5">
-            Quick 1-tap shortcuts for practicing therapists and desk receptionists.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
-          
-          {/* Action 1: FastTrack AI Scan */}
-          <button
-            onClick={() => setFastTrackOpen(true)}
-            className="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-brand-green bg-slate-50/50 dark:bg-slate-800/40 text-left transition-all hover:scale-[1.02] active:scale-95 group flex items-start gap-3"
-          >
-            <div className="h-10 w-10 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0 group-hover:bg-brand-green group-hover:text-white transition-colors">
-              <ScanLine className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="block text-xs font-bold text-slate-900 dark:text-white">AI Case Sheet Scan</span>
-              <span className="text-[10px] text-slate-500 font-medium">Extract doctor prescriptions &amp; intake sheets</span>
-            </div>
-          </button>
-
-          {/* Action 2: Walk-In Registration */}
-          <Link
-            href="/dashboard/walkin"
-            className="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-amber-500 bg-slate-50/50 dark:bg-slate-800/40 text-left transition-all hover:scale-[1.02] active:scale-95 group flex items-start gap-3"
-          >
-            <div className="h-10 w-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition-colors">
-              <UserPlus className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="block text-xs font-bold text-slate-900 dark:text-white">Walk-in Intake</span>
-              <span className="text-[10px] text-slate-500 font-medium">Instant 30-sec desk check-in &amp; bed lock</span>
-            </div>
-          </Link>
-
-          {/* Action 3: Schedule Blocks */}
-          <Link
-            href="/dashboard/blocks"
-            className="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-rose-500 bg-slate-50/50 dark:bg-slate-800/40 text-left transition-all hover:scale-[1.02] active:scale-95 group flex items-start gap-3"
-          >
-            <div className="h-10 w-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 group-hover:bg-rose-500 group-hover:text-white transition-colors">
-              <Clock className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="block text-xs font-bold text-slate-900 dark:text-white">Schedule Hold</span>
-              <span className="text-[10px] text-slate-500 font-medium">Block doctor hours or clinic shift leaves</span>
-            </div>
-          </Link>
-
-          {/* Action 4: Exercise Library */}
-          <Link
-            href="/dashboard/exercises"
-            className="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-sky-500 bg-slate-50/50 dark:bg-slate-800/40 text-left transition-all hover:scale-[1.02] active:scale-95 group flex items-start gap-3"
-          >
-            <div className="h-10 w-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 group-hover:bg-sky-500 group-hover:text-white transition-colors">
-              <Dumbbell className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="block text-xs font-bold text-slate-900 dark:text-white">Exercise Protocols</span>
-              <span className="text-[10px] text-slate-500 font-medium">Prescribe 31 video exercises to patients</span>
-            </div>
-          </Link>
-
-        </div>
       </div>
 
       {/* FastTrack Import Modal */}

@@ -153,12 +153,12 @@ export default function DashboardLayout({
       <aside className="hidden md:flex md:w-64 md:flex-col border-r border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
         <div className="flex h-16 items-center gap-2.5 px-6 border-b border-slate-100 dark:border-slate-850 text-brand-green font-semibold">
           <img
-            src="/images/gait_physio_logo.png"
+            src="/images/homefit_logo.png"
             alt="HomeFit Physiotherapy"
-            className="h-7 w-7 object-contain shrink-0"
+            className="h-8 w-8 object-contain shrink-0"
           />
-          <span className="text-base font-black tracking-tight text-brand-green">
-            Gait Physio Clinic
+          <span style={{ fontFamily: "var(--font-montserrat), sans-serif" }} className="text-sm font-bold tracking-tight whitespace-nowrap">
+            <span className="text-brand-green">HOME</span><span className="text-homefit-green">FIT</span> <span className="text-brand-green">PHYSIO</span>
           </span>
         </div>
 
@@ -216,9 +216,11 @@ export default function DashboardLayout({
         sidebarOpen ? "translate-x-0" : "-translate-x-full"
       }`}>
         <div className="flex h-16 items-center justify-between px-6 border-b border-slate-100 dark:border-slate-850">
-          <div className="flex items-center gap-2 text-brand-green font-semibold">
-            <Activity className="h-6 w-6" />
-            <span className="text-lg font-black text-brand-charcoal dark:text-white">GPC Portal</span>
+          <div className="flex items-center gap-2.5 text-brand-green font-semibold">
+            <img src="/images/homefit_logo.png" alt="HomeFit Physiotherapy" className="h-7 w-7 object-contain shrink-0" />
+            <span style={{ fontFamily: "var(--font-montserrat), sans-serif" }} className="text-sm font-bold tracking-tight">
+              <span className="text-brand-green">Home</span><span className="text-homefit-green">Fit</span> <span className="text-brand-green">Portal</span>
+            </span>
           </div>
           <button onClick={() => setSidebarOpen(false)} className="text-slate-500 hover:text-slate-700">
             <X className="h-5 w-5" />
@@ -290,7 +292,7 @@ export default function DashboardLayout({
         </header>
 
         {/* Content body */}
-        <main className="flex-grow overflow-y-auto p-4 sm:p-6 md:p-8 bg-brand-bg dark:bg-slate-955">
+        <main className="flex-grow overflow-y-auto p-4 pb-24 sm:p-6 md:p-8 md:pb-8 bg-brand-bg">
           <style>{`
             @keyframes fadeInUp {
               from {
@@ -310,6 +312,36 @@ export default function DashboardLayout({
             {children}
           </div>
         </main>
+
+        {/* One-Handed Mobile Bottom Navigation Bar */}
+        <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
+          {[
+            { name: "Overview", href: "/dashboard", icon: Activity },
+            { name: "Schedule", href: "/dashboard/appointments", icon: Calendar },
+            { name: "Walk-in", href: "/dashboard/walkin", icon: PlusCircle },
+            { name: "Patients", href: "/dashboard/patients", icon: Users },
+          ].map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`flex flex-col items-center justify-center gap-0.5 min-w-[60px] py-1.5 px-2 rounded-xl text-[10px] font-bold transition-colors ${active ? "text-brand-green bg-brand-green/10" : "text-slate-500 hover:text-brand-green"}`}
+              >
+                <item.icon className="h-4.5 w-4.5" />
+                <span>{item.name}</span>
+              </Link>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(true)}
+            className="flex flex-col items-center justify-center gap-0.5 min-w-[60px] py-1.5 px-2 rounded-xl text-[10px] font-bold text-slate-500 hover:text-brand-green cursor-pointer"
+          >
+            <Menu className="h-4.5 w-4.5" />
+            <span>More</span>
+          </button>
+        </nav>
       </div>
     </div>
     </>
