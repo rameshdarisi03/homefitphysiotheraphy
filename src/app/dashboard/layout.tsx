@@ -313,34 +313,36 @@ export default function DashboardLayout({
           </div>
         </main>
 
-        {/* One-Handed Mobile Bottom Navigation Bar */}
-        <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
-          {[
-            { name: "Overview", href: "/dashboard", icon: Activity },
-            { name: "Schedule", href: "/dashboard/appointments", icon: Calendar },
-            { name: "Walk-in", href: "/dashboard/walkin", icon: PlusCircle },
-            { name: "Patients", href: "/dashboard/patients", icon: Users },
-          ].map((item) => {
-            const active = isActive(item.href);
+        {/* One-Handed Scrollable Mobile Bottom Navigation Bar */}
+        <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 flex items-center gap-1 overflow-x-auto shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
+          {navLinks.map((link) => {
+            if (link.role === "admin" && user?.role !== "admin") return null;
+            const active = isActive(link.href);
+            const shortLabel = link.name
+              .replace("Appointments", "Schedule")
+              .replace("Walk-in Bookings", "Walk-in")
+              .replace("Patients Database", "Patients")
+              .replace("Day Snapshot", "Snapshot")
+              .replace("Schedule Blocks", "Blocks")
+              .replace("Exercise Library", "Exercises")
+              .replace("Recovery Stories", "Stories")
+              .replace("Invoices & Billing", "Invoices")
+              .replace("Staff Management", "Staff");
             return (
               <Link
-                key={item.href}
-                href={item.href}
-                className={`flex flex-col items-center justify-center gap-0.5 min-w-[60px] py-1.5 px-2 rounded-xl text-[10px] font-bold transition-colors ${active ? "text-brand-green bg-brand-green/10" : "text-slate-500 hover:text-brand-green"}`}
+                key={link.href}
+                href={link.href}
+                className={`flex flex-col items-center justify-center gap-0.5 min-w-[66px] shrink-0 py-1.5 px-2 rounded-xl text-[10px] font-bold transition-colors ${
+                  active
+                    ? "text-brand-green bg-brand-green/10"
+                    : "text-slate-500 hover:text-brand-green"
+                }`}
               >
-                <item.icon className="h-4.5 w-4.5" />
-                <span>{item.name}</span>
+                <link.icon className="h-4.5 w-4.5 shrink-0" />
+                <span className="whitespace-nowrap">{shortLabel}</span>
               </Link>
             );
           })}
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(true)}
-            className="flex flex-col items-center justify-center gap-0.5 min-w-[60px] py-1.5 px-2 rounded-xl text-[10px] font-bold text-slate-500 hover:text-brand-green cursor-pointer"
-          >
-            <Menu className="h-4.5 w-4.5" />
-            <span>More</span>
-          </button>
         </nav>
       </div>
     </div>
