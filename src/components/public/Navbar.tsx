@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, Moon, Sun, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, ChevronDown } from "lucide-react";
 
 const WhatsAppIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -25,7 +25,6 @@ interface NavItem {
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
   const [clinicConfig, setClinicConfig] = useState<ClinicConfig>(DEFAULT_CLINIC_CONFIG);
   const [activeSection, setActiveSection] = useState<string>("");
   const pathname = usePathname();
@@ -34,30 +33,8 @@ export default function Navbar() {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const syncState = () => {
-      setIsDark(document.documentElement.classList.contains("dark"));
-    };
-
-    syncState();
-
-    // Listen for OS scheme transitions when no explicit user override exists
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleMediaChange = (e: MediaQueryListEvent) => {
-      const storedTheme = localStorage.getItem("theme");
-      if (!storedTheme) {
-        if (e.matches) {
-          document.documentElement.classList.add("dark");
-          setIsDark(true);
-          syncMetaThemeColor(undefined, true);
-        } else {
-          document.documentElement.classList.remove("dark");
-          setIsDark(false);
-          syncMetaThemeColor(undefined, false);
-        }
-      }
-    };
-
-    mediaQuery.addEventListener("change", handleMediaChange);
+    document.documentElement.classList.remove("dark");
+    syncMetaThemeColor(undefined, false);
 
     async function loadConfig() {
       try {
@@ -68,10 +45,6 @@ export default function Navbar() {
       }
     }
     loadConfig();
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleMediaChange);
-    };
   }, []);
 
   // Close "More" dropdown when clicking outside
@@ -84,21 +57,6 @@ export default function Navbar() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  const toggleDarkMode = () => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-      setIsDark(false);
-      syncMetaThemeColor(undefined, false);
-    } else {
-      root.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-      setIsDark(true);
-      syncMetaThemeColor(undefined, true);
-    }
-  };
 
   const isPortalSubroute = pathname?.startsWith("/dashboard") || pathname?.startsWith("/patienthub") || pathname === "/login";
   if (isPortalSubroute) {
@@ -281,27 +239,6 @@ export default function Navbar() {
 
         {/* CTA & Actions */}
         <div className="flex items-center gap-1.5 sm:gap-2 xl:gap-2.5 shrink-0">
-          {/* Dark Mode Slider Toggle (Desktop / Tablet) */}
-          <button
-            onClick={toggleDarkMode}
-            className="hidden lg:inline-flex relative h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-slate-200 dark:bg-slate-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
-            aria-label="Toggle Dark Mode"
-            title="Toggle Dark Mode"
-          >
-            <span className="sr-only">Toggle Dark Mode</span>
-            <span
-              className={`${
-                isDark ? "translate-x-5" : "translate-x-0.5"
-              } pointer-events-none flex h-5 w-5 transform items-center justify-center rounded-full bg-white shadow-xs ring-0 transition duration-200 ease-in-out`}
-            >
-              {isDark ? (
-                <Moon className="h-3 w-3 text-slate-700" />
-              ) : (
-                <Sun className="h-3 w-3 text-amber-500" />
-              )}
-            </span>
-          </button>
-
           {clinicConfig.enablePublicBooking !== false ? (
             <>
               <a
@@ -317,7 +254,7 @@ export default function Navbar() {
                 href="/book"
                 className="hidden sm:inline-flex items-center justify-center rounded-full bg-brand-green px-3.5 py-1.5 xl:px-5 xl:py-2 text-xs xl:text-sm font-bold text-white shadow-xs hover:bg-brand-green-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green transition-all active:scale-95 whitespace-nowrap shrink-0"
               >
-                Book Appointment
+                Book Home Visit
               </Link>
             </>
           ) : (
@@ -395,28 +332,6 @@ export default function Navbar() {
             </Link>
           ))}
           
-          {/* Display Options for Mobile */}
-          <div className="pt-4 mt-2 border-t border-slate-100 dark:border-slate-900 flex items-center justify-between px-1">
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Dark Mode:</span>
-            <button
-              onClick={toggleDarkMode}
-              className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-slate-200 dark:bg-slate-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
-              aria-label="Toggle Dark Mode"
-            >
-              <span
-                className={`${
-                  isDark ? "translate-x-5" : "translate-x-0.5"
-                } pointer-events-none flex h-5 w-5 transform items-center justify-center rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out`}
-              >
-                {isDark ? (
-                  <Moon className="h-3 w-3 text-slate-700" />
-                ) : (
-                  <Sun className="h-3 w-3 text-amber-500" />
-                )}
-              </span>
-            </button>
-          </div>
-
           <div className="pt-3 border-t border-slate-100 dark:border-slate-900">
             {clinicConfig.enablePublicBooking !== false ? (
               <Link
@@ -424,7 +339,7 @@ export default function Navbar() {
                 onClick={() => setIsOpen(false)}
                 className="flex w-full items-center justify-center rounded-full bg-brand-green py-3 text-center text-sm font-semibold text-white hover:bg-brand-green-hover transition-colors"
               >
-                Book Appointment
+                Book Home Visit
               </Link>
             ) : (
               <div className="flex flex-col gap-2 pt-1">

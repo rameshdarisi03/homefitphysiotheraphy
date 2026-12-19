@@ -3,7 +3,6 @@ import { Geist, Geist_Mono, Great_Vibes, Playfair_Display, Montserrat } from "ne
 import "./globals.css";
 import Navbar from "@/components/public/Navbar";
 import Footer from "@/components/public/Footer";
-import FloatingSocials from "@/components/public/FloatingSocials";
 import PWAGuardrail from "@/components/PWAGuardrail";
 import DynamicManifest from "@/components/DynamicManifest";
 
@@ -286,27 +285,12 @@ export default function RootLayout({
                 };
                 var savedTheme = localStorage.getItem('gpc_public_theme') || 'royal';
                 document.documentElement.setAttribute('data-theme', savedTheme);
+                document.documentElement.classList.remove('dark');
 
-                var isDark = false;
-                var savedDark = localStorage.getItem('theme');
-                if (savedDark === 'dark') {
-                  isDark = true;
-                } else if (savedDark === 'light') {
-                  isDark = false;
-                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                  isDark = true;
-                }
-
-                if (isDark) {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
-
-                var palette = themeColorMap[savedTheme] || themeColorMap.teal;
+                var palette = themeColorMap[savedTheme] || themeColorMap.royal;
                 var meta = document.getElementById('meta-theme-color');
                 if (meta) {
-                  meta.setAttribute('content', isDark ? palette.dark : palette.primary);
+                  meta.setAttribute('content', palette.primary);
                 }
               } catch (e) {}
             `,
@@ -318,7 +302,6 @@ export default function RootLayout({
         <PWAGuardrail />
         <Navbar />
         <main className="flex-grow flex flex-col">{children}</main>
-        <FloatingSocials />
         <Footer />
       </body>
     </html>

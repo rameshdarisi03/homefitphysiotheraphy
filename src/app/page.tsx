@@ -1012,7 +1012,7 @@ export default function Home() {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] text-white px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold shadow-lg hover:scale-[1.02] active:scale-95 transition-all duration-200"
                 >
                   <CalendarCheck className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
-                  Book Appointment
+                  Book Home Visit
                 </Link>
               ) : (
                 <a href="tel:+916002917410" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] text-white px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold shadow-lg hover:scale-[1.02] active:scale-95 transition-all duration-200">
