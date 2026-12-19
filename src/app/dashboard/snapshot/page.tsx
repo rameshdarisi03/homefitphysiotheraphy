@@ -65,7 +65,8 @@ import {
   Sparkles,
   Phone,
   MapPin,
-  CalendarSync
+  CalendarSync,
+  HelpCircle
 } from "lucide-react";
 import Link from "next/link";
 import RescheduleModal from "@/components/RescheduleModal";
@@ -140,6 +141,22 @@ export default function DaySnapshot() {
   // Reschedule Modal states
   const [rescheduleModalOpen, setRescheduleModalOpen] = useState(false);
   const [selectedRescheduleApp, setSelectedRescheduleApp] = useState<Appointment | null>(null);
+  const [showHelpTip, setShowHelpTip] = useState(false);
+  const helpTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (helpTimerRef.current) clearTimeout(helpTimerRef.current);
+    };
+  }, []);
+
+  const handleToggleHelpTip = () => {
+    if (helpTimerRef.current) clearTimeout(helpTimerRef.current);
+    setShowHelpTip(true);
+    helpTimerRef.current = setTimeout(() => {
+      setShowHelpTip(false);
+    }, 2000);
+  };
 
   const showToast = (msg: string) => {
     setActionToast(msg);
@@ -1099,57 +1116,56 @@ export default function DaySnapshot() {
   }).length;
 
   return (
-    <div className="space-y-6">
-      {/* Header Panel with Integrated Day Stats Toolbar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-[0_6px_25px_-6px_var(--brand-shadow)]">
-        <div>
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white">Day Snapshot</h1>
-          <p className="text-xs text-slate-500 font-semibold mt-1">
-            Therapist view: click to select, hold <strong>Shift</strong> to select ranges. Right-click or use toolbar to Approve, Reject, or Block.
-          </p>
-        </div>
-
-        {/* Right side: Date Selector & Integrated Summary Badges */}
-        <div className="flex flex-wrap items-center gap-4">
-          {/* Day Metrics Badge Strip */}
-          <div className="flex items-center gap-3 bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-750 px-4 py-2 rounded-2xl text-xs font-black select-none">
-            <div className="text-center px-1">
-              <span className="text-[9px] text-slate-400 block uppercase tracking-wider leading-none">Total</span>
-              <span className="text-slate-800 dark:text-slate-200 text-sm font-black">{totalSlotsCount}</span>
-            </div>
-            <div className="h-4 w-px bg-slate-200 dark:bg-slate-700" />
-            <div className="text-center px-1">
-              <span className="text-[9px] text-slate-450 block uppercase tracking-wider leading-none">Booked</span>
-              <span className="text-brand-green dark:text-emerald-400 text-sm font-black">{bookedCount}</span>
-            </div>
-            <div className="h-4 w-px bg-slate-200 dark:bg-slate-700" />
-            <div className="text-center px-1">
-              <span className="text-[9px] text-slate-450 block uppercase tracking-wider leading-none">Available</span>
-              <span className="text-emerald-600 dark:text-emerald-400 text-sm font-black">{availableCount}</span>
-            </div>
-            <div className="h-4 w-px bg-slate-200 dark:bg-slate-700" />
-            <div className="text-center px-1">
-              <span className="text-[9px] text-slate-455 block uppercase tracking-wider leading-none">Blocked</span>
-              <span className="text-red-500 text-sm font-black">{blockedCount}</span>
+    <div className="space-y-4">
+      {/* Compact Header Panel */}
+      <div className="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/80 shadow-2xs space-y-3">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          {/* Row 1: Title + Help Icon */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 relative">
+              <h1
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                className="text-xl sm:text-2xl font-bold text-brand-green tracking-tight"
+              >
+                Day Snapshot
+              </h1>
+              <button
+                type="button"
+                onClick={handleToggleHelpTip}
+                aria-label="How to use Day Snapshot"
+                className="h-7 w-7 rounded-full bg-brand-green/10 hover:bg-brand-green/20 text-brand-green flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              >
+                <HelpCircle className="h-4 w-4" />
+              </button>
             </div>
           </div>
 
-          {/* Date Selector Controls */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          {/* Date Selector Controls (Full-width on mobile so date is never cropped) */}
+          <div className="flex items-center gap-1.5 w-full lg:w-auto">
             <button
               onClick={handlePreviousDay}
               title="Previous Day"
               type="button"
-              className="p-2 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-brand-bg text-slate-500 hover:text-brand-green transition-all focus:outline-none shrink-0"
+              className="p-2.5 border border-slate-200 rounded-xl hover:bg-brand-bg text-slate-600 hover:text-brand-green transition-all focus:outline-none shrink-0 cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            
+
+            <div className="relative flex-1 min-w-[140px] lg:flex-none lg:w-44">
+              <Calendar className="absolute left-3 top-2.5 h-4 w-4 text-brand-green pointer-events-none" />
+              <input
+                type="date"
+                value={selectedDate}
+                onChange={(e) => setSelectedDate(e.target.value)}
+                className="w-full rounded-xl border border-slate-200/90 bg-slate-50/70 pl-9 pr-3 py-2 text-xs font-bold outline-none focus:border-brand-green transition-colors text-slate-900"
+              />
+            </div>
+
             <button
               onClick={handleNextDay}
               title="Next Day"
               type="button"
-              className="p-2 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-brand-bg text-slate-500 hover:text-brand-green transition-all focus:outline-none shrink-0"
+              className="p-2.5 border border-slate-200 rounded-xl hover:bg-brand-bg text-slate-600 hover:text-brand-green transition-all focus:outline-none shrink-0 cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -1159,52 +1175,42 @@ export default function DaySnapshot() {
               disabled={loading}
               title="Refresh snapshot data"
               type="button"
-              className="p-2 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-brand-bg text-slate-500 hover:text-brand-green transition-all focus:outline-none shrink-0"
+              className="p-2.5 border border-slate-200 rounded-xl hover:bg-brand-bg text-slate-600 hover:text-brand-green transition-all focus:outline-none shrink-0 cursor-pointer"
             >
               <RotateCw className={`h-4 w-4 ${loading ? "animate-spin text-brand-green" : ""}`} />
             </button>
-
-            <div className="relative">
-              <Calendar className="absolute left-3 top-2.5 h-3.5 w-3.5 text-brand-green" />
-              <input
-                type="date"
-                value={selectedDate}
-                onChange={(e) => setSelectedDate(e.target.value)}
-                className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 pl-9 pr-3 py-1.5 text-xs font-bold outline-none focus:border-brand-green transition-colors text-slate-900 dark:text-white"
-              />
-            </div>
           </div>
+        </div>
+
+        {/* Auto-dismissing 2s Help Tip */}
+        {showHelpTip && (
+          <div className="rounded-xl bg-brand-green/8 border border-brand-green/20 px-3 py-2 text-[11px] font-semibold text-brand-green animate-fade-in">
+            Click to select, hold <strong>Shift</strong> for ranges. Right-click or use toolbar to Approve, Reject, or Block.
+          </div>
+        )}
+
+        {/* Slim 1-Line Stats Strip */}
+        <div className="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/70 px-3 py-1.5 rounded-xl text-[11px] font-bold select-none">
+          <span className="text-slate-600">
+            <strong className="text-slate-900">{totalSlotsCount}</strong> Total
+          </span>
+          <span className="text-slate-300">•</span>
+          <span className="text-brand-green">
+            <strong>{bookedCount}</strong> Booked
+          </span>
+          <span className="text-slate-300">•</span>
+          <span className="text-[#4f8a0f]">
+            <strong>{availableCount}</strong> Open
+          </span>
+          <span className="text-slate-300">•</span>
+          <span className="text-red-500">
+            <strong>{blockedCount}</strong> Blocked
+          </span>
         </div>
       </div>
 
-      {/* 🚀 QUICK DAY APPOINTMENTS COUNTER & PREVIEW HUB */}
-      {activeDayAppointments.length === 0 ? (
-        <div className="md:hidden bg-slate-50/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-3.5 sm:p-4 rounded-2xl flex items-center justify-between gap-3 animate-fade-in shadow-2xs">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center shrink-0">
-              <CalendarCheck className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm font-black text-slate-800 dark:text-slate-200">
-                  0 Appointments
-                </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-                  All Slots Free
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">
-                No bookings or walk-ins found for {formattedSelectedDate || selectedDate}.
-              </p>
-            </div>
-          </div>
-          <div className="text-right shrink-0 hidden sm:block">
-            <span className="text-xs font-bold text-slate-400">
-              {totalSlotsCount} time slots available
-            </span>
-          </div>
-        </div>
-      ) : (
+      {/* Quick Preview only when appointments exist */}
+      {activeDayAppointments.length > 0 && (
         <div className="md:hidden bg-gradient-to-r from-emerald-500/10 via-brand-sand/40 to-emerald-500/5 dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-900 border border-brand-green/30 dark:border-emerald-800/50 p-3.5 sm:p-4 rounded-2xl space-y-2.5 animate-fade-in shadow-xs">
           {/* Header row: Count & Badges */}
           <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -1312,7 +1318,7 @@ export default function DaySnapshot() {
                 id={`slot-${slot.replace(/[^a-zA-Z0-9]/g, "-")}`}
                 onClick={(e) => handleSlotClick(e, slot)}
                 onContextMenu={(e) => handleContextMenu(e, slot)}
-                className={`group relative border rounded-[24px] p-4 sm:p-5 shadow-xs transition-all select-none duration-200 flex flex-col justify-between space-y-3.5 ${cardBorder}`}
+                className={`group relative border rounded-2xl sm:rounded-[24px] p-3.5 sm:p-5 shadow-xs transition-all select-none duration-200 flex flex-col justify-between space-y-2.5 sm:space-y-3.5 ${cardBorder}`}
               >
                 {/* Header: Time & Capacity Badge */}
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-2.5">
