@@ -124,13 +124,13 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
         <div className="text-center space-y-4 animate-fade-in flex flex-col items-center">
           <div className="relative">
             <img 
-              src="/images/gait_pwa_splash.png" 
-              alt="Gait Physio Clinic" 
-              className="h-36 w-36 object-contain drop-shadow-sm animate-pulse"
+              src="/images/homefit_pwa_512.png" 
+              alt="HomeFit Physiotherapy" 
+              className="h-32 w-32 object-contain drop-shadow-sm animate-pulse"
             />
           </div>
-          <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-300/80 font-medium pt-2">
-            <Loader2 className="h-4 w-4 animate-spin text-[#062e36] dark:text-[#f9ab55]" />
+          <div className="flex items-center gap-2 text-xs text-slate-500 font-medium pt-2">
+            <Loader2 className="h-4 w-4 animate-spin text-brand-green" />
             <span>{!patient ? "Redirecting to Patient Login..." : "Connecting to your care timeline..."}</span>
           </div>
         </div>
@@ -147,15 +147,20 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
           {/* Brand Logo Link */}
           <Link href="/patienthub/dashboard" className="flex items-center gap-2 sm:gap-2.5 group shrink-0">
             <img 
-              src="/images/gait_physio_logo.png" 
-              alt="GaitPhysio" 
+              src="/images/homefit_logo.png" 
+              alt="HomeFit Physiotherapy" 
               className="h-8 w-8 sm:h-9 sm:w-9 object-contain transition-transform group-hover:scale-105 shrink-0"
             />
             <div className="flex flex-col min-w-0">
-              <span className="text-sm sm:text-base md:text-lg font-black tracking-tight text-brand-green dark:text-white leading-none whitespace-nowrap">
-                Gait Physio Clinic
+              <span
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                className="text-xs sm:text-sm md:text-base font-bold tracking-tight leading-none whitespace-nowrap"
+              >
+                <span className="text-brand-green dark:text-white">HOME</span>
+                <span className="text-homefit-green">FIT</span>{" "}
+                <span className="text-brand-green dark:text-white">PHYSIOTHERAPY</span>
               </span>
-              <span className="text-[8px] sm:text-[9px] font-extrabold uppercase tracking-widest text-[#8a5100] dark:text-[#f9ab55] mt-1">
+              <span className="text-[8px] sm:text-[9px] font-extrabold uppercase tracking-widest text-homefit-green mt-1">
                 Patient Hub
               </span>
             </div>

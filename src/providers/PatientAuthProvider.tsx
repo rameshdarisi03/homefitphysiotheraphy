@@ -441,14 +441,12 @@ export function PatientAuthProvider({ children }: { children: React.ReactNode })
 
       const profiles = await lookupAllPatientProfiles(fbUser);
       if (profiles.length === 0) {
-        // Not linked yet: Prompt for Activation Code
-        setPendingGoogle({
-          email: fbUser.email || "",
-          uid: fbUser.uid,
-          displayName: fbUser.displayName || "Patient"
-        });
+        await signOut(auth).catch(() => {});
+        const attemptedEmail = fbUser.email || "this Google account";
+        const friendlyMsg = `We couldn't find a patient profile registered with ${attemptedEmail}. Please sign in with the email or phone number shared during your home visit, or contact HomeFit Physiotherapy at +91 60029 17410 for assistance.`;
+        setError(friendlyMsg);
         setLoading(false);
-        return { success: false, needsActivation: true };
+        return { success: false, error: friendlyMsg };
       }
 
       // Existing Patient linked: Update UID link on primary/matched doc

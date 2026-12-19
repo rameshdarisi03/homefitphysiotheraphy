@@ -99,7 +99,7 @@ function LoginContent() {
 
   useEffect(() => {
     if (errorParam === "not_registered") {
-      setError(`Access Denied: The account "${emailParam || ""}" is not linked to any patient record in our system. Please contact our reception desk at +91 89044 56243.`);
+      setError(`We couldn't find a patient profile registered with "${emailParam || ""}". Please use the email or phone number shared during your home visit, or contact HomeFit Physiotherapy at +91 60029 17410.`);
     } else if (errorParam === "auth_failed") {
       setError("Authentication failed. Please try again.");
     }
