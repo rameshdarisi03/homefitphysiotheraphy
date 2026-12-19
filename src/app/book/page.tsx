@@ -17,7 +17,7 @@ import {
   isSlotInPast,
   WeekdayKey
 } from "@/lib/db";
-import { Calendar as CalendarIcon, Clock, User, Phone, Mail, FileText, Loader2, CheckCircle2, AlertCircle, MessageSquare } from "lucide-react";
+import { Calendar as CalendarIcon, Clock, User, Phone, Mail, FileText, Loader2, CheckCircle2, AlertCircle, MessageSquare, ChevronDown } from "lucide-react";
 import { getCleanWhatsAppNumber, getPrimaryDialNumber } from "@/lib/phoneUtils";
 
 // Get today's date formatted as YYYY-MM-DD
@@ -64,6 +64,8 @@ function BookingFormContent() {
   const [dialCode, setDialCode] = useState("+91");
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [isDateSlotOpen, setIsDateSlotOpen] = useState(false);
+  const [acceptedPolicy, setAcceptedPolicy] = useState(false);
 
   // Firestore availability state for selected date
   const [approvedSlotCounts, setApprovedSlotCounts] = useState<Record<string, number>>({});
@@ -232,6 +234,10 @@ function BookingFormContent() {
     }
     if (!formData.slot) {
       setErrorMessage("Please select an available time slot.");
+      return false;
+    }
+    if (!acceptedPolicy) {
+      setErrorMessage("Please accept the Privacy Policy and Terms & Conditions to continue.");
       return false;
     }
     return true;
@@ -534,12 +540,31 @@ function BookingFormContent() {
 
             {/* Right Card: Date & Slot Selection */}
             <div className="lg:col-span-7 border border-slate-200/80 dark:border-slate-800 rounded-3xl bg-white dark:bg-slate-950/40 p-6 sm:p-8 shadow-[0_6px_25px_-6px_var(--brand-shadow)] space-y-6 relative overflow-hidden">
-              <h3 className="text-lg font-black text-brand-charcoal dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
-                <span className="h-6 w-6 rounded-full bg-brand-green text-white flex items-center justify-center text-xs font-black">2</span>
-                Choose Date & Time Slot
-              </h3>
+              <button
+                type="button"
+                onClick={() => setIsDateSlotOpen((prev) => !prev)}
+                aria-expanded={isDateSlotOpen}
+                className="w-full text-left border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between gap-3 cursor-pointer group"
+              >
+                <span className="text-lg font-black text-brand-charcoal dark:text-white flex items-center gap-2">
+                  <span className="h-6 w-6 rounded-full bg-brand-green text-white flex items-center justify-center text-xs font-black shrink-0">2</span>
+                  <span>Choose Date &amp; Time Slot</span>
+                </span>
+                <span className="inline-flex items-center gap-2 shrink-0">
+                  <span className="text-[11px] font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+                    {formData.slot ? `${formData.date} • ${formData.slot}` : "Tap to select"}
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 text-brand-green transition-transform duration-200 ${
+                      isDateSlotOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </span>
+              </button>
 
               <div className="space-y-5">
+                {isDateSlotOpen && (
+                  <>
                 <div>
                   <label className="block text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2">
                     Select Appointment Date (10-Day Booking Limit) *
@@ -631,12 +656,44 @@ function BookingFormContent() {
                     </div>
                   )}
                 </div>
+                  </>
+                )}
+
+                {/* Privacy Policy & Terms Consent */}
+                <label className="flex items-start gap-2.5 pt-2 text-xs text-slate-600 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={acceptedPolicy}
+                    onChange={(e) => setAcceptedPolicy(e.target.checked)}
+                    required
+                    className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-green focus:ring-brand-green cursor-pointer shrink-0"
+                  />
+                  <span className="leading-relaxed">
+                    I accept the{" "}
+                    <Link
+                      href="/privacy"
+                      target="_blank"
+                      className="text-brand-green font-bold underline hover:text-brand-green-hover"
+                    >
+                      Privacy Policy
+                    </Link>{" "}
+                    and{" "}
+                    <Link
+                      href="/terms"
+                      target="_blank"
+                      className="text-brand-green font-bold underline hover:text-brand-green-hover"
+                    >
+                      Terms &amp; Conditions
+                    </Link>
+                    .
+                  </span>
+                </label>
 
                 {/* Submit Action Block */}
-                <div className="pt-6 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
                   <button
                     type="submit"
-                    disabled={submitting || !formData.slot || isWeeklyHoliday}
+                    disabled={submitting || !formData.slot || isWeeklyHoliday || !acceptedPolicy}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-brand-green hover:bg-brand-green-hover text-white px-10 py-4 text-sm font-bold shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105 active:scale-95"
                   >
                     {submitting ? (
