@@ -52,7 +52,9 @@ import {
   AlertCircle,
   Users,
   MapPin,
-  CalendarSync
+  CalendarSync,
+  ChevronDown,
+  CheckCircle2
 } from "lucide-react";
 import RescheduleModal from "@/components/RescheduleModal";
 
@@ -88,6 +90,7 @@ function WalkInBookingContent() {
   const [submitting, setSubmitting] = useState(false);
   const [successBooking, setSuccessBooking] = useState<any>(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const [isDateSlotOpen, setIsDateSlotOpen] = useState(false);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -748,9 +751,9 @@ function WalkInBookingContent() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full">
+      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full">
         {/* Left Column: Form Details */}
-        <form onSubmit={handleSubmit} className="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/60 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+        <div className="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/60 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
           <h3 className="text-base font-black text-brand-charcoal dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
             <span className="h-5 w-5 rounded-full bg-brand-green text-white flex items-center justify-center text-[10px] font-black">1</span>
             Patient Credentials
@@ -1187,41 +1190,66 @@ function WalkInBookingContent() {
                 />
               </div>
             </div>
-
-            {/* Automated Dispatch Notice */}
-            <div className="flex items-center gap-2 pt-2 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 border-t border-slate-100 dark:border-slate-800">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Automated WhatsApp & Email notifications are dispatched instantly on booking.
-            </div>
-
-            {/* Submit Button */}
-            <div className="pt-2">
-              <button
-                type="submit"
-                disabled={submitting || !formData.slot}
-                className="w-full flex items-center justify-center gap-2 rounded-full bg-brand-green hover:bg-brand-green-hover text-white py-4 text-sm font-black shadow-md hover:scale-105 active:scale-95 transition-all disabled:opacity-50"
-              >
-                {submitting ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <>
-                    <span>Confirm Offline Booking</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </>
-                )}
-              </button>
-            </div>
           </div>
-        </form>
+        </div>
 
-        {/* Right Column: Slot Selection Grid */}
+        {/* Right Column: Slot Selection Grid & Confirm */}
         <div className="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/60 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
-          <h3 className="text-base font-black text-brand-charcoal dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
-            <span className="h-5 w-5 rounded-full bg-brand-green text-white flex items-center justify-center text-[10px] font-black">2</span>
-            Select Date & Time Grid
-          </h3>
+          <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between gap-3">
+            <h3 className="text-base font-black text-brand-charcoal dark:text-white flex items-center gap-2">
+              <span className="h-5 w-5 rounded-full bg-brand-green text-white flex items-center justify-center text-[10px] font-black shrink-0">2</span>
+              <span>Select Date &amp; Time Grid</span>
+            </h3>
+            {isDateSlotOpen && (
+              <button
+                type="button"
+                onClick={() => setIsDateSlotOpen(false)}
+                className="inline-flex items-center gap-1 text-xs font-bold text-brand-green hover:text-brand-green-hover cursor-pointer shrink-0"
+              >
+                <span>Hide</span>
+                <ChevronDown className="h-4 w-4 rotate-180" />
+              </button>
+            )}
+          </div>
 
           <div className="space-y-6">
+            {!isDateSlotOpen && (
+              <button
+                type="button"
+                onClick={() => setIsDateSlotOpen(true)}
+                aria-expanded={false}
+                className={`w-full flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-left transition-all cursor-pointer active:scale-[0.99] ${
+                  formData.slot
+                    ? "bg-homefit-green/10 border-2 border-homefit-green/40 text-brand-green"
+                    : "bg-brand-green/8 hover:bg-brand-green/12 border-2 border-brand-green/35 text-brand-green"
+                }`}
+              >
+                <span className="flex items-center gap-2.5 min-w-0">
+                  {formData.slot ? (
+                    <CheckCircle2 className="h-5 w-5 text-homefit-green shrink-0" />
+                  ) : (
+                    <CalendarIcon className="h-5 w-5 text-brand-green shrink-0" />
+                  )}
+                  <span className="text-sm font-bold truncate">
+                    {formData.slot
+                      ? `${formData.date} • ${formData.slot}`
+                      : "Select Date & Time Slot"}
+                  </span>
+                </span>
+                {formData.slot ? (
+                  <span className="text-xs font-extrabold uppercase tracking-wide text-homefit-green shrink-0">
+                    Change
+                  </span>
+                ) : (
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-green text-white shadow-xs">
+                    <ChevronDown className="h-4 w-4" />
+                  </span>
+                )}
+              </button>
+            )}
+
+            {isDateSlotOpen && (
+              <>
             <div>
               <label className="block text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2">
                 Booking Date (10-Day Horizon) *
@@ -1287,9 +1315,35 @@ function WalkInBookingContent() {
                 </div>
               )}
             </div>
+              </>
+            )}
+
+            {/* Automated Dispatch Notice */}
+            <div className="flex items-center gap-2 pt-3 text-[11px] font-bold text-homefit-green border-t border-slate-100 dark:border-slate-800">
+              <span className="w-2 h-2 rounded-full bg-homefit-green animate-pulse shrink-0"></span>
+              <span>Automated WhatsApp &amp; Email notifications are dispatched instantly on booking.</span>
+            </div>
+
+            {/* Submit Button at Bottom */}
+            <div>
+              <button
+                type="submit"
+                disabled={submitting || !formData.slot}
+                className="w-full flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] text-white py-3.5 text-sm font-bold shadow-md active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              >
+                {submitting ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <>
+                    <span>Confirm Offline Booking</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      </form>
 
       {/* Reschedule Modal */}
       {rescheduleModalOpen && selectedRescheduleApp && (
