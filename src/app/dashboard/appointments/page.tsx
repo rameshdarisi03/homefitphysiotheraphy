@@ -283,30 +283,6 @@ export default function DashboardAppointments() {
     if (userJson) {
       setCurrentUser(JSON.parse(userJson));
     }
-
-    // 3. Continuous Background Practo Sync (Auto-syncs on mount, every 10 min, and on tab focus)
-    const autoSyncPractoSilently = async () => {
-      try {
-        const res = await fetch("/api/practo/sync", { method: "POST" });
-        const data = await res.json();
-        if (res.ok && data.success && data.importedCount > 0) {
-          fetchAppointments();
-        }
-      } catch {}
-    };
-
-    autoSyncPractoSilently();
-    const syncInterval = setInterval(autoSyncPractoSilently, 10 * 60 * 1000); // Poll every 10 minutes
-
-    const handleWindowFocus = () => {
-      autoSyncPractoSilently();
-    };
-    window.addEventListener("focus", handleWindowFocus);
-
-    return () => {
-      clearInterval(syncInterval);
-      window.removeEventListener("focus", handleWindowFocus);
-    };
   }, []);
 
   // Fetch availability specifically for manual booking dates
@@ -889,32 +865,6 @@ export default function DashboardAppointments() {
           >
             <ClipboardList className="h-4 w-4 text-slate-500" />
             <span className="hidden md:inline">Export CSV</span>
-          </button>
-
-          <button
-            onClick={handleSendDoctorSchedule}
-            disabled={sendingDoctorSchedule}
-            title="Send today's schedule to Dr. Kinnera's WhatsApp (8904456243)"
-            type="button"
-            className="flex items-center gap-1.5 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition-all focus:outline-none disabled:opacity-50"
-          >
-            {sendingDoctorSchedule ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <MessageSquare className="h-4 w-4" />
-            )}
-            <span>Send Dr. Kinnera Schedule</span>
-          </button>
-
-          <button
-            onClick={handleSyncPracto}
-            disabled={syncingPracto}
-            title="Sync appointments with Dr. Kinnera's Practo Calendar Feed"
-            type="button"
-            className="flex items-center gap-1.5 px-3 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold shadow-sm transition-all focus:outline-none disabled:opacity-50 cursor-pointer"
-          >
-            <CalendarSync className={`h-4 w-4 ${syncingPracto ? "animate-spin" : ""}`} />
-            <span>{syncingPracto ? "Syncing..." : "Sync Practo"}</span>
           </button>
 
           <button
