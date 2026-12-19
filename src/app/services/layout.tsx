@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Specialized Physiotherapy & Rehabilitation Services",
+  title: "Conditions & Home-Visit Treatment Approach",
   description:
-    "Explore 7 specialized clinical treatments including biomechanical gait analysis, sports injury rehabilitation, post-surgical recovery, and orthopedic care at Gait Physio Clinic, Whitefield, Bengaluru.",
+    "Explore the 11 conditions treated and portable home-visit therapies (TENS, IFT & Ultrasound, Dry Needling, Cupping, Manual Therapy, Myofascial Release) by HomeFit Physiotherapy in East Bengaluru.",
   alternates: {
-    canonical: "https://gaitphysioclinic.com/services",
+    canonical: "https://homefitphysiotheraphy.vercel.app/services",
   },
   openGraph: {
-    title: "Clinical Physiotherapy Services | Gait Physio Clinic Whitefield",
+    title: "Home-Visit Physiotherapy Services | HomeFit Physiotherapy",
     description:
-      "Targeted rehabilitation for sports injuries, orthopedic recovery, gait correction, and chronic pain by Dr. Madem Kinnera.",
-    url: "https://gaitphysioclinic.com/services",
+      "Personalized 1-on-1 home-visit physiotherapy across Whitefield, Varthur, Channasandra, Nagondanahalli, Hope Farm Circle, ITPL, and Hoodi.",
+    url: "https://homefitphysiotheraphy.vercel.app/services",
   },
 };
 

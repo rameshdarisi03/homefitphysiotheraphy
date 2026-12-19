@@ -1,208 +1,156 @@
 import React from "react";
 import Link from "next/link";
 import PageHeader from "@/components/public/PageHeader";
-import { ArrowRight, CheckCircle2, Calendar, ShieldCheck, Sparkles, Activity } from "lucide-react";
+import { CalendarCheck, CheckCircle2, Zap, Waves, Target, CircleDot, Hand, Sparkles } from "lucide-react";
 
-const servicesList = [
+const CONDITIONS_WE_TREAT = [
+  { name: "Low back pain", desc: "Lumbar strain, disc stiffness, and posture-driven lower back pain." },
+  { name: "Heel pain", desc: "Plantar fasciitis, Achilles tightness, and morning heel soreness." },
+  { name: "Neck pain", desc: "Cervical stiffness, tech-neck tension, and upper back muscle spasm." },
+  { name: "Post Surgical Rehab", desc: "Structured home recovery after knee, hip, shoulder, or spine surgery." },
+  { name: "Shoulder pain", desc: "Rotator cuff strain, impingement, and painful overhead movement." },
+  { name: "Knee pain", desc: "Ligament strain, patellofemoral pain, and stair-climbing discomfort." },
+  { name: "Ankle Sprain", desc: "Swelling control, joint stability, and safe return to walking." },
+  { name: "Frozen shoulder", desc: "Progressive mobilization to restore pain-free shoulder range." },
+  { name: "Arthritis", desc: "Joint-friendly strengthening and pain relief for knee, hip, and hand arthritis." },
+  { name: "Bell's palsy / Facial palsy", desc: "Targeted facial muscle retraining, gentle stimulation, and symmetry recovery." },
+  { name: "Radiating Pain", desc: "Nerve-gliding and decompression care for sciatica and arm/leg tingling." },
+];
+
+const TREATMENT_APPROACHES = [
   {
-    slug: "musculoskeletal",
-    title: "Musculoskeletal (Orthopaedic) Rehab",
-    subtitle: "Joint Alignment, Spine Decompression & Posture Correction",
-    desc: "Targeted therapy for chronic back pain, neck stiffness, knee osteoarthritis, and structural spinal imbalances through precision manual therapy and joint realignment.",
-    image: "/images/services/musculoskeletal.webp",
-    sessions: "8 to 12 Sessions",
-    timeline: "4 to 8 Weeks",
-    keyBenefits: ["Back & Neck Pain Relief", "Spine Decompression", "Joint Tracking", "Posture Realignment"]
+    name: "TENS",
+    desc: "Transcutaneous electrical nerve stimulation for fast, drug-free pain relief.",
+    icon: Zap,
   },
   {
-    slug: "sports-injury",
-    title: "Sports Injury Rehabilitation",
-    subtitle: "Athletic Return-to-Play, ACL Rehab & Muscle Recovery",
-    desc: "Comprehensive rehab protocols for runners, gym athletes, and weekend warriors recovering from ligament tears, meniscus injuries, shin splints, and tendonitis.",
-    image: "/images/services/sports_injury.webp",
-    sessions: "10 to 14 Sessions",
-    timeline: "6 to 12 Weeks",
-    keyBenefits: ["ACL & Meniscus Protocol", "Rotator Cuff Rehab", "Agility Conditioning", "Injury Prevention"]
+    name: "IFT & Ultrasound",
+    desc: "Portable interferential therapy and therapeutic ultrasound to calm deep inflammation.",
+    icon: Waves,
   },
   {
-    slug: "post-surgical",
-    title: "Post-Surgical Rehabilitation",
-    subtitle: "Safe Joint Mobilization After Orthopedic Surgery",
-    desc: "Structured post-op care following knee/hip replacements, arthroscopic reconstructions, and spinal surgeries. We restore scar tissue mobility and joint flexibility.",
-    image: "/images/services/post_surgical.webp",
-    sessions: "12 to 16 Sessions",
-    timeline: "8 to 16 Weeks",
-    keyBenefits: ["Knee & Hip Replacement Care", "Scar Tissue Release", "Early Mobilization", "Safe Weight Bearing"]
+    name: "Dry Needling",
+    desc: "Precision trigger-point release to deactivate stubborn muscle knots and spasms.",
+    icon: Target,
   },
   {
-    slug: "neurological",
-    title: "Neurological Physiotherapy",
-    subtitle: "Neuroplasticity, Balance Retraining & Gait Coordination",
-    desc: "Specialized rehabilitation for stroke recovery, Parkinson's disease, neuropathy, and balance disorders using advanced gait retraining and functional movement drills.",
-    image: "/images/services/neurological.webp",
-    sessions: "12 to 20 Sessions",
-    timeline: "12+ Weeks",
-    keyBenefits: ["Stroke Motor Recovery", "Parkinson's Gait Retraining", "Fall Prevention", "Balance Restoration"]
+    name: "Cupping",
+    desc: "Myofascial decompression to boost local circulation and ease tight tissue.",
+    icon: CircleDot,
   },
   {
-    slug: "geriatric",
-    title: "Geriatric Physiotherapy & Fall Prevention",
-    subtitle: "Independence, Joint Comfort & Senior Mobility",
-    desc: "Gentle, compassionate movement therapy tailored to seniors. Improves functional strength, stabilizes walking balance, and reduces fall risk for independent daily living.",
-    image: "/images/services/geriatric.webp",
-    sessions: "6 to 10 Sessions",
-    timeline: "4 to 6 Weeks",
-    keyBenefits: ["Fall Prevention Drills", "Arthritic Joint Care", "Stair Climbing Confidence", "Safe Independence"]
+    name: "Manual Therapy",
+    desc: "Hands-on joint mobilization and guided stretching tailored to your movement.",
+    icon: Hand,
   },
   {
-    slug: "cardiopulmonary",
-    title: "Cardiopulmonary Rehabilitation",
-    subtitle: "Respiratory Endurance & Aerobic Capacity Building",
-    desc: "Supervised exercise conditioning to rebuild lung volume, breathing efficiency, and stamina following respiratory illnesses or cardiovascular events.",
-    image: "/images/services/cardiopulmonary.webp",
-    sessions: "8 to 12 Sessions",
-    timeline: "6 to 8 Weeks",
-    keyBenefits: ["Diaphragmatic Breathing", "Aerobic Stamina Rebuild", "Chest Mobility", "Post-Viral Fatigue Care"]
+    name: "Myofascial Release",
+    desc: "Sustained, gentle tissue release to restore flexibility and reduce stiffness.",
+    icon: Sparkles,
   },
-  {
-    slug: "pelvic-floor",
-    title: "Pelvic Floor Rehabilitation",
-    subtitle: "Core Stability, Pelvic Alignment & Postpartum Recovery",
-    desc: "Evidence-based, discreet rehabilitation to strengthen pelvic floor muscles, alleviate chronic pelvic tension, and restore core stability following childbirth or surgery.",
-    image: "/images/services/pelvic_floor.webp",
-    sessions: "6 to 8 Sessions",
-    timeline: "4 to 8 Weeks",
-    keyBenefits: ["Postpartum Core Recovery", "Pelvic Pain Alleviation", "Bladder Control", "Functional Core Strength"]
-  }
 ];
 
 export default function ServicesPage() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 font-['Inter',sans-serif]">
-      {/* Page Header */}
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       <PageHeader
-        title="Specialized Clinical Services"
-        subtitle="Evidence-based physical therapy, biomechanical gait analysis, and personalized rehabilitation programs by certified specialists in Whitefield, Bengaluru."
+        title="Home-Visit Services"
+        subtitle="Targeted physiotherapy for 11 core conditions using portable clinical equipment and hands-on manual care — delivered at your doorstep."
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
-        {/* Intro Trust Banner */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-green/10 text-brand-green text-xs font-black uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5" />
-              Advanced Biomechanical Diagnosis
-            </div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-              Targeted Care for Every Stage of Your Recovery
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-14">
+        {/* Conditions We Treat */}
+        <section className="space-y-6">
+          <div className="space-y-1">
+            <h2
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              className="text-2xl sm:text-3xl font-bold text-brand-green dark:text-white"
+            >
+              Conditions We Treat
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-normal">
-              Every clinical journey at Gait Physio Clinic begins with a thorough biomechanical assessment. Our certified physical therapists design an individualized plan tailored to your anatomical requirements.
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+              Tap any condition below to schedule a 1-on-1 home visit.
             </p>
           </div>
 
-          <Link
-            href="/book"
-            className="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-green-hover text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-2xl shadow-sm transition-transform active:scale-95 shrink-0"
-          >
-            <Calendar className="w-4 h-4" />
-            <span>Book Initial Consultation</span>
-          </Link>
-        </div>
-
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {servicesList.map((service, index) => (
-            <div
-              key={service.slug}
-              className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
-            >
-              <div>
-                {/* Image */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-800">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    loading={index < 3 ? "eager" : "lazy"}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-xs text-white text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider">
-                    {service.timeline}
-                  </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {CONDITIONS_WE_TREAT.map((item) => (
+              <Link
+                key={item.name}
+                href={`/book?condition=${encodeURIComponent(item.name)}`}
+                className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-2 hover:border-homefit-green transition-colors shadow-2xs"
+              >
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4.5 w-4.5 text-homefit-green shrink-0" />
+                  <h3 className="text-base font-bold text-brand-green dark:text-white group-hover:text-homefit-green transition-colors">
+                    {item.name}
+                  </h3>
                 </div>
-
-                {/* Content */}
-                <div className="p-5 sm:p-6 space-y-4">
-                  <div>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white group-hover:text-brand-green transition-colors leading-snug">
-                      {service.title}
-                    </h3>
-                    <p className="text-xs text-brand-green font-bold mt-1">
-                      {service.subtitle}
-                    </p>
-                  </div>
-
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                    {service.desc}
-                  </p>
-
-                  {/* Bullet Benefits */}
-                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-                    {service.keyBenefits.map((benefit) => (
-                      <div key={benefit} className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
-                        <CheckCircle2 className="w-3 h-3 text-brand-green shrink-0" />
-                        <span className="truncate">{benefit}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Card Footer Actions */}
-              <div className="px-5 sm:px-6 pb-5 pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 mt-2">
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-brand-green hover:underline"
-                >
-                  <span>Full Treatment Protocol</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-
-                <Link
-                  href="/book"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-green hover:text-white text-slate-700 dark:text-slate-300 text-[11px] font-bold transition-colors"
-                >
-                  <span>Book</span>
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom Booking CTA Card */}
-        <section className="bg-gradient-to-br from-teal-900 to-slate-900 text-white rounded-3xl p-8 sm:p-12 text-center space-y-4 shadow-xl">
-          <h2 className="text-2xl sm:text-3xl font-black">
-            Not Sure Which Treatment Plan Fits Your Condition?
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Our clinical team performs comprehensive diagnostic assessments to map out the exact root cause of your discomfort before initiating any rehabilitation program.
-          </p>
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/book"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-green hover:bg-brand-green-hover text-white font-bold text-xs sm:text-sm px-8 py-3.5 rounded-2xl shadow-lg transition-transform active:scale-95"
-            >
-              <Calendar className="w-4 h-4" />
-              <span>Schedule Initial Assessment</span>
-            </Link>
-            <a
-              href="tel:+918904456243"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm px-8 py-3.5 rounded-2xl border border-white/20 transition-colors"
-            >
-              <span>Call +91 89044 56243</span>
-            </a>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed pl-6">
+                  {item.desc}
+                </p>
+              </Link>
+            ))}
           </div>
         </section>
+
+        {/* Our Treatment Approach */}
+        <section className="space-y-6">
+          <div className="space-y-1">
+            <h2
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              className="text-2xl sm:text-3xl font-bold text-brand-green dark:text-white"
+            >
+              Our Treatment Approach
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+              Portable clinical modalities and hands-on therapy brought straight to your home.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {TREATMENT_APPROACHES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.name}
+                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-2.5 shadow-2xs"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-homefit-green/12 text-homefit-green">
+                      <Icon className="h-4.5 w-4.5" />
+                    </div>
+                    <h3 className="text-base font-bold text-brand-green dark:text-white">
+                      {item.name}
+                    </h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Bottom CTA */}
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="space-y-1 text-center sm:text-left">
+            <h3 className="text-lg sm:text-xl font-bold text-brand-green dark:text-white">
+              Ready for a home-visit session?
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              Available across Whitefield, Varthur, Channasandra, Nagondanahalli, Hope Farm Circle, ITPL &amp; Hoodi.
+            </p>
+          </div>
+          <Link
+            href="/book"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors shrink-0"
+          >
+            <CalendarCheck className="h-4.5 w-4.5" />
+            Book Home Visit
+          </Link>
+        </div>
       </main>
     </div>
   );

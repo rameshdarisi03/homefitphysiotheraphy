@@ -1,21 +1,10 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://gaitphysioclinic.com";
+  const baseUrl = "https://homefitphysiotheraphy.vercel.app";
   const now = new Date();
 
-  // Public Service Slugs (7 active clinic services)
-  const serviceSlugs = [
-    "musculoskeletal",
-    "post-surgical",
-    "neurological",
-    "sports-injury",
-    "cardiopulmonary",
-    "geriatric",
-    "pelvic-floor",
-  ];
-
-  const staticRoutes: MetadataRoute.Sitemap = [
+  return [
     {
       url: `${baseUrl}`,
       lastModified: now,
@@ -29,7 +18,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/emergency`,
+      url: `${baseUrl}/services`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/team`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
@@ -53,13 +48,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
   ];
-
-  const serviceRoutes: MetadataRoute.Sitemap = serviceSlugs.map((slug) => ({
-    url: `${baseUrl}/services/${slug}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.9,
-  }));
-
-  return [...staticRoutes, ...serviceRoutes];
 }
