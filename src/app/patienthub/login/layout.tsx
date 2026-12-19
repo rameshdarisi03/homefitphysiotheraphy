@@ -3,16 +3,16 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Patient Hub Portal Login",
   description:
-    "Securely log in to the Gait Physio Clinic Patient Hub. Access your personalized home exercise routines, recovery plans, and treatment invoices online.",
+    "Sign in to HomeFit Physiotherapy Patient Hub to access your home exercises and treatment records.",
   manifest: "/manifest-patient.json",
   alternates: {
-    canonical: "https://gaitphysioclinic.com/patienthub/login",
+    canonical: "https://homefitphysiotheraphy.vercel.app/patienthub/login",
   },
   openGraph: {
-    title: "Patient Hub Portal | Gait Physio Clinic",
+    title: "Patient Hub | HomeFit Physiotherapy",
     description:
-      "Access prescribed physiotherapy exercises with video guides, attendance tracking, and official PDF billing receipts.",
-    url: "https://gaitphysioclinic.com/patienthub/login",
+      "Access your prescribed home physiotherapy exercises, visit schedule, and treatment records.",
+    url: "https://homefitphysiotheraphy.vercel.app/patienthub/login",
   },
 };
 

@@ -665,14 +665,19 @@ function LoginContent() {
             <div className="text-center flex flex-col items-center space-y-2 mb-6">
               <div className="relative">
                 <img 
-                  src="/images/gait_physio_logo.png" 
-                  alt="GaitPhysio Logo" 
-                  className="h-14 w-14 object-contain drop-shadow-[0_4px_16px_rgba(249,171,85,0.25)]"
+                  src="/images/homefit_logo.png" 
+                  alt="HomeFit Physiotherapy Logo" 
+                  className="h-14 w-14 object-contain drop-shadow-sm"
                 />
               </div>
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center justify-center gap-1.5 font-['Plus_Jakarta_Sans',sans-serif]">
-                  <span>Gait</span> <span className="text-brand-green dark:text-teal-400">Physio</span>
+                <h1
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                  className="text-lg sm:text-xl font-bold tracking-tight flex items-center justify-center whitespace-nowrap"
+                >
+                  <span className="text-brand-green">HOME</span>
+                  <span className="text-homefit-green">FIT</span>{" "}
+                  <span className="text-brand-green ml-1">PHYSIOTHERAPY</span>
                 </h1>
                 <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-extrabold uppercase tracking-[0.2em] mt-0.5 flex items-center justify-center gap-1">
                   <Smartphone className="w-3 h-3" /> WhatsApp OTP Sign In
@@ -830,14 +835,19 @@ function LoginContent() {
             <div className="text-center flex flex-col items-center space-y-2 mb-6">
               <div className="relative">
                 <img 
-                  src="/images/gait_physio_logo.png" 
-                  alt="GaitPhysio Logo" 
-                  className="h-14 w-14 object-contain drop-shadow-[0_4px_16px_rgba(249,171,85,0.25)]"
+                  src="/images/homefit_logo.png" 
+                  alt="HomeFit Physiotherapy Logo" 
+                  className="h-14 w-14 object-contain drop-shadow-sm"
                 />
               </div>
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center justify-center gap-1.5 font-['Plus_Jakarta_Sans',sans-serif]">
-                  <span>Gait</span> <span className="text-brand-green dark:text-teal-400">Physio</span>
+                <h1
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                  className="text-lg sm:text-xl font-bold tracking-tight flex items-center justify-center whitespace-nowrap"
+                >
+                  <span className="text-brand-green">HOME</span>
+                  <span className="text-homefit-green">FIT</span>{" "}
+                  <span className="text-brand-green ml-1">PHYSIOTHERAPY</span>
                 </h1>
                 <p className="text-[10px] text-teal-700 dark:text-teal-300 font-extrabold uppercase tracking-[0.2em] mt-0.5 flex items-center justify-center gap-1">
                   <Mail className="w-3 h-3" /> Email Portal Access
@@ -1346,16 +1356,21 @@ function LoginContent() {
             <div className="text-center flex flex-col items-center space-y-2 mb-6">
               <div className="relative">
                 <img 
-                  src="/images/gait_physio_logo.png" 
-                  alt="GaitPhysio Logo" 
-                  className="h-14 w-14 object-contain drop-shadow-[0_4px_16px_rgba(249,171,85,0.25)]"
+                  src="/images/homefit_logo.png" 
+                  alt="HomeFit Physiotherapy Logo" 
+                  className="h-14 w-14 object-contain drop-shadow-sm"
                 />
               </div>
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center justify-center gap-1.5 font-['Plus_Jakarta_Sans',sans-serif]">
-                  <span>Gait</span> <span className="text-brand-green dark:text-teal-400">Physio</span>
+                <h1
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                  className="text-lg sm:text-xl font-bold tracking-tight flex items-center justify-center whitespace-nowrap"
+                >
+                  <span className="text-brand-green">HOME</span>
+                  <span className="text-homefit-green">FIT</span>{" "}
+                  <span className="text-brand-green ml-1">PHYSIOTHERAPY</span>
                 </h1>
-                <p className="text-[10px] text-[#8a5100] dark:text-[#f9ab55] font-extrabold uppercase tracking-[0.2em] mt-0.5">
+                <p className="text-[10px] text-homefit-green font-extrabold uppercase tracking-[0.2em] mt-1">
                   Patient Hub
                 </p>
               </div>
@@ -1377,10 +1392,10 @@ function LoginContent() {
               </div>
             )}
 
-            {/* Context Hint */}
+            {/* Context Hint (Single Line) */}
             <div className="text-center pb-4">
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                Choose your preferred sign-in method to access your personalized home exercises, clinical recovery plans, and treatment invoices.
+              <p className="text-xs text-slate-500 font-medium">
+                Sign in to access your home exercises &amp; records.
               </p>
             </div>
 
@@ -1454,9 +1469,9 @@ function LoginContent() {
             </div>
 
             {/* Subtle Reassurance Footer */}
-            <div className="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800/80 text-center">
-              <p className="text-[10px] text-slate-400 dark:text-slate-500 leading-relaxed">
-                🔒 Secure 256-bit encrypted healthcare portal verified by clinic front desk.
+            <div className="pt-6 mt-6 border-t border-slate-100 text-center">
+              <p className="text-[10px] text-slate-400 leading-relaxed">
+                🔒 Secure portal verified by HomeFit Physiotherapy.
               </p>
             </div>
           </>
@@ -1464,8 +1479,8 @@ function LoginContent() {
       </div>
 
       {/* Footer Branding */}
-      <div className="text-center text-[11px] text-slate-400 dark:text-slate-500 font-medium">
-        Gait Physio Clinic &bull; Bengaluru &bull; Need help? Contact +91 89044 56243
+      <div className="text-center text-[11px] text-slate-400 font-medium">
+        HomeFit Physiotherapy &bull; Bengaluru &bull; +91 60029 17410
       </div>
     </div>
   );
