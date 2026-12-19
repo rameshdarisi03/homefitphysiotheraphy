@@ -529,45 +529,22 @@ export default function DashboardOverview() {
     <div className="space-y-5 sm:space-y-6 pb-8 font-sans">
       
       {/* ===================================================================== */}
-      {/* 1. HEADER & LIVE SHIFT PULSE BAR (MOBILE-FIRST ONE-HANDED) */}
+      {/* 1. HEADER */}
       {/* ===================================================================== */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200/80 pb-5">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-2xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
-            <Stethoscope className="h-5 w-5" />
-          </div>
-          <div className="min-w-0">
-            <h1
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              className="text-lg sm:text-2xl font-bold text-brand-green tracking-tight truncate"
-            >
-              Practice Overview
-            </h1>
-            <p className="text-xs text-slate-500 font-medium mt-0.5 truncate">
-              {todayDisplayDate} • Home-visit schedule &amp; patient flow
-            </p>
-          </div>
+      <div className="flex items-center gap-3 border-b border-slate-200/80 pb-5">
+        <div className="h-10 w-10 rounded-2xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+          <Stethoscope className="h-5 w-5" />
         </div>
-
-        {/* Live Shift Status Pill + Fast Intake Trigger */}
-        <div className="grid grid-cols-2 sm:flex items-center gap-2.5">
-          {/* Shift Indicator */}
-          <div className={`px-3.5 py-2.5 rounded-2xl border flex items-center gap-2 text-xs font-bold ${shiftStatus.badgeColor}`}>
-            <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${shiftStatus.dotColor}`} />
-            <div className="min-w-0">
-              <span className="block font-bold leading-tight truncate">{shiftStatus.label}</span>
-              <span className="text-[10px] opacity-80 block truncate">{shiftStatus.timeWindow}</span>
-            </div>
-          </div>
-
-          {/* AI Intake Scan Button */}
-          <button
-            onClick={() => setFastTrackOpen(true)}
-            className="flex min-h-[44px] items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-[#4f8a0f] hover:bg-[#3f710a] text-white text-xs font-bold shadow-sm active:scale-95 transition-all cursor-pointer"
+        <div className="min-w-0">
+          <h1
+            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            className="text-lg sm:text-2xl font-bold text-brand-green tracking-tight truncate"
           >
-            <ScanLine className="h-4 w-4 shrink-0" />
-            <span>FastTrack Intake</span>
-          </button>
+            Practice Overview
+          </h1>
+          <p className="text-xs text-slate-500 font-medium mt-0.5 truncate">
+            {todayDisplayDate} • Home-visit schedule &amp; patient flow
+          </p>
         </div>
       </div>
 
