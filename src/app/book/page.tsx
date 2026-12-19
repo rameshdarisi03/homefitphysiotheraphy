@@ -540,29 +540,59 @@ function BookingFormContent() {
 
             {/* Right Card: Date & Slot Selection */}
             <div className="lg:col-span-7 border border-slate-200/80 dark:border-slate-800 rounded-3xl bg-white dark:bg-slate-950/40 p-6 sm:p-8 shadow-[0_6px_25px_-6px_var(--brand-shadow)] space-y-6 relative overflow-hidden reveal-right">
-              <button
-                type="button"
-                onClick={() => setIsDateSlotOpen((prev) => !prev)}
-                aria-expanded={isDateSlotOpen}
-                className="w-full text-left border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between gap-3 cursor-pointer group"
-              >
-                <span className="text-lg font-black text-brand-charcoal dark:text-white flex items-center gap-2">
+              <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between gap-3">
+                <h3 className="text-lg font-black text-brand-charcoal dark:text-white flex items-center gap-2">
                   <span className="h-6 w-6 rounded-full bg-brand-green text-white flex items-center justify-center text-xs font-black shrink-0">2</span>
                   <span>Choose Date &amp; Time Slot</span>
-                </span>
-                <span className="inline-flex items-center gap-2 shrink-0">
-                  <span className="text-[11px] font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
-                    {formData.slot ? `${formData.date} • ${formData.slot}` : "Tap to select"}
-                  </span>
-                  <ChevronDown
-                    className={`h-4 w-4 text-brand-green transition-transform duration-200 ${
-                      isDateSlotOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </span>
-              </button>
+                </h3>
+                {isDateSlotOpen && (
+                  <button
+                    type="button"
+                    onClick={() => setIsDateSlotOpen(false)}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-brand-green hover:text-brand-green-hover cursor-pointer shrink-0"
+                  >
+                    <span>Hide</span>
+                    <ChevronDown className="h-4 w-4 rotate-180" />
+                  </button>
+                )}
+              </div>
 
               <div className="space-y-5">
+                {!isDateSlotOpen && (
+                  <button
+                    type="button"
+                    onClick={() => setIsDateSlotOpen(true)}
+                    aria-expanded={false}
+                    className={`w-full flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-left transition-all cursor-pointer active:scale-[0.99] ${
+                      formData.slot
+                        ? "bg-homefit-green/10 border-2 border-homefit-green/40 text-brand-green"
+                        : "bg-brand-green/8 hover:bg-brand-green/12 border-2 border-brand-green/35 text-brand-green"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      {formData.slot ? (
+                        <CheckCircle2 className="h-5 w-5 text-homefit-green shrink-0" />
+                      ) : (
+                        <CalendarIcon className="h-5 w-5 text-brand-green shrink-0" />
+                      )}
+                      <span className="text-sm font-bold truncate">
+                        {formData.slot
+                          ? `${formData.date} • ${formData.slot}`
+                          : "Select Date & Time Slot"}
+                      </span>
+                    </span>
+                    {formData.slot ? (
+                      <span className="text-xs font-extrabold uppercase tracking-wide text-homefit-green shrink-0">
+                        Change
+                      </span>
+                    ) : (
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-green text-white shadow-xs">
+                        <ChevronDown className="h-4 w-4" />
+                      </span>
+                    )}
+                  </button>
+                )}
+
                 {isDateSlotOpen && (
                   <>
                 <div>
