@@ -245,22 +245,32 @@ export default function Login() {
   const isDefaultAdminEmail = (targetEmail: string) =>
     targetEmail === "souravroyphysio@gmail.com" || targetEmail === "rameshdarisi01@gmail.com";
 
-  const bootstrapAdminDoc = async (fbUser: { uid: string; email: string | null }, targetEmail: string) => {
-    const defaultRole = "admin" as const;
-    const defaultName =
-      targetEmail === "souravroyphysio@gmail.com" ? "Dr. Sourav" : "Ramesh Darisi";
-    const userDocRef = doc(db, "users", fbUser.uid);
+  const bootstrapAdminDoc = async (
+    fbUser: { uid: string; email: string | null; getIdToken: () => Promise<string> },
+    targetEmail: string
+  ) => {
+    const idToken = await fbUser.getIdToken();
+    const res = await fetch("/api/auth/bootstrap-admin", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${idToken}`,
+      },
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || "Failed to initialize admin profile.");
+    }
+
     const profile = {
       uid: fbUser.uid,
-      email: fbUser.email || targetEmail,
-      role: defaultRole,
-      name: defaultName,
-      createdAt: Timestamp.now(),
+      email: data.profile?.email || fbUser.email || targetEmail,
+      role: data.profile?.role || "admin",
+      name: data.profile?.name || "Admin",
     };
-    await setDoc(userDocRef, profile);
 
     localStorage.setItem("gpc_user", JSON.stringify(profile));
-    document.cookie = `gpc_session=${defaultRole}; path=/`;
+    document.cookie = `gpc_session=${profile.role}; path=/`;
 
     persistStaffProfile({
       email: profile.email,
