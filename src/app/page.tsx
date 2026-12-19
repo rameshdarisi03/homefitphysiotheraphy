@@ -788,27 +788,6 @@ export default function Home() {
     }
   };
 
-  // Viewport Scroll Entrance Reveal hook
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-          }
-        });
-      },
-      { threshold: 0.05, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    const elements = document.querySelectorAll(".reveal-on-scroll");
-    elements.forEach((el) => observer.observe(el));
-
-    return () => {
-      elements.forEach((el) => observer.unobserve(el));
-    };
-  }, []);
-
   // Smooth scroll to section if URL has anchor hash on initial load
   useEffect(() => {
     if (typeof window !== "undefined" && window.location.hash) {
@@ -894,19 +873,6 @@ export default function Home() {
           opacity: 0;
           animation: fade-in-right 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        .reveal-on-scroll {
-          opacity: 0;
-          transform: translateY(25px);
-          transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal-on-scroll.revealed {
-          opacity: 1;
-          transform: translateY(0);
-        }
-        .delay-100 { transition-delay: 100ms; }
-        .delay-200 { transition-delay: 200ms; }
-        .delay-300 { transition-delay: 300ms; }
-        .delay-400 { transition-delay: 400ms; }
         .hero-blurred-bg {
           filter: blur(16px);
           -webkit-mask: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 90%) no-repeat;
@@ -1081,7 +1047,7 @@ export default function Home() {
               <p className="text-center text-xs font-bold uppercase tracking-wider text-brand-green dark:text-teal-400">
                 Conditions We Treat
               </p>
-              <div className="flex flex-wrap justify-center gap-2">
+              <div className="flex flex-wrap justify-center gap-2 reveal-stagger">
                 {CONDITIONS_WE_TREAT.map((condition) => (
                   <Link
                     key={condition}
@@ -1100,7 +1066,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-5 items-center">
 
             {/* Left Bubbles (Desktop only) */}
-            <div className="hidden lg:flex lg:col-span-3 flex-col items-end gap-3">
+            <div className="hidden lg:flex lg:col-span-3 flex-col items-end gap-3 reveal-stagger">
               {CONDITIONS_WE_TREAT.slice(0, 6).map((condition) => (
                 <Link
                   key={condition}
@@ -1114,7 +1080,7 @@ export default function Home() {
             </div>
 
             {/* Center Hub: Our Treatment Approach (All breakpoints) */}
-            <div className="lg:col-span-6 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-md">
+            <div className="lg:col-span-6 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-md reveal-scale">
               <div className="h-1.5 w-full bg-gradient-to-r from-brand-green to-homefit-green" />
               <div className="p-5 sm:p-7 space-y-5">
                 <div className="text-center space-y-1">
@@ -1129,7 +1095,7 @@ export default function Home() {
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 reveal-stagger">
                   {TREATMENT_APPROACHES.map((item) => (
                     <div
                       key={item.name}
@@ -1161,7 +1127,7 @@ export default function Home() {
             </div>
 
             {/* Right Bubbles (Desktop only) */}
-            <div className="hidden lg:flex lg:col-span-3 flex-col items-start gap-3">
+            <div className="hidden lg:flex lg:col-span-3 flex-col items-start gap-3 reveal-stagger">
               {CONDITIONS_WE_TREAT.slice(6).map((condition) => (
                 <Link
                   key={condition}
@@ -1199,7 +1165,7 @@ export default function Home() {
           </div>
 
           {/* 3 Pillars */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-5xl mx-auto reveal-on-scroll">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-5xl mx-auto reveal-stagger">
             <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green dark:bg-slate-800 dark:text-homefit-green">
                 <HeartHandshake className="h-5 w-5" />
@@ -1662,12 +1628,12 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+          <div className="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden reveal-scale">
             <div className="h-1.5 w-full bg-gradient-to-r from-brand-green to-homefit-green" />
 
             <div className="p-5 sm:p-8 space-y-6">
               {/* Compact 2x2 Feature Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 reveal-stagger">
                 <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-brand-bg/60 p-4">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green">
                     <Dumbbell className="h-4.5 w-4.5" />
@@ -1982,7 +1948,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
             {/* Left: Interactive Area Selector (2x2 Grid) */}
-            <div className="lg:col-span-7 grid grid-cols-2 gap-2.5 sm:gap-3 reveal-on-scroll">
+            <div className="lg:col-span-7 grid grid-cols-2 gap-2.5 sm:gap-3 reveal-stagger">
               {SERVICEABLE_LOCATIONS.map((loc) => {
                 const isSelected = loc.name === selectedLocation;
                 return (
@@ -2024,7 +1990,7 @@ export default function Home() {
             </div>
 
             {/* Right: Selected Locality Dispatch Card */}
-            <div className="lg:col-span-5 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-6 reveal-on-scroll">
+            <div className="lg:col-span-5 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-6 reveal-right">
               <div className="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
                 <div className="space-y-1">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-homefit-green">

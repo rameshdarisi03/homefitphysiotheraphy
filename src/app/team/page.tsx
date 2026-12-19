@@ -25,7 +25,7 @@ export default async function TeamPage() {
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
         {/* Core Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-stagger">
           <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-xs flex items-start gap-4">
             <div className="w-12 h-12 rounded-2xl bg-brand-green/10 text-brand-green dark:bg-slate-800 dark:text-homefit-green flex items-center justify-center shrink-0">
               <Award className="w-6 h-6" />
@@ -64,7 +64,7 @@ export default async function TeamPage() {
         </div>
 
         {/* Team Members List (Typographic Cards, No Photos) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch reveal-stagger">
           {members.map((member) => {
             const initials = member.name
               .replace(/^Dr\.?\s*/i, "")

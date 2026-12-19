@@ -61,7 +61,7 @@ export default function ServicesPage() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-14">
         {/* Conditions We Treat */}
         <section className="space-y-6">
-          <div className="space-y-1">
+          <div className="space-y-1 reveal-on-scroll">
             <h2
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               className="text-2xl sm:text-3xl font-bold text-brand-green dark:text-white"
@@ -73,7 +73,7 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 reveal-stagger">
             {CONDITIONS_WE_TREAT.map((item) => (
               <Link
                 key={item.name}
@@ -96,7 +96,7 @@ export default function ServicesPage() {
 
         {/* Our Treatment Approach */}
         <section className="space-y-6">
-          <div className="space-y-1">
+          <div className="space-y-1 reveal-on-scroll">
             <h2
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               className="text-2xl sm:text-3xl font-bold text-brand-green dark:text-white"
@@ -108,7 +108,7 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 reveal-stagger">
             {TREATMENT_APPROACHES.map((item) => {
               const Icon = item.icon;
               return (
@@ -134,7 +134,7 @@ export default function ServicesPage() {
         </section>
 
         {/* Bottom CTA */}
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 reveal-scale">
           <div className="space-y-1 text-center sm:text-left">
             <h3 className="text-lg sm:text-xl font-bold text-brand-green dark:text-white">
               Ready for a home-visit session?

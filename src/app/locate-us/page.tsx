@@ -114,7 +114,7 @@ export default function LocateUsPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Clinic Contact & Landmark Cards */}
-          <div className="space-y-6">
+          <div className="space-y-6 reveal-stagger">
             {/* Primary Address */}
             <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
               <div className="flex items-center gap-3">
@@ -263,7 +263,7 @@ export default function LocateUsPage() {
           </div>
 
           {/* Map & Landmark Information */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="lg:col-span-2 space-y-6 reveal-right">
             {/* Interactive Map Embed */}
             <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xs">
               <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">

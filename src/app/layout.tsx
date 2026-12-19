@@ -5,6 +5,7 @@ import Navbar from "@/components/public/Navbar";
 import Footer from "@/components/public/Footer";
 import PWAGuardrail from "@/components/PWAGuardrail";
 import DynamicManifest from "@/components/DynamicManifest";
+import ScrollRevealObserver from "@/components/public/ScrollRevealObserver";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -300,6 +301,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <DynamicManifest />
         <PWAGuardrail />
+        <ScrollRevealObserver />
         <Navbar />
         <main className="flex-grow flex flex-col">{children}</main>
         <Footer />
