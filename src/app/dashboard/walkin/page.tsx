@@ -713,19 +713,10 @@ function WalkInBookingContent() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       {/* Header and Bookmark Info */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-sm">
-        <div>
-          <h1 className="text-2xl font-black text-brand-charcoal dark:text-white flex items-center gap-2">
-            Walk-in & Call Booking
-          </h1>
-          <p className="text-xs text-slate-500 mt-1 font-semibold">
-            Dedicated portal for booking call-ins and walk-ins using the full-screen interactive grid layout.
-          </p>
-        </div>
-        <div className="flex gap-2 bg-brand-sand/60 dark:bg-brand-green/10 border border-brand-green/20 px-4 py-2.5 rounded-xl text-brand-green text-xs font-black shrink-0 items-center">
-          <Bookmark className="h-4.5 w-4.5 shrink-0" />
-          <span>Bookmark this page (Ctrl+D) for fast phone access</span>
-        </div>
+      <div className="bg-white dark:bg-slate-900 px-5 py-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-sm">
+        <h1 className="text-xl sm:text-2xl font-black text-brand-charcoal dark:text-white flex items-center gap-2">
+          Walk-in & Call Booking
+        </h1>
       </div>
 
       {/* Success Alert Banner */}

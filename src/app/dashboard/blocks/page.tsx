@@ -14,10 +14,11 @@ import {
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { DayBlock } from "@/lib/db";
-import { Clock, Plus, Trash2, AlertCircle, Loader2, Calendar, X, RotateCw } from "lucide-react";
+import { Clock, Plus, Trash2, AlertCircle, Loader2, Calendar, X, RotateCw, ChevronDown } from "lucide-react";
 
 export default function DashboardBlocks() {
   const [mounted, setMounted] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [blocks, setBlocks] = useState<DayBlock[]>([]);
   const [loading, setLoading] = useState(true);
   
@@ -204,20 +205,37 @@ export default function DashboardBlocks() {
           )}
         </div>
 
-        {/* Right Side: Guide Info Box */}
-        <div className="lg:col-span-4 bg-brand-bg dark:bg-slate-950 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 space-y-4 shadow-sm">
-          <h3 className="font-black text-brand-charcoal dark:text-white text-base">How Blocking Works</h3>
-          <ul className="space-y-3 text-xs text-slate-650 dark:text-slate-400 list-disc pl-4 leading-relaxed font-semibold">
-            <li>
-              <strong>Full Day / Holidays:</strong> Disables slot selections entirely for the public on the chosen date.
-            </li>
-            <li>
-              <strong>Session Blocks:</strong> Disables either Morning slots (9:00 AM - 1:00 PM) or Evening slots (2:00 PM - 7:00 PM) for shift adjustments.
-            </li>
-            <li>
-              Block rules take effect **instantly** without redeployment.
-            </li>
-          </ul>
+        {/* Right Side: Collapsible Guide Info Box (collapsed by default) */}
+        <div className="lg:col-span-4 bg-brand-bg dark:bg-slate-950 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden self-start">
+          <button
+            type="button"
+            onClick={() => setGuideOpen((prev) => !prev)}
+            aria-expanded={guideOpen}
+            className="w-full flex items-center justify-between gap-2 px-5 py-4 text-left cursor-pointer"
+          >
+            <h3 className="font-black text-brand-charcoal dark:text-white text-sm sm:text-base">
+              How Blocking Works
+            </h3>
+            <ChevronDown
+              className={`h-4 w-4 text-brand-green shrink-0 transition-transform duration-200 ${
+                guideOpen ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          {guideOpen && (
+            <ul className="px-5 pb-5 pt-1 space-y-3 text-xs text-slate-600 dark:text-slate-400 list-disc pl-9 leading-relaxed font-semibold border-t border-slate-200/60 dark:border-slate-800">
+              <li className="pt-2">
+                <strong>Full Day / Holidays:</strong> Disables slot selections entirely for the public on the chosen date.
+              </li>
+              <li>
+                <strong>Session Blocks:</strong> Disables either Morning slots (9:00 AM - 1:00 PM) or Evening slots (2:00 PM - 7:00 PM) for shift adjustments.
+              </li>
+              <li>
+                Block rules take effect <strong>instantly</strong> without redeployment.
+              </li>
+            </ul>
+          )}
         </div>
 
       </div>
