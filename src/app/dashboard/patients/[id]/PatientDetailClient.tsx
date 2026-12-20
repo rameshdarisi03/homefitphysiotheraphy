@@ -3182,89 +3182,67 @@ Warm regards,
                     />
                   </div>
 
-                  {/* Drag-and-drop / File upload & AI Scanner Box */}
-                  <div className="border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl p-5 bg-slate-50/30 dark:bg-slate-950/20 flex flex-col items-center justify-center gap-3 hover:bg-slate-50/50 dark:hover:bg-slate-950/30 transition-all">
-                    <div className="flex flex-col items-center text-center">
-                      <p className="text-[11px] font-black text-slate-600 dark:text-slate-300">
-                        {selectedFile ? `Attached file: ${selectedFile.name}` : "Attach physical case sheet, medical scan, or prescription"}
-                      </p>
-                      <p className="text-[10px] text-slate-400 mt-0.5">
-                        {selectedFile ? `File size: ${formatBytes(selectedFile.size)} • Will upload to Google Drive` : "Select an option below to transcribe handwriting or upload to Drive"}
+                  {/* Slim Attachment Bar (AI Case Sheet Scanner hidden for now) */}
+                  <div className="border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl px-3.5 py-2.5 bg-slate-50/40 dark:bg-slate-950/20 flex items-center justify-between gap-2.5">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-bold text-slate-600 dark:text-slate-300 truncate">
+                        {selectedFile ? selectedFile.name : "Case sheet / scan (optional)"}
                       </p>
                       {selectedFile && (
                         <button
                           type="button"
                           onClick={() => setSelectedFile(null)}
-                          className="mt-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 text-[10px] font-bold hover:bg-red-100 transition-all cursor-pointer border border-red-200 dark:border-red-900"
+                          className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-rose-600 hover:underline cursor-pointer"
                         >
                           <X className="w-3 h-3" />
-                          <span>Remove / Clear File</span>
+                          <span>Remove ({formatBytes(selectedFile.size)})</span>
                         </button>
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-center gap-3 w-full max-w-lg pt-1">
-                      {/* Option 1: AI Case Sheet Scanner */}
+                    <div className="relative shrink-0" ref={attachDropdownRef}>
                       <button
                         type="button"
-                        onClick={() => {
-                          setScannerType("CLINICAL_ASSESSMENT");
-                          setScannerOpen(true);
-                        }}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-purple-600 hover:opacity-95 text-white shadow-md shadow-orange-500/20 px-4 py-2.5 text-xs font-black transition-all cursor-pointer active:scale-95"
+                        onClick={() => setShowAttachDropdown((prev) => !prev)}
+                        className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-black text-slate-700 dark:text-slate-300 hover:text-brand-green hover:border-brand-green/30 cursor-pointer shadow-xs transition-all whitespace-nowrap"
                       >
-                        <Sparkles className="w-4 h-4 text-amber-200" />
-                        <span>Scan Case Sheet</span>
-                        <span className="bg-white/20 text-white text-[9px] px-1.5 py-0.5 rounded-full uppercase font-extrabold tracking-wider">
-                          AI
-                        </span>
+                        <Paperclip className="w-3.5 h-3.5 text-brand-green shrink-0" />
+                        <span>Attach</span>
+                        <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform ${showAttachDropdown ? "rotate-180" : ""}`} />
                       </button>
 
-                      {/* Option 2: Single Clubbed Button with Dropdown (Upload & Camera) */}
-                      <div className="relative" ref={attachDropdownRef}>
-                        <button
-                          type="button"
-                          onClick={() => setShowAttachDropdown((prev) => !prev)}
-                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-xs font-black text-slate-700 dark:text-slate-350 hover:text-brand-green hover:border-brand-green/30 cursor-pointer shadow-xs transition-all hover:bg-slate-50 dark:hover:bg-slate-850"
-                        >
-                          <Paperclip className="w-4 h-4 text-brand-green" />
-                          <span>Attach Document</span>
-                          <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform ${showAttachDropdown ? "rotate-180" : ""}`} />
-                        </button>
-
-                        {showAttachDropdown && (
-                          <div className="absolute left-1/2 -translate-x-1/2 sm:left-auto sm:right-0 mt-1.5 w-52 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-1.5 z-30 animate-in fade-in zoom-in-95 duration-100">
-                            <label className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">
-                              <Upload className="w-4 h-4 text-brand-green shrink-0" />
-                              <span>Choose File (PDF/Scan)</span>
-                              <input
-                                type="file"
-                                id="file-input"
-                                className="hidden"
-                                onChange={(e) => {
-                                  handleFileChange(e);
-                                  setShowAttachDropdown(false);
-                                }}
-                              />
-                            </label>
-                            <label className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">
-                              <Camera className="w-4 h-4 text-brand-green shrink-0" />
-                              <span>Take Photo (Camera)</span>
-                              <input
-                                type="file"
-                                id="camera-input"
-                                accept="image/*"
-                                capture="environment"
-                                className="hidden"
-                                onChange={(e) => {
-                                  handleFileChange(e);
-                                  setShowAttachDropdown(false);
-                                }}
-                              />
-                            </label>
-                          </div>
-                        )}
-                      </div>
+                      {showAttachDropdown && (
+                        <div className="absolute right-0 mt-1.5 w-52 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-1.5 z-30 animate-in fade-in zoom-in-95 duration-100">
+                          <label className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">
+                            <Upload className="w-4 h-4 text-brand-green shrink-0" />
+                            <span>Choose File (PDF/Scan)</span>
+                            <input
+                              type="file"
+                              id="file-input"
+                              className="hidden"
+                              onChange={(e) => {
+                                handleFileChange(e);
+                                setShowAttachDropdown(false);
+                              }}
+                            />
+                          </label>
+                          <label className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">
+                            <Camera className="w-4 h-4 text-brand-green shrink-0" />
+                            <span>Take Photo (Camera)</span>
+                            <input
+                              type="file"
+                              id="camera-input"
+                              accept="image/*"
+                              capture="environment"
+                              className="hidden"
+                              onChange={(e) => {
+                                handleFileChange(e);
+                                setShowAttachDropdown(false);
+                              }}
+                            />
+                          </label>
+                        </div>
+                      )}
                     </div>
                   </div>
 
