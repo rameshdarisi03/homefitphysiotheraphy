@@ -788,9 +788,21 @@ export default function Home() {
     }
   };
 
-  // Smooth scroll to section if URL has anchor hash on initial load
+  // Smooth scroll to section if URL has anchor hash on initial navigation (not page reload)
   useEffect(() => {
-    if (typeof window !== "undefined" && window.location.hash) {
+    if (typeof window === "undefined") return;
+    const navEntries = performance.getEntriesByType?.("navigation") as PerformanceNavigationTiming[] | undefined;
+    const isReload = navEntries?.[0]?.type === "reload";
+
+    if (isReload) {
+      if (window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    if (window.location.hash) {
       const hash = window.location.hash.replace("#", "");
       setTimeout(() => {
         const el = document.getElementById(hash);
@@ -973,7 +985,6 @@ export default function Home() {
                     const el = document.getElementById("services");
                     if (el) {
                       el.scrollIntoView({ behavior: "smooth", block: "start" });
-                      window.history.pushState(null, "", "#services");
                     }
                   }}
                   className="inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-green hover:bg-brand-green-hover text-white px-4 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold shadow-md hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer whitespace-nowrap"
@@ -989,7 +1000,6 @@ export default function Home() {
                     const el = document.getElementById("locations");
                     if (el) {
                       el.scrollIntoView({ behavior: "smooth", block: "start" });
-                      window.history.pushState(null, "", "#locations");
                     }
                   }}
                   className="inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-brand-green/85 bg-white/90 hover:bg-brand-green hover:text-white text-brand-green px-4 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold shadow-sm hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer whitespace-nowrap backdrop-blur-md"
