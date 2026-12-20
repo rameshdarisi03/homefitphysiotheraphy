@@ -109,16 +109,23 @@ function drawLetterhead(
 
 function drawFooter(doc: jsPDF, pageWidth: number, pageHeight: number, leftNote: string, rightNote: string) {
   const margin = 36;
-  const lineY = pageHeight - 38;
+  const lineY = pageHeight - 40;
   doc.setDrawColor(BORDER[0], BORDER[1], BORDER[2]);
   doc.setLineWidth(0.5);
   doc.line(margin, lineY, pageWidth - margin, lineY);
 
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(7);
+  doc.setFontSize(7.2);
   doc.setTextColor(SUBTLE[0], SUBTLE[1], SUBTLE[2]);
-  doc.text(leftNote, margin, pageHeight - 24);
-  doc.text(rightNote, pageWidth - margin, pageHeight - 24, { align: "right" });
+  doc.text(leftNote, margin, pageHeight - 25);
+  doc.text(rightNote, pageWidth - margin, pageHeight - 25, { align: "right" });
+
+  // Matching slim 2-tone bottom accent stripe for a framed letterhead finish
+  const blueWidth = pageWidth * 0.72;
+  doc.setFillColor(BLUE[0], BLUE[1], BLUE[2]);
+  doc.rect(0, pageHeight - 5, blueWidth, 5, "F");
+  doc.setFillColor(GREEN[0], GREEN[1], GREEN[2]);
+  doc.rect(blueWidth, pageHeight - 5, pageWidth - blueWidth, 5, "F");
 }
 
 function drawSectionHeading(doc: jsPDF, title: string, x: number, y: number) {
@@ -206,12 +213,14 @@ export function buildUnifiedPrescriptionPdf(params: UnifiedPrescriptionParams): 
     MUTED
   );
 
-  // 2. Patient & Visit Metadata Card
-  const metaHeight = 56;
+  // 2. Patient & Visit Metadata Card (with subtle top blue hairline accent)
+  const metaHeight = 58;
   doc.setFillColor(SOFT_BLUE[0], SOFT_BLUE[1], SOFT_BLUE[2]);
   doc.setDrawColor(BORDER[0], BORDER[1], BORDER[2]);
   doc.setLineWidth(0.6);
   doc.roundedRect(margin, y, contentWidth, metaHeight, 6, 6, "FD");
+  doc.setFillColor(BLUE[0], BLUE[1], BLUE[2]);
+  doc.roundedRect(margin, y, contentWidth, 3, 1.5, 1.5, "F");
 
   const col1 = margin + 14;
   const col2 = margin + 195;
@@ -417,18 +426,15 @@ export function buildUnifiedPrescriptionPdf(params: UnifiedPrescriptionParams): 
       y += secHeight + 8;
     });
   } else if (!verbatimText) {
-    const notesParts: string[] = [];
-    if (params.diagnosis) notesParts.push(`Diagnosis: ${params.diagnosis}`);
-    if (rawNotes) notesParts.push(rawNotes);
-    if (params.modalitiesAdministered)
-      notesParts.push(`Modalities Administered: ${params.modalitiesAdministered}`);
-    if (params.generalNotes) notesParts.push(`Guidance: ${params.generalNotes}`);
-
     const bodyText =
-      notesParts.join("\n\n") ||
+      rawNotes ||
+      (params.modalitiesAdministered ? `Modalities: ${params.modalitiesAdministered}` : "") ||
+      (params.generalNotes || "") ||
       "Comprehensive physiotherapy evaluation and home-visit treatment plan recorded.";
-    const lines = doc.splitTextToSize(bodyText, contentWidth - 28);
-    const boxHeight = Math.max(lines.length * 12 + 22, 46);
+    const lines = doc.splitTextToSize(bodyText, contentWidth - 36);
+    const hasDiag = Boolean(params.diagnosis);
+    const diagOffset = hasDiag ? 22 : 0;
+    const boxHeight = Math.max(lines.length * 13 + 28 + diagOffset, hasDiag ? 70 : 50);
 
     if (y + boxHeight > pageHeight - 90) {
       doc.addPage();
@@ -438,24 +444,46 @@ export function buildUnifiedPrescriptionPdf(params: UnifiedPrescriptionParams): 
 
     doc.setFillColor(255, 255, 255);
     doc.setDrawColor(BORDER[0], BORDER[1], BORDER[2]);
-    doc.roundedRect(margin, y, contentWidth, boxHeight, 5, 5, "FD");
+    doc.setLineWidth(0.6);
+    doc.roundedRect(margin, y, contentWidth, boxHeight, 6, 6, "FD");
+
+    // Subtle green left accent bar
+    doc.setFillColor(GREEN[0], GREEN[1], GREEN[2]);
+    doc.roundedRect(margin, y + 8, 3.5, boxHeight - 16, 1.5, 1.5, "F");
+
+    let textY = y + 20;
+    if (hasDiag) {
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(7.2);
+      doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
+      doc.text("DIAGNOSIS / SERVICE:", margin + 16, textY);
+      const labelW = doc.getTextWidth("DIAGNOSIS / SERVICE:  ");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8.8);
+      doc.setTextColor(BLUE[0], BLUE[1], BLUE[2]);
+      doc.text(String(params.diagnosis), margin + 16 + labelW, textY);
+      doc.setDrawColor(BORDER[0], BORDER[1], BORDER[2]);
+      doc.setLineWidth(0.4);
+      doc.line(margin + 16, textY + 7, pageWidth - margin - 16, textY + 7);
+      textY += 22;
+    }
 
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(8.5);
-    doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-    doc.text(lines, margin + 14, y + 18);
-    y += boxHeight + 14;
+    doc.setFontSize(9);
+    doc.setTextColor(INK[0], INK[1], INK[2]);
+    doc.text(lines, margin + 16, textY);
+    y += boxHeight + 16;
   }
 
-  // 6. Precautions / Safety Alerts (if any)
+  // 6. Provider Notes & Reminders (cohesive Royal Blue palette — no clashing red alarm box)
   const alerts = params.providerAlerts || [];
   const precautions = params.precautionsAndRestrictions || "";
   if (precautions || alerts.length > 0) {
     const alertLines: string[] = [];
     if (precautions) alertLines.push(`Precautions: ${precautions}`);
     alerts.forEach((alt) => alertLines.push(`• ${alt}`));
-    const splitAlerts = doc.splitTextToSize(alertLines.join("\n"), contentWidth - 28);
-    const alertH = splitAlerts.length * 11.5 + 24;
+    const splitAlerts = doc.splitTextToSize(alertLines.join("\n"), contentWidth - 36);
+    const alertH = splitAlerts.length * 12.5 + 28;
 
     if (y + alertH > pageHeight - 90) {
       doc.addPage();
@@ -463,20 +491,25 @@ export function buildUnifiedPrescriptionPdf(params: UnifiedPrescriptionParams): 
       y = 34;
     }
 
-    doc.setFillColor(SOFT_ROSE[0], SOFT_ROSE[1], SOFT_ROSE[2]);
-    doc.setDrawColor(254, 205, 211);
-    doc.roundedRect(margin, y, contentWidth, alertH, 5, 5, "FD");
+    doc.setFillColor(SOFT_BLUE[0], SOFT_BLUE[1], SOFT_BLUE[2]);
+    doc.setDrawColor(BORDER[0], BORDER[1], BORDER[2]);
+    doc.setLineWidth(0.6);
+    doc.roundedRect(margin, y, contentWidth, alertH, 6, 6, "FD");
+
+    // Cohesive Royal Blue left accent bar
+    doc.setFillColor(BLUE[0], BLUE[1], BLUE[2]);
+    doc.roundedRect(margin, y + 8, 3.5, alertH - 16, 1.5, 1.5, "F");
 
     doc.setFont("helvetica", "bold");
     doc.setFontSize(7.5);
-    doc.setTextColor(ROSE[0], ROSE[1], ROSE[2]);
-    doc.text("PRECAUTIONS & SAFETY ALERTS", margin + 14, y + 14);
+    doc.setTextColor(BLUE[0], BLUE[1], BLUE[2]);
+    doc.text("PROVIDER NOTES & REMINDERS", margin + 16, y + 16);
 
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(8.2);
-    doc.setTextColor(159, 18, 57);
-    doc.text(splitAlerts, margin + 14, y + 27);
-    y += alertH + 14;
+    doc.setFontSize(8.5);
+    doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+    doc.text(splitAlerts, margin + 16, y + 30);
+    y += alertH + 16;
   }
 
   // 7. Prescribed Exercises Table (only if prescribed)

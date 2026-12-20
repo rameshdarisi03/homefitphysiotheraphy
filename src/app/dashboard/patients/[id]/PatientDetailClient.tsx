@@ -1365,14 +1365,8 @@ PLAN:
       if (cleanPatientNotes || cleanSoapNotes) {
         console.log("[Detail Page] Logging session details to Firestore...");
         
-        let loggingTherapist = patient?.therapistName || defaultTherapist;
-        const userJson = localStorage.getItem("gpc_user");
-        if (userJson) {
-          const userObj = JSON.parse(userJson);
-          if (userObj.name) {
-            loggingTherapist = userObj.name;
-          }
-        }
+        // Always credit the patient's assigned treating therapist (not the admin who clicked save)
+        const loggingTherapist = patient?.therapistName || defaultTherapist || "Dr. Sourav (PT)";
 
         await addConsultation(id, {
           date: formattedDate,
@@ -1582,7 +1576,7 @@ PLAN:
         patientName: patient?.name || "Patient",
         pid: patient?.id || "PID-1001",
         dateStr: consult.date,
-        therapistName: consult.therapistName || patient?.therapistName || defaultTherapist,
+        therapistName: patient?.therapistName || consult.therapistName || defaultTherapist || "Dr. Sourav (PT)",
         durationDays: activePrescription?.durationDays || 14,
         consultationSummary: consult.summary,
         diagnosis: patient?.treatmentPlan,
@@ -1603,7 +1597,7 @@ PLAN:
         patientName: patient?.name || "Patient",
         pid: patient?.id || "PID-1001",
         dateStr: consult.date,
-        therapistName: consult.therapistName || patient?.therapistName || defaultTherapist,
+        therapistName: patient?.therapistName || consult.therapistName || defaultTherapist || "Dr. Sourav (PT)",
         durationDays: activePrescription?.durationDays || 14,
         consultationSummary: consult.summary,
         diagnosis: patient?.treatmentPlan,
@@ -1631,7 +1625,7 @@ PLAN:
         patientName: patient?.name || "Patient",
         pid: patient?.id || "PID-1001",
         dateStr: consult.date,
-        therapistName: consult.therapistName || patient?.therapistName || defaultTherapist,
+        therapistName: patient?.therapistName || consult.therapistName || defaultTherapist || "Dr. Sourav (PT)",
         durationDays: activePrescription?.durationDays || 14,
         consultationSummary: consult.summary,
         diagnosis: patient?.treatmentPlan,
@@ -1651,7 +1645,7 @@ PLAN:
             patientName: patient.name,
             patientEmail: patient.email,
             date: consult.date,
-            therapistName: consult.therapistName || patient?.therapistName || defaultTherapist,
+            therapistName: patient?.therapistName || consult.therapistName || defaultTherapist || "Dr. Sourav (PT)",
             diagnosis: patient?.treatmentPlan,
             summary: consult.summary,
             exercisesCount: hasExercises ? activePrescription?.exercises?.length : 0,
@@ -1687,7 +1681,7 @@ PLAN:
         patientName: patient?.name || "Patient",
         pid: patient?.id || "PID-1001",
         dateStr: consult.date,
-        therapistName: consult.therapistName || patient?.therapistName || defaultTherapist,
+        therapistName: patient?.therapistName || consult.therapistName || defaultTherapist || "Dr. Sourav (PT)",
         durationDays: activePrescription?.durationDays || 14,
         consultationSummary: consult.summary,
         diagnosis: patient?.treatmentPlan,
@@ -1707,7 +1701,7 @@ PLAN:
             patientName: patient.name,
             patientPhone: patient.phone,
             date: consult.date,
-            therapistName: consult.therapistName || patient?.therapistName || defaultTherapist,
+            therapistName: patient?.therapistName || consult.therapistName || defaultTherapist || "Dr. Sourav (PT)",
             diagnosis: patient?.treatmentPlan,
             summary: consult.summary,
             exercisesCount: hasExercises ? activePrescription?.exercises?.length : 0,
