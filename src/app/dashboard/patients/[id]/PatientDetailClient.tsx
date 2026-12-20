@@ -3473,46 +3473,46 @@ Warm regards,
                               ) : null}
                             </div>
 
-                            <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
-                              <div className="flex items-center gap-1.5">
+                            <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                              <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2 w-full">
                                 <button
                                   type="button"
                                   onClick={() => handleViewConsultationPdf(consult)}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-bold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer"
-                                  title="View unified consultation PDF"
+                                  className="inline-flex min-h-[36px] items-center justify-center gap-1.5 px-3 py-1.5 text-[11px] font-bold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer whitespace-nowrap"
+                                  title="View consultation report"
                                 >
-                                  <Eye className="w-3.5 h-3.5 text-slate-500" />
-                                  <span>View PDF</span>
+                                  <Eye className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                                  <span>View</span>
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => handleDownloadConsultationPdf(consult)}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-bold rounded-xl bg-brand-green/10 text-brand-green hover:bg-brand-green/20 dark:bg-teal-900/30 dark:text-teal-400 transition-all cursor-pointer"
-                                  title="Download unified consultation PDF"
+                                  className="inline-flex min-h-[36px] items-center justify-center gap-1.5 px-3 py-1.5 text-[11px] font-bold rounded-xl bg-brand-green/10 text-brand-green hover:bg-brand-green/20 transition-all cursor-pointer whitespace-nowrap"
+                                  title="Download consultation report"
                                 >
-                                  <Download className="w-3.5 h-3.5" />
-                                  <span>Download PDF</span>
+                                  <Download className="w-3.5 h-3.5 shrink-0" />
+                                  <span>Download</span>
                                 </button>
                                 {patient?.email && (
                                   <button
                                     type="button"
                                     onClick={() => handleEmailConsultationPdf(consult)}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-bold rounded-xl bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900/50 transition-all cursor-pointer"
-                                    title={`Email consultation report PDF to ${patient.email}`}
+                                    className="inline-flex min-h-[36px] items-center justify-center gap-1.5 px-3 py-1.5 text-[11px] font-bold rounded-xl bg-brand-green/8 text-brand-green hover:bg-brand-green/15 transition-all cursor-pointer whitespace-nowrap"
+                                    title={`Email report to ${patient.email}`}
                                   >
-                                    <Mail className="w-3.5 h-3.5" />
-                                    <span>Email PDF</span>
+                                    <Mail className="w-3.5 h-3.5 shrink-0" />
+                                    <span>Email</span>
                                   </button>
                                 )}
                                 {patient?.phone && (
                                   <button
                                     type="button"
                                     onClick={() => handleWhatsAppConsultationPdf(consult)}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-bold rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-all cursor-pointer"
-                                    title={`Send consultation report PDF to WhatsApp (${patient.phone})`}
+                                    className="inline-flex min-h-[36px] items-center justify-center gap-1.5 px-3 py-1.5 text-[11px] font-bold rounded-xl bg-[#f2f9e8] text-[#4f8a0f] hover:bg-[#e5f3d1] border border-[#cde4aa] transition-all cursor-pointer whitespace-nowrap"
+                                    title={`Send report to WhatsApp (${patient.phone})`}
                                   >
-                                    <MessageSquare className="w-3.5 h-3.5" />
-                                    <span>WhatsApp PDF</span>
+                                    <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+                                    <span>WhatsApp</span>
                                   </button>
                                 )}
                               </div>
