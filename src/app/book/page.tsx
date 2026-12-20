@@ -527,22 +527,6 @@ function BookingFormContent() {
                   </select>
                 </div>
 
-                <LocationPicker
-                  value={{
-                    address: formData.patientAddress,
-                    lat: formData.patientLat,
-                    lng: formData.patientLng,
-                  }}
-                  onChange={(next) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      patientAddress: next.address,
-                      patientLat: next.lat,
-                      patientLng: next.lng,
-                    }))
-                  }
-                />
-
                 <div>
                   <label className="block text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2">
                     Any Notes or Symptoms (Optional)
@@ -558,6 +542,24 @@ function BookingFormContent() {
                       className="w-full rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900 pl-11 pr-4 py-3 text-xs font-semibold outline-none focus:border-brand-green transition-colors text-slate-900 dark:text-white"
                     />
                   </div>
+                </div>
+
+                <div className="pt-4 border-t border-slate-200/80">
+                  <LocationPicker
+                    value={{
+                      address: formData.patientAddress,
+                      lat: formData.patientLat,
+                      lng: formData.patientLng,
+                    }}
+                    onChange={(next) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        patientAddress: next.address,
+                        patientLat: next.lat,
+                        patientLng: next.lng,
+                      }))
+                    }
+                  />
                 </div>
               </div>
             </div>
