@@ -8,7 +8,6 @@ import {
   ExternalLink,
   Search,
   X,
-  Map as MapIcon,
 } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 
@@ -49,7 +48,6 @@ function combineAddress(landmark: string, areaLabel: string): string {
 }
 
 export default function LocationPicker({ value, onChange }: LocationPickerProps) {
-  const [mapOpen, setMapOpen] = useState(false);
   const [locating, setLocating] = useState(false);
   const [resolvingAddress, setResolvingAddress] = useState(false);
   const [geoError, setGeoError] = useState("");
@@ -195,7 +193,7 @@ export default function LocationPicker({ value, onChange }: LocationPickerProps)
   };
 
   useEffect(() => {
-    if (!mapOpen || !mapContainerRef.current || mapInstanceRef.current) return;
+    if (!mapContainerRef.current || mapInstanceRef.current) return;
 
     let cancelled = false;
 
@@ -253,7 +251,7 @@ export default function LocationPicker({ value, onChange }: LocationPickerProps)
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mapOpen]);
+  }, []);
 
   const handleSelectResult = async (hit: NominatimResult) => {
     const lat = Number(parseFloat(hit.lat).toFixed(6));
@@ -446,22 +444,6 @@ export default function LocationPicker({ value, onChange }: LocationPickerProps)
             <LocateFixed className="h-4 w-4" />
           )}
         </button>
-
-        {/* Compact Map Toggle */}
-        <button
-          type="button"
-          onClick={() => setMapOpen((prev) => !prev)}
-          title={mapOpen ? "Hide map" : "Adjust pin on map"}
-          aria-label={mapOpen ? "Hide map" : "Adjust pin on map"}
-          className={`inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1 rounded-2xl border-2 px-3 text-xs font-bold transition-all cursor-pointer ${
-            mapOpen
-              ? "border-brand-green bg-brand-green text-white"
-              : "border-brand-green/30 bg-brand-green/8 hover:bg-brand-green/12 text-brand-green"
-          }`}
-        >
-          <MapIcon className="h-3.5 w-3.5 shrink-0" />
-          <span>{mapOpen ? "Hide" : "Map"}</span>
-        </button>
       </div>
 
       {geoError && (
@@ -470,20 +452,18 @@ export default function LocationPicker({ value, onChange }: LocationPickerProps)
         </p>
       )}
 
-      {/* Expandable OpenStreetMap Picker */}
-      {mapOpen && (
-        <div className="rounded-2xl border border-slate-200 overflow-hidden bg-slate-100">
-          <div ref={mapContainerRef} className="h-52 w-full z-0" />
-          <div className="bg-slate-50 px-3 py-1.5 border-t border-slate-200 flex items-center justify-between gap-2 text-[10px] font-semibold text-slate-500">
-            <span>Tap anywhere or drag pin to your exact gate</span>
-            {resolvingAddress && (
-              <span className="inline-flex items-center gap-1 text-brand-green">
-                <Loader2 className="h-3 w-3 animate-spin" /> Finding...
-              </span>
-            )}
-          </div>
+      {/* Always-On OpenStreetMap Picker */}
+      <div className="rounded-2xl border border-slate-200 overflow-hidden bg-slate-100">
+        <div ref={mapContainerRef} className="h-52 w-full z-0" />
+        <div className="bg-slate-50 px-3 py-1.5 border-t border-slate-200 flex items-center justify-between gap-2 text-[10px] font-semibold text-slate-500">
+          <span>Tap anywhere or drag pin to your exact gate</span>
+          {resolvingAddress && (
+            <span className="inline-flex items-center gap-1 text-brand-green">
+              <Loader2 className="h-3 w-3 animate-spin" /> Finding...
+            </span>
+          )}
         </div>
-      )}
+      </div>
 
       {/* Compact Pin Saved Summary Card with Clear button */}
       {hasPin && mapsPreviewUrl && (
