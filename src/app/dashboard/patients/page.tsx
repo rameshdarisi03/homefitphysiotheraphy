@@ -1453,7 +1453,7 @@ export default function PatientsPage() {
                 </div>
 
                 {/* Email Address */}
-                <div>
+                <div className="col-span-2 sm:col-span-1">
                   <label className="block text-[10px] font-extrabold uppercase text-slate-400 tracking-wider mb-1.5">
                     Email Address
                   </label>
@@ -1469,7 +1469,7 @@ export default function PatientsPage() {
                 </div>
 
                 {/* Phone Number */}
-                <div>
+                <div className="col-span-2 sm:col-span-1 min-w-0">
                   <label className="block text-[10px] font-extrabold uppercase text-slate-400 tracking-wider mb-1.5">
                     Phone Number
                   </label>
@@ -1481,7 +1481,7 @@ export default function PatientsPage() {
                       value={dialCode}
                       onChange={(e) => setDialCode(e.target.value)}
                       placeholder="+91"
-                      className="w-24 rounded-l-2xl border border-r-0 border-slate-200 dark:border-slate-800 bg-slate-55 dark:bg-slate-900 px-3 py-2.5 text-xs font-bold outline-none focus:border-brand-green text-center text-slate-700 dark:text-slate-300"
+                      className="w-20 shrink-0 rounded-l-2xl border border-r-0 border-slate-200 dark:border-slate-800 bg-slate-55 dark:bg-slate-900 px-2 py-2.5 text-xs font-bold outline-none focus:border-brand-green text-center text-slate-700 dark:text-slate-300"
                     />
                     <datalist id="dial-codes">
                       <option value="+91">India (+91)</option>
