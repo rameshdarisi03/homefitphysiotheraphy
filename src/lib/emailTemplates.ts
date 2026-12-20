@@ -27,9 +27,9 @@ function wrapEmail(title: string, contentHtml: string): string {
     table { border-collapse: collapse; }
     img { border: 0; outline: none; text-decoration: none; }
     @media only screen and (max-width: 600px) {
-      .email-container { width: 100% !important; padding: 12px !important; }
-      .content-card { padding: 20px !important; border-radius: 20px !important; }
-      .mobile-button { width: 100% !important; display: block !important; text-align: center !important; }
+      .email-container { width: 100% !important; padding: 12px !important; box-sizing: border-box !important; }
+      .content-card { padding: 20px !important; border-radius: 20px !important; box-sizing: border-box !important; }
+      .mobile-button { width: 100% !important; max-width: 100% !important; display: block !important; text-align: center !important; box-sizing: border-box !important; padding-left: 16px !important; padding-right: 16px !important; }
     }
   </style>
 </head>
