@@ -57,6 +57,7 @@ import {
   Mail,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   RotateCw,
   RotateCcw,
   Search,
@@ -81,6 +82,7 @@ interface UserProfile {
 
 export default function DaySnapshot() {
   const [mounted, setMounted] = useState(false);
+  const [summaryExpanded, setSummaryExpanded] = useState(false);
   const [selectedDate, setSelectedDate] = useState(() => {
     const today = new Date();
     const year = today.getFullYear();
@@ -1210,76 +1212,87 @@ export default function DaySnapshot() {
         </div>
       </div>
 
-      {/* Quick Preview only when appointments exist */}
+      {/* Collapsible Quick Summary (collapsed by default) */}
       {activeDayAppointments.length > 0 && (
-        <div className="md:hidden bg-gradient-to-r from-emerald-500/10 via-brand-sand/40 to-emerald-500/5 dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-900 border border-brand-green/30 dark:border-emerald-800/50 p-3.5 sm:p-4 rounded-2xl space-y-2.5 animate-fade-in shadow-xs">
-          {/* Header row: Count & Badges */}
-          <div className="flex items-center justify-between gap-2 flex-wrap">
+        <div className="md:hidden bg-gradient-to-r from-emerald-500/10 via-brand-sand/40 to-emerald-500/5 dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-900 border border-brand-green/30 dark:border-emerald-800/50 rounded-2xl overflow-hidden animate-fade-in shadow-xs">
+          <button
+            type="button"
+            onClick={() => setSummaryExpanded((prev) => !prev)}
+            aria-expanded={summaryExpanded}
+            className="w-full flex items-center justify-between gap-2.5 p-3 text-left cursor-pointer"
+          >
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-brand-green text-white flex items-center justify-center shadow-xs shrink-0">
-                <CalendarCheck className="w-5 h-5" />
+              <div className="w-8 h-8 rounded-xl bg-brand-green text-white flex items-center justify-center shadow-xs shrink-0">
+                <CalendarCheck className="w-4 h-4" />
               </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
-                    {activeDayAppointments.length} {activeDayAppointments.length === 1 ? "Appointment" : "Appointments"}
-                  </span>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">
-                    • {formattedSelectedDate}
-                  </span>
-                </div>
+              <div className="min-w-0 flex items-center gap-1.5 flex-wrap">
+                <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
+                  {activeDayAppointments.length} {activeDayAppointments.length === 1 ? "Appointment" : "Appointments"}
+                </span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold truncate">
+                  • {formattedSelectedDate}
+                </span>
               </div>
             </div>
+            <ChevronDown
+              className={`w-4 h-4 text-brand-green shrink-0 transition-transform duration-200 ${
+                summaryExpanded ? "rotate-180" : ""
+              }`}
+            />
+          </button>
 
-            {/* Pill summary counters */}
-            <div className="flex items-center gap-1.5 flex-wrap">
-              {approvedDayCount > 0 && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-[10px] font-black text-emerald-800 dark:text-emerald-300">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
-                  {approvedDayCount} Approved
+          {summaryExpanded && (
+            <div className="px-3 pb-3 pt-1 space-y-2.5 border-t border-brand-green/15">
+              {/* Pill summary counters */}
+              <div className="flex items-center gap-1.5 flex-wrap pt-1.5">
+                {approvedDayCount > 0 && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-[10px] font-black text-emerald-800 dark:text-emerald-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
+                    {approvedDayCount} Approved
+                  </span>
+                )}
+                {pendingDayCount > 0 && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/80 text-[10px] font-black text-amber-800 dark:text-amber-300 animate-pulse">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0" />
+                    {pendingDayCount} Pending
+                  </span>
+                )}
+                {practoDayCount > 0 && (
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#263077] text-[10px] font-black text-white border border-[#3b4796] shadow-2xs">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#2cb0da] shrink-0" />
+                    <span>{practoDayCount} Practo</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#2cb0da] shrink-0" />
+                  </span>
+                )}
+              </div>
+
+              {/* Horizontal Quick Patient Chips */}
+              <div className="flex items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar">
+                <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider shrink-0 flex items-center gap-1">
+                  <Users className="w-3.5 h-3.5 text-brand-green" /> Quick Peek:
                 </span>
-              )}
-              {pendingDayCount > 0 && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/80 text-[10px] font-black text-amber-800 dark:text-amber-300 animate-pulse">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0" />
-                  {pendingDayCount} Pending
-                </span>
-              )}
-              {practoDayCount > 0 && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#263077] text-[10px] font-black text-white border border-[#3b4796] shadow-2xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2cb0da] shrink-0" />
-                  <span>{practoDayCount} Practo</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2cb0da] shrink-0" />
-                </span>
-              )}
+                {sortedActiveAppointments.map((app) => {
+                  const isPracto = isPractoAppointment(app);
+                  const cleanName = cleanPatientName(app.patientName);
+                  return (
+                    <button
+                      key={app.id || `${app.slot}-${cleanName}`}
+                      type="button"
+                      onClick={() => openPatientActions(app)}
+                      title={`Tap to view / manage ${cleanName} (${app.slot})`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800/90 hover:bg-emerald-50 dark:hover:bg-slate-700/80 border border-slate-200/90 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 shadow-2xs shrink-0 transition-all hover:scale-102 active:scale-98 cursor-pointer"
+                    >
+                      <Clock className="w-3 h-3 text-brand-green shrink-0" />
+                      <span className="text-brand-green font-black">{app.slot}</span>
+                      <span className="text-slate-300 dark:text-slate-600">•</span>
+                      <span className="truncate max-w-[130px]">{cleanName}</span>
+                      {isPracto && <PractoBadge size="xs" />}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-
-          {/* Horizontal Quick Patient Chips */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 no-scrollbar">
-            <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider shrink-0 flex items-center gap-1">
-              <Users className="w-3.5 h-3.5 text-brand-green" /> Quick Peek:
-            </span>
-            {sortedActiveAppointments.map((app) => {
-              const isPracto = isPractoAppointment(app);
-              const cleanName = cleanPatientName(app.patientName);
-              return (
-                <button
-                  key={app.id || `${app.slot}-${cleanName}`}
-                  type="button"
-                  onClick={() => openPatientActions(app)}
-                  title={`Tap to view / manage ${cleanName} (${app.slot})`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800/90 hover:bg-emerald-50 dark:hover:bg-slate-700/80 border border-slate-200/90 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 shadow-2xs shrink-0 transition-all hover:scale-102 active:scale-98 cursor-pointer"
-                >
-                  <Clock className="w-3 h-3 text-brand-green shrink-0" />
-                  <span className="text-brand-green font-black">{app.slot}</span>
-                  <span className="text-slate-300 dark:text-slate-600">•</span>
-                  <span className="truncate max-w-[130px]">{cleanName}</span>
-                  {isPracto && <PractoBadge size="xs" />}
-                </button>
-              );
-            })}
-          </div>
+          )}
         </div>
       )}
 
