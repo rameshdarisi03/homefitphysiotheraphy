@@ -96,6 +96,9 @@ interface Patient {
   email: string;
   phone: string;
   address?: string;
+  lat?: number;
+  lng?: number;
+  mapsUrl?: string;
   dob?: string;
   age?: string | number;
   gender?: string;
@@ -204,6 +207,7 @@ export default function PatientDetailClient({ id }: { id: string }) {
   const router = useRouter();
 
   const [patient, setPatient] = useState<Patient | null>(null);
+  const [patientInfoExpanded, setPatientInfoExpanded] = useState(false);
   const [consultations, setConsultations] = useState<Consultation[]>([]);
   const [files, setFiles] = useState<MedicalFile[]>([]);
   const [prescriptionsHistory, setPrescriptionsHistory] = useState<PatientPrescription[]>([]);
@@ -2222,49 +2226,53 @@ Warm regards,
           </div>
         </div>
 
-        <div className="flex items-center gap-3 flex-wrap self-start md:self-center">
-          <button
-            onClick={() => setIsPrescriberOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-green hover:bg-brand-green-hover text-white px-4 py-2.5 text-xs font-black uppercase tracking-wider transition-all shadow-md cursor-pointer"
-          >
-            <Dumbbell className="h-4.5 w-4.5" />
-            Prescribe Exercises
-          </button>
-
-          {patient.googleDriveFolderId ? (
-            <a
-              href={`https://drive.google.com/drive/folders/${patient.googleDriveFolderId}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 px-4 py-2.5 text-xs font-black text-slate-600 dark:text-slate-300 hover:text-brand-green hover:border-brand-green/30 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all shadow-sm"
-            >
-              <Folder className="h-4.5 w-4.5 text-brand-green" />
-              View Drive Folder
-            </a>
-          ) : (
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto">
+          <div className="flex justify-center sm:justify-start w-full sm:w-auto">
             <button
-              onClick={handleCreateDriveFolder}
-              disabled={creatingDriveFolder}
-              className="inline-flex items-center gap-2 rounded-xl border border-teal-300 dark:border-teal-700 bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/40 dark:hover:bg-teal-900/60 text-teal-800 dark:text-teal-200 px-4 py-2.5 text-xs font-black transition-all shadow-xs cursor-pointer disabled:opacity-50"
-              title="Create and link Google Drive folder for this patient"
+              onClick={() => setIsPrescriberOpen(true)}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-brand-green hover:bg-brand-green-hover text-white px-5 py-2.5 text-xs font-black uppercase tracking-wider transition-all shadow-md cursor-pointer"
             >
-              {creatingDriveFolder ? (
-                <Loader2 className="h-4 w-4 animate-spin text-teal-600 dark:text-teal-400" />
-              ) : (
-                <Folder className="h-4 w-4 text-teal-600 dark:text-teal-400" />
-              )}
-              <span>{creatingDriveFolder ? "Creating Folder..." : "Create & Link Drive Folder"}</span>
+              <Dumbbell className="h-4 w-4 shrink-0" />
+              Prescribe Exercises
             </button>
-          )}
+          </div>
 
-          <button
-            onClick={() => setIsDeleteModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 dark:border-rose-800/80 bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300 px-3.5 py-2.5 text-xs font-black uppercase tracking-wider transition-all shadow-xs cursor-pointer"
-            title="Manage & Delete Patient Data"
-          >
-            <Trash2 className="h-4 w-4" />
-            Delete / Clean
-          </button>
+          <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 w-full sm:w-auto">
+            {patient.googleDriveFolderId ? (
+              <a
+                href={`https://drive.google.com/drive/folders/${patient.googleDriveFolderId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-black text-slate-600 dark:text-slate-300 hover:text-brand-green hover:border-brand-green/30 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all shadow-sm whitespace-nowrap"
+              >
+                <Folder className="h-4 w-4 text-brand-green shrink-0" />
+                <span className="truncate">View Drive</span>
+              </a>
+            ) : (
+              <button
+                onClick={handleCreateDriveFolder}
+                disabled={creatingDriveFolder}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-brand-green/25 bg-brand-green/8 hover:bg-brand-green/12 text-brand-green px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-black transition-all shadow-xs cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                title="Create and link Google Drive folder for this patient"
+              >
+                {creatingDriveFolder ? (
+                  <Loader2 className="h-4 w-4 animate-spin shrink-0" />
+                ) : (
+                  <Folder className="h-4 w-4 shrink-0" />
+                )}
+                <span className="truncate">{creatingDriveFolder ? "Creating..." : "Link Drive"}</span>
+              </button>
+            )}
+
+            <button
+              onClick={() => setIsDeleteModalOpen(true)}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-rose-200 dark:border-rose-800/80 bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300 px-3 sm:px-3.5 py-2.5 text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all shadow-xs cursor-pointer whitespace-nowrap"
+              title="Manage & Delete Patient Data"
+            >
+              <Trash2 className="h-4 w-4 shrink-0" />
+              <span className="truncate">Delete / Clean</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -2274,13 +2282,26 @@ Warm regards,
         {/* Left Column: Basic Patient Clinical Info (Span 4) */}
         <div className="lg:col-span-4 space-y-6">
           
-          {/* Card 1: Patient Information */}
-          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-5">
-            <h2 className="text-xs font-black uppercase text-slate-400 tracking-wider">
-              Patient Information
-            </h2>
+          {/* Card 1: Collapsible Patient Information (collapsed by default) */}
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setPatientInfoExpanded((prev) => !prev)}
+              aria-expanded={patientInfoExpanded}
+              className="w-full flex items-center justify-between gap-2 px-5 py-4 text-left cursor-pointer hover:bg-slate-50/60 transition-colors"
+            >
+              <h2 className="text-xs font-black uppercase text-brand-green tracking-wider">
+                Patient Information
+              </h2>
+              <ChevronDown
+                className={`h-4 w-4 text-brand-green shrink-0 transition-transform duration-200 ${
+                  patientInfoExpanded ? "rotate-180" : ""
+                }`}
+              />
+            </button>
             
-            <div className="space-y-4">
+            {patientInfoExpanded && (
+            <div className="px-6 pb-6 pt-2 space-y-4 border-t border-slate-100 dark:border-slate-800">
               {(() => {
                 const currentJoinedDateRaw = resolveJoinedDate(patient, consultations);
                 return (
@@ -2659,6 +2680,7 @@ Warm regards,
                 )}
               </div>
             </div>
+            )}
           </div>
 
           {/* Card: Family Circle & Linked Profiles (Always Available to Staff) */}
@@ -2760,28 +2782,6 @@ Warm regards,
                   </button>
                 </div>
               )}
-            </div>
-          </div>
-
-          {/* Card 2: Care Metrics (Brand Green Mockup layout) */}
-          <div className="bg-brand-green text-white rounded-3xl p-6 shadow-md border border-brand-green/10 space-y-4">
-            <div className="flex items-center gap-2 text-white font-extrabold text-xs select-none">
-              <Activity className="h-4.5 w-4.5 text-white/80 animate-pulse" />
-              <span>Care Metrics</span>
-            </div>
-            
-            <div className="grid grid-cols-2 gap-3.5">
-              <div className="bg-white/10 dark:bg-slate-950/40 border border-white/10 rounded-2xl p-4 text-center">
-                <p className="text-[9px] font-black uppercase text-white/60 tracking-wider">Total Visits</p>
-                <p className="text-3xl font-black text-white mt-1.5">{consultations.length}</p>
-                <p className="text-[8.5px] font-bold text-white/50 mt-1 uppercase tracking-wide">All-time logs</p>
-              </div>
-              
-              <div className="bg-white/10 dark:bg-slate-950/40 border border-white/10 rounded-2xl p-4 text-center">
-                <p className="text-[9px] font-black uppercase text-white/60 tracking-wider">Reliability</p>
-                <p className="text-3xl font-black text-emerald-400 mt-1.5">{patient.attendanceRate || 92}%</p>
-                <p className="text-[8.5px] font-bold text-white/50 mt-1 uppercase tracking-wide">Appt. Kept</p>
-              </div>
             </div>
           </div>
 
