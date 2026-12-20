@@ -915,32 +915,40 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-white/70 to-white/35 sm:bg-gradient-to-r sm:from-white/98 sm:via-white/85 sm:to-white/10 dark:from-slate-950/94 dark:via-slate-950/75 dark:to-slate-950/30" />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="max-w-2xl space-y-6 sm:space-y-8 text-center sm:text-left">
+          <div className="max-w-2xl space-y-4 sm:space-y-6 text-center sm:text-left">
             
-            {/* Official HomeFit Brand Identity Lockup (Smartphone & Desktop Optimized) */}
-            <div className="flex flex-col sm:flex-row items-center sm:items-center justify-center sm:justify-start gap-3 sm:gap-5 animate-fade-in-up">
+            {/* Inline Brand Identity Lockup (Logo + Name on Same Line on Mobile & Desktop) */}
+            <div className="flex flex-row items-center justify-center sm:justify-start gap-2.5 sm:gap-4 animate-fade-in-up">
               <img
                 src="/images/homefit_logo.png"
                 alt="HomeFit Physiotherapy Official Logo"
-                className="h-14 w-14 sm:h-18 sm:w-18 lg:h-22 lg:w-22 object-contain shrink-0 drop-shadow-md hover:scale-105 transition-transform duration-300"
+                className="h-11 w-auto sm:h-16 lg:h-20 object-contain shrink-0 drop-shadow-md"
               />
-              <div className="min-w-0 space-y-1.5">
-                <h1
-                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-                  className="text-[18px] sm:text-3xl lg:text-[40px] xl:text-[46px] font-bold tracking-tight leading-none whitespace-nowrap drop-shadow-2xs"
-                >
-                  <span className="text-brand-green dark:text-white">HOME</span>
-                  <span className="text-homefit-green">FIT</span>{" "}
-                  <span className="text-brand-green dark:text-white">PHYSIOTHERAPY</span>
-                </h1>
-                <p className="text-sm sm:text-lg lg:text-xl font-semibold text-slate-700 dark:text-slate-200 tracking-tight">
-                  Expert Physiotherapy. Comfort of Home.
-                </p>
-              </div>
+              <h1
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                className="text-[17px] sm:text-3xl lg:text-[38px] xl:text-[44px] font-bold tracking-tight leading-none whitespace-nowrap drop-shadow-2xs"
+              >
+                <span className="text-brand-green">HOME</span>
+                <span className="text-homefit-green">FIT</span>{" "}
+                <span className="text-brand-green">PHYSIOTHERAPY</span>
+              </h1>
             </div>
 
-            {/* Action Buttons: Row 1 = Book Appointment, Row 2 = Our Services + Our Locations side by side */}
-            <div className="flex flex-col gap-3 pt-2 sm:pt-4 animate-fade-in-up w-full max-w-lg mx-auto sm:mx-0" style={{ animationDelay: '500ms' }}>
+            {/* Tagline */}
+            <p className="text-sm sm:text-lg lg:text-xl font-bold text-homefit-green tracking-tight animate-fade-in-up" style={{ animationDelay: '150ms' }}>
+              Expert Physiotherapy. Comfort of Home.
+            </p>
+
+            {/* About Us Intro Description inside clean frosted strip */}
+            <p
+              className="text-[13px] sm:text-base text-slate-700 leading-relaxed font-medium bg-white/75 backdrop-blur-xs border border-white/70 rounded-2xl px-4 py-3 shadow-2xs max-w-xl mx-auto sm:mx-0 animate-fade-in-up"
+              style={{ animationDelay: '280ms' }}
+            >
+              At <span className="font-bold text-brand-green">Home</span><span className="font-bold text-homefit-green">Fit</span> <span className="font-bold text-brand-green">Physiotherapy</span>, we eliminate the stress of clinic commutes and waiting rooms. Our physiotherapists bring hospital-grade portable equipment and focused 1-on-1 care straight to your doorstep.
+            </p>
+
+            {/* Action Buttons: Row 1 = Book Home Visit, Row 2 = Our Services + Our Locations side by side */}
+            <div className="flex flex-col gap-2.5 sm:gap-3 pt-1 sm:pt-2 animate-fade-in-up w-full max-w-lg mx-auto sm:mx-0" style={{ animationDelay: '420ms' }}>
               {clinicConfig.enablePublicBooking !== false ? (
                 <Link
                   href="/book"
@@ -983,7 +991,7 @@ export default function Home() {
                       window.history.pushState(null, "", "#locations");
                     }
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-brand-green/85 bg-white/90 hover:bg-brand-green hover:text-white text-brand-green px-4 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold shadow-sm hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer whitespace-nowrap backdrop-blur-md dark:bg-slate-900/90 dark:text-white dark:border-slate-700 dark:hover:bg-brand-green"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-brand-green/85 bg-white/90 hover:bg-brand-green hover:text-white text-brand-green px-4 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold shadow-sm hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer whitespace-nowrap backdrop-blur-md"
                 >
                   <MapPin className="h-4 w-4 shrink-0" />
                   <span>Our Locations</span>
@@ -991,57 +999,37 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Verified Google Reviews Gateway Button */}
-            <div className="flex justify-center sm:justify-start pt-1 animate-fade-in-up w-full max-w-lg mx-auto sm:mx-0" style={{ animationDelay: '650ms' }}>
+            {/* Sleek 1-Line Verified Google Reviews Pill */}
+            <div className="flex justify-center sm:justify-start pt-0.5 animate-fade-in-up w-full max-w-lg mx-auto sm:mx-0" style={{ animationDelay: '550ms' }}>
               <a
                 href="#testimonials"
-                className="inline-flex items-center gap-3 px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 hover:border-brand-green shadow-2xs hover:shadow-md hover:scale-[1.02] active:scale-95 transition-all group text-left"
+                className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/80 hover:border-brand-green shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-95 transition-all group"
                 title="View Verified Google Reviews"
               >
-                {/* Google 4-Color G Emblem */}
-                <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 flex items-center justify-center shrink-0 shadow-2xs">
-                  <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 sm:h-5 sm:w-5">
-                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
-                    <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-                  </svg>
+                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+                </svg>
+                <div className="flex items-center gap-0.5 text-amber-400">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                  ))}
                 </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1">
-                    <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-white leading-none">5.0</span>
-                    <Star className="h-3 w-3 sm:h-3.5 sm:w-3.5 fill-amber-400 text-amber-400 shrink-0" />
-                  </div>
-                  <p className="text-[10px] sm:text-xs font-bold text-slate-600 dark:text-slate-300 truncate mt-0.5 group-hover:text-brand-green transition-colors">
-                    Google Reviews
-                  </p>
-                </div>
+                <span className="text-xs font-bold text-slate-800 whitespace-nowrap group-hover:text-brand-green transition-colors">
+                  5.0 • Google Reviews
+                </span>
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* About Us Intro Band (Immediately below full-screen Hero) */}
-      <section id="about" className="relative bg-white border-b border-slate-200/70 py-14 sm:py-20 scroll-mt-16 sm:scroll-mt-20 overflow-hidden">
+      {/* Core Pillars Strip (Immediately below Hero, no duplicate description) */}
+      <section id="about" className="relative bg-white border-b border-slate-200/70 py-10 sm:py-12 scroll-mt-16 sm:scroll-mt-20 overflow-hidden">
         <div className="h-1 w-full bg-gradient-to-r from-brand-green to-homefit-green absolute top-0 inset-x-0" />
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="max-w-3xl mx-auto text-center space-y-4 reveal-on-scroll">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-homefit-green bg-homefit-green/10 px-3 py-1 rounded-full">
-              About Us
-            </span>
-            <h2
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-brand-green"
-            >
-              Care Built Around Your Home
-            </h2>
-            <p className="text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed">
-              At <span className="font-bold text-brand-green">Home</span><span className="font-bold text-homefit-green">Fit</span> <span className="font-bold text-brand-green">Physiotherapy</span>, we eliminate the stress of clinic commutes and waiting rooms. Our physiotherapists bring hospital-grade portable equipment and focused 1-on-1 care straight to your doorstep.
-            </p>
-          </div>
-
-          {/* 3 Core Pillars */}
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-5xl mx-auto reveal-stagger">
             <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-brand-bg/60 p-4 sm:p-5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green">
