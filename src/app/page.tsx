@@ -935,16 +935,17 @@ export default function Home() {
             </div>
 
             {/* Tagline */}
-            <p className="text-sm sm:text-lg lg:text-xl font-bold text-homefit-green tracking-tight animate-fade-in-up" style={{ animationDelay: '150ms' }}>
-              Expert Physiotherapy. Comfort of Home.
+            <p className="text-sm sm:text-lg lg:text-xl font-bold tracking-tight animate-fade-in-up" style={{ animationDelay: '150ms' }}>
+              <span className="text-slate-800">Expert Physiotherapy.</span>{" "}
+              <span className="text-[#4f8a0f]">Comfort of Home.</span>
             </p>
 
-            {/* About Us Intro Description inside clean frosted strip */}
+            {/* About Us Intro Description directly over hero scrim (no box) */}
             <p
-              className="text-[13px] sm:text-base text-slate-700 leading-relaxed font-medium bg-white/75 backdrop-blur-xs border border-white/70 rounded-2xl px-4 py-3 shadow-2xs max-w-xl mx-auto sm:mx-0 animate-fade-in-up"
+              className="text-[13.5px] sm:text-base text-slate-800 leading-relaxed font-medium max-w-xl mx-auto sm:mx-0 animate-fade-in-up"
               style={{ animationDelay: '280ms' }}
             >
-              At <span className="font-bold text-brand-green">Home</span><span className="font-bold text-homefit-green">Fit</span> <span className="font-bold text-brand-green">Physiotherapy</span>, we eliminate the stress of clinic commutes and waiting rooms. Our physiotherapists bring hospital-grade portable equipment and focused 1-on-1 care straight to your doorstep.
+              At <span className="font-bold text-brand-green">Home</span><span className="font-bold text-[#4f8a0f]">Fit</span> <span className="font-bold text-brand-green">Physiotherapy</span>, we eliminate the stress of clinic commutes and waiting rooms. Our physiotherapists bring hospital-grade portable equipment and focused 1-on-1 care straight to your doorstep.
             </p>
 
             {/* Action Buttons: Row 1 = Book Home Visit, Row 2 = Our Services + Our Locations side by side */}
