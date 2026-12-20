@@ -2239,20 +2239,15 @@ Warm regards,
 
           <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 w-full sm:w-auto">
             {patient.googleDriveFolderId ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab("files");
-                  setTimeout(() => {
-                    document.getElementById("patient-records-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                  }, 50);
-                }}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-black text-slate-600 dark:text-slate-300 hover:text-brand-green hover:border-brand-green/30 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all shadow-sm whitespace-nowrap cursor-pointer"
-                title="View patient files directly inside HomeFit Portal"
+              <a
+                href={`https://drive.google.com/drive/folders/${patient.googleDriveFolderId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-black text-slate-600 dark:text-slate-300 hover:text-brand-green hover:border-brand-green/30 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all shadow-sm whitespace-nowrap"
               >
                 <Folder className="h-4 w-4 text-brand-green shrink-0" />
-                <span className="truncate">View Files ({files.length})</span>
-              </button>
+                <span className="truncate">View Drive</span>
+              </a>
             ) : (
               <button
                 onClick={handleCreateDriveFolder}
