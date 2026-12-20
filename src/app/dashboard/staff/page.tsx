@@ -598,7 +598,6 @@ export default function DashboardStaff() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-brand-charcoal dark:text-white">Staff Management</h1>
-          <p className="text-xs text-slate-500 mt-1 font-semibold">Register additional therapist/admin roles or receptionist login profiles.</p>
         </div>
 
         <button

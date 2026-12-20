@@ -315,7 +315,9 @@ export default function DaySnapshot() {
     });
   };
 
-  // Click slot handler with Shift-Key support
+  // Click slot handler:
+  // - Desktop (>= 1024px): plain click selects single slot, Shift+click selects range, Ctrl/Cmd+click toggles
+  // - Mobile/Tablet (< 1024px): tap-to-toggle multi-select as before
   const handleSlotClick = (e: React.MouseEvent, slot: string) => {
     if (e.button === 2) return; // ignore right clicks
 
@@ -325,34 +327,52 @@ export default function DaySnapshot() {
       return;
     }
 
+    const isDesktop =
+      typeof window !== "undefined" &&
+      window.matchMedia("(min-width: 1024px)").matches;
+
     if (e.shiftKey && lastClickedSlot) {
       const startIdx = allSlots.indexOf(lastClickedSlot);
       const endIdx = allSlots.indexOf(slot);
       if (startIdx !== -1 && endIdx !== -1) {
         const minIdx = Math.min(startIdx, endIdx);
         const maxIdx = Math.max(startIdx, endIdx);
-        
+
         // Filter out past free slots from range selection
         const range = allSlots.slice(minIdx, maxIdx + 1).filter((s) => {
           const sState = getSlotState(s);
           return !(sState.type === "free" && checkSlotInPast(s));
         });
-        
+
         setSelectedSlots((prev) => {
           const combined = new Set([...prev, ...range]);
           return Array.from(combined);
         });
       }
-    } else {
-      setSelectedSlots((prev) => {
-        if (prev.includes(slot)) {
-          return prev.filter((s) => s !== slot);
-        } else {
-          return [...prev, slot];
-        }
-      });
-      setLastClickedSlot(slot);
+      return;
     }
+
+    if (isDesktop) {
+      if (e.ctrlKey || e.metaKey) {
+        // Ctrl/Cmd + click toggles individual slot (add or deselect)
+        setSelectedSlots((prev) =>
+          prev.includes(slot) ? prev.filter((s) => s !== slot) : [...prev, slot]
+        );
+      } else {
+        // Plain click selects only this slot (or clears if already the sole selected slot)
+        setSelectedSlots((prev) =>
+          prev.length === 1 && prev[0] === slot ? [] : [slot]
+        );
+      }
+      setLastClickedSlot(slot);
+      return;
+    }
+
+    // Mobile & Tablet: keep tap-to-toggle multi-select behavior
+    setSelectedSlots((prev) =>
+      prev.includes(slot) ? prev.filter((s) => s !== slot) : [...prev, slot]
+    );
+    setLastClickedSlot(slot);
   };
 
   // Custom Context Menu trigger
@@ -2087,12 +2107,36 @@ export default function DaySnapshot() {
                 <label className="block text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1.5">
                   Blocking Reason
                 </label>
+                <div className="flex flex-wrap gap-1.5 mb-2.5">
+                  {[
+                    "Unavailable",
+                    "Personal Leave",
+                    "Out of Town",
+                    "Holiday",
+                    "Emergency",
+                    "Lunch / Break",
+                    "Booked Outside",
+                  ].map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setBlockReason(preset)}
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
+                        blockReason === preset
+                          ? "bg-[#4f8a0f] border-[#4f8a0f] text-white shadow-2xs"
+                          : "bg-slate-50 border-slate-200 text-slate-600 hover:border-brand-green hover:text-brand-green"
+                      }`}
+                    >
+                      {preset}
+                    </button>
+                  ))}
+                </div>
                 <input
                   type="text"
                   required
                   value={blockReason}
                   onChange={(e) => setBlockReason(e.target.value)}
-                  placeholder="e.g. Doctor personal leave, Lunch hour block"
+                  placeholder="Or type a custom reason..."
                   className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 px-4 py-2.5 text-xs outline-none focus:border-brand-green text-slate-900 dark:text-white font-bold"
                 />
               </div>

@@ -854,7 +854,6 @@ export default function DashboardAppointments() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-brand-charcoal dark:text-white">Appointments Queue</h1>
-          <p className="text-xs text-slate-500 mt-1 font-semibold">Review pending requests, check availability slots, and manually book call-ins.</p>
         </div>
         
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">

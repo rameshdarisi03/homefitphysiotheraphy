@@ -246,9 +246,6 @@ export default function ExerciseLibraryAdminPage() {
           <h1 className="text-3xl font-black text-slate-900 dark:text-white mt-1">
             Exercise Video Library
           </h1>
-          <p className="text-xs font-semibold text-slate-500 mt-1">
-            Manage the global repository of physiotherapy video demonstrations for home prescription.
-          </p>
         </div>
 
         {/* Top Right + Add Exercise Button */}

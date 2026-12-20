@@ -642,9 +642,7 @@ export default function DashboardAnalytics() {
           <h1 className={`text-3xl font-black text-[#182625] dark:text-white tracking-tight ${spaceGrotesk.className}`}>
             Analytics Hub
           </h1>
-          <p className="text-xs text-[#4B5E59] dark:text-slate-400 font-medium">
-            Real-time summaries of clinic traffic, revenue, patient mix and care quality.
-          </p>
+
           
           {/* Decorative Gait Rule */}
           <div className="gait-rule">

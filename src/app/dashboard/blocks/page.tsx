@@ -120,7 +120,6 @@ export default function DashboardBlocks() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-brand-charcoal dark:text-white">Schedule Closures</h1>
-          <p className="text-xs text-slate-500 mt-1 font-semibold">Block entire dates or specific shifts so patients cannot request online appointments.</p>
         </div>
         
         <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
@@ -318,12 +317,36 @@ export default function DashboardBlocks() {
                   <label className="block text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1.5">
                     Reason for closure / block
                   </label>
+                  <div className="flex flex-wrap gap-1.5 mb-2.5">
+                    {[
+                      "Unavailable",
+                      "Personal Leave",
+                      "Out of Town",
+                      "Holiday",
+                      "Emergency",
+                      "Lunch / Break",
+                      "Booked Outside",
+                    ].map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => setFormData((prev) => ({ ...prev, reason: preset }))}
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
+                          formData.reason === preset
+                            ? "bg-[#4f8a0f] border-[#4f8a0f] text-white shadow-2xs"
+                            : "bg-slate-50 border-slate-200 text-slate-600 hover:border-brand-green hover:text-brand-green"
+                        }`}
+                      >
+                        {preset}
+                      </button>
+                    ))}
+                  </div>
                   <input
                     type="text"
                     name="reason"
                     value={formData.reason}
                     onChange={handleInputChange}
-                    placeholder="e.g. Clinic Maintenance, Doctor Seminar"
+                    placeholder="Or type a custom reason..."
                     className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 px-4 py-2.5 text-xs outline-none focus:border-brand-green text-slate-900 dark:text-white font-semibold"
                   />
                 </div>

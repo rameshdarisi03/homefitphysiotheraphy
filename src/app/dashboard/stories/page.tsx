@@ -237,9 +237,7 @@ export default function DashboardStoriesPage() {
           <h1 className="text-2xl sm:text-3xl font-black font-['Plus_Jakarta_Sans',sans-serif] tracking-tight">
             Recovery Stories Manager
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-            Upload and manage patient clinical videos, configure Portrait (9:16) vs Landscape (16:9) orientation, and toggle homepage carousel features.
-          </p>
+
         </div>
 
         <div className="flex items-center gap-3 relative z-10 shrink-0">

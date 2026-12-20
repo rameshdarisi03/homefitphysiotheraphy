@@ -1478,9 +1478,6 @@ export default function DashboardSettings() {
         {/* Title and Intro */}
         <div className="space-y-1">
           <h1 className="text-xl sm:text-2xl font-black text-brand-charcoal dark:text-white tracking-tight">Configuration Center</h1>
-          <p className="text-xs text-slate-500 leading-relaxed font-normal">
-            Refine your clinic's operational heart. Adjust shift patterns, holiday schedules, and manage your team of world-class therapists.
-          </p>
         </div>
 
         {savedSuccess && (
