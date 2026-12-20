@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Home-Visit Physiotherapy Services | HomeFit Physiotherapy",
     description:
-      "Personalized 1-on-1 home-visit physiotherapy across Whitefield, Varthur, Channasandra, Nagondanahalli, Hope Farm Circle, ITPL, and Hoodi.",
+      "Personalized 1-on-1 home-visit physiotherapy across Varthur, Hoodi, Whitefield, Panathur, Immadihalli, and Balagere.",
     url: "https://homefitphysiotheraphy.vercel.app/services",
   },
 };

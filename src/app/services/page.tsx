@@ -140,7 +140,7 @@ export default function ServicesPage() {
               Ready for a home-visit session?
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-              Available across Whitefield, Varthur, Channasandra, Nagondanahalli, Hope Farm Circle, ITPL &amp; Hoodi.
+              Available across Varthur, Hoodi, Whitefield, Panathur, Immadihalli &amp; Balagere.
             </p>
           </div>
           <Link

@@ -204,38 +204,33 @@ export default function Home() {
 
   const SERVICEABLE_LOCATIONS = [
     {
-      name: "Whitefield",
-      landmarks: "Whitefield Main Rd, Prasanth Extension & nearby gated communities",
-      timing: "Morning & Evening Home Visits",
-    },
-    {
       name: "Varthur",
-      landmarks: "Varthur Kodi, Balagere Rd & surrounding residential layouts",
-      timing: "Morning & Evening Home Visits",
-    },
-    {
-      name: "Channasandra",
-      landmarks: "Channasandra Main Rd, Kadugodi border & nearby apartments",
-      timing: "Morning & Evening Home Visits",
-    },
-    {
-      name: "Nagondanahalli",
-      landmarks: "Nagondanahalli, Immadihalli & nearby residential pockets",
-      timing: "Morning & Evening Home Visits",
-    },
-    {
-      name: "Hope Farm Circle",
-      landmarks: "Hope Farm Signal, Pattandur Agrahara & adjacent enclaves",
-      timing: "Morning & Evening Home Visits",
-    },
-    {
-      name: "ITPL",
-      landmarks: "ITPL Main Rd, tech-park corridor & nearby residential towers",
+      landmarks: "Varthur Kodi, Main Rd & surrounding residential layouts",
       timing: "Morning & Evening Home Visits",
     },
     {
       name: "Hoodi",
       landmarks: "Hoodi Circle, Graphites India Rd & Metro corridor",
+      timing: "Morning & Evening Home Visits",
+    },
+    {
+      name: "Whitefield",
+      landmarks: "Whitefield Main Rd, Prasanth Extension & nearby gated communities",
+      timing: "Morning & Evening Home Visits",
+    },
+    {
+      name: "Panathur",
+      landmarks: "Panathur Main Rd, ORR border & surrounding apartment enclaves",
+      timing: "Morning & Evening Home Visits",
+    },
+    {
+      name: "Immadihalli",
+      landmarks: "Immadihalli Main Rd & nearby residential neighborhoods",
+      timing: "Morning & Evening Home Visits",
+    },
+    {
+      name: "Balagere",
+      landmarks: "Balagere Rd, Panathur–Varthur link & gated societies",
       timing: "Morning & Evening Home Visits",
     },
   ];
@@ -1972,7 +1967,7 @@ export default function Home() {
                     key={loc.name}
                     type="button"
                     onClick={() => setSelectedLocation(loc.name)}
-                    className={`last:col-span-2 flex min-h-[56px] sm:min-h-[60px] items-center justify-between gap-2 sm:gap-3 rounded-2xl border px-3 py-2.5 sm:px-4 sm:py-3.5 text-left transition-all cursor-pointer ${
+                    className={`flex min-h-[56px] sm:min-h-[60px] items-center justify-between gap-2 sm:gap-3 rounded-2xl border px-3 py-2.5 sm:px-4 sm:py-3.5 text-left transition-all cursor-pointer ${
                       isSelected
                         ? "border-brand-green bg-brand-green text-white shadow-md dark:border-homefit-green dark:bg-brand-green"
                         : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-homefit-green/60 hover:bg-slate-50 dark:hover:bg-slate-800/70"

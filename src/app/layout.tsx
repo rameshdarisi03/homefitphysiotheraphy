@@ -48,9 +48,9 @@ export const metadata: Metadata = {
     "home physiotherapy Bengaluru",
     "HomeFit Physiotherapy",
     "physiotherapist at home Hope Farm Circle",
-    "physiotherapy Varthur Channasandra",
-    "post surgical rehab home visit ITPL",
-    "back pain physiotherapy Hoodi",
+    "physiotherapy Varthur Panathur",
+    "post surgical rehab home visit Immadihalli",
+    "back pain physiotherapy Hoodi Balagere",
     "dry needling cupping home visit Bengaluru",
     "Dr. Sourav physiotherapist",
     "Dr. Anand physiotherapist",
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     url: "https://homefitphysiotheraphy.vercel.app",
     title: "HomeFit Physiotherapy | Expert Physiotherapy. Comfort of Home.",
     description:
-      "Personalized 1-on-1 home-visit physiotherapy, pain relief, and post-surgical rehabilitation across Whitefield, Varthur, Channasandra, ITPL, and East Bengaluru.",
+      "Personalized 1-on-1 home-visit physiotherapy, pain relief, and post-surgical rehabilitation across Varthur, Hoodi, Whitefield, Panathur, Immadihalli, and Balagere.",
     siteName: "HomeFit Physiotherapy",
     images: [
       {
@@ -132,13 +132,12 @@ const clinicStructuredData = {
         longitude: 77.7523,
       },
       areaServed: [
-        "Whitefield",
         "Varthur",
-        "Channasandra",
-        "Nagondanahalli",
-        "Hope Farm Circle",
-        "ITPL",
         "Hoodi",
+        "Whitefield",
+        "Panathur",
+        "Immadihalli",
+        "Balagere",
         "Bengaluru",
       ],
       medicalSpecialty: [
@@ -234,7 +233,7 @@ const clinicStructuredData = {
         {
           "@type": "SiteNavigationElement",
           name: "Serviceable Locations",
-          description: "Home-visit coverage across Whitefield, Varthur, Channasandra, ITPL, and Hoodi",
+          description: "Home-visit coverage across Varthur, Hoodi, Whitefield, Panathur, Immadihalli, and Balagere",
           url: "https://homefitphysiotheraphy.vercel.app/locate-us"
         }
       ]
