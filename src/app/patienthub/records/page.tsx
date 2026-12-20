@@ -93,7 +93,7 @@ export default function RecordsPage() {
         patientName: patient?.name || "Patient",
         pid: patient?.id || "PID-1001",
         dateStr: rxItem.displayDate || rxItem.date || "23-08-2026",
-        therapistName: rxItem.therapistName || patient?.therapistName || "Dr. Kinnera",
+        therapistName: rxItem.therapistName || patient?.therapistName || "Dr. Sourav (PT)",
         durationDays: rxItem.durationDays || 14,
         generalNotes: rxItem.generalNotes,
         consultationSummary: rxItem.consultationSummary,
@@ -144,7 +144,7 @@ export default function RecordsPage() {
   if (loading) {
     return (
       <div className="flex h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-[#062e36] dark:text-[#f9ab55]" />
+        <Loader2 className="h-8 w-8 animate-spin text-[#1a4b84] dark:text-[#61a615]" />
       </div>
     );
   }
@@ -175,11 +175,11 @@ export default function RecordsPage() {
       id: consult.id || `consult-${idx}`,
       type: "consultation",
       title: "Clinical Consultation & Case Sheet",
-      subtitle: `${consult.therapistName || patient?.therapistName || "Dr. Kinnera"} • ${consult.date || "Consultation Recorded"}${hasActiveExercises ? ` • Includes Prescribed Routine` : ""}`,
+      subtitle: `${consult.therapistName || patient?.therapistName || "Dr. Sourav (PT)"} • ${consult.date || "Consultation Recorded"}${hasActiveExercises ? ` • Includes Prescribed Routine` : ""}`,
       date: consult.date || "23-08-2026",
       rawDate: consult.date || new Date(),
       displayDate: consult.date || "23-08-2026",
-      therapistName: consult.therapistName || patient?.therapistName || "Dr. Kinnera",
+      therapistName: consult.therapistName || patient?.therapistName || "Dr. Sourav (PT)",
       durationDays: activePrescription?.durationDays || 14,
       generalNotes: hasActiveExercises ? activePrescription?.generalNotes : undefined,
       consultationSummary: consult.summary || (consult as any).soapNote || (consult as any).subjectiveComplaints,
@@ -214,20 +214,20 @@ export default function RecordsPage() {
       
       {/* 1. Page Header */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#062e36] dark:text-white font-['Plus_Jakarta_Sans',sans-serif]">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1a4b84] dark:text-white font-['Montserrat',sans-serif]">
           My Records
         </h1>
       </div>
 
       {/* 2. Segmented Pill Tabs (Invoices | Consultations) */}
-      <div className="flex bg-[#f1f5f5] dark:bg-[#121a1d] p-1.5 rounded-2xl border border-[#21444D]/10 dark:border-slate-800 shadow-xs">
+      <div className="flex bg-[#f1f5f5] dark:bg-[#121a1d] p-1.5 rounded-2xl border border-[#153c6b]/10 dark:border-slate-800 shadow-xs">
         <button
           type="button"
           onClick={() => setActiveTab("invoices")}
           className={`flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all text-center cursor-pointer ${
             activeTab === "invoices"
-              ? "bg-[#062e36] text-white shadow-sm font-black"
-              : "text-[#41484A] dark:text-slate-300 hover:text-[#062e36] dark:hover:text-white font-semibold"
+              ? "bg-[#1a4b84] text-white shadow-sm font-black"
+              : "text-[#41484A] dark:text-slate-300 hover:text-[#1a4b84] dark:hover:text-white font-semibold"
           }`}
         >
           Invoices
@@ -238,8 +238,8 @@ export default function RecordsPage() {
           onClick={() => setActiveTab("consultations")}
           className={`flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all text-center cursor-pointer ${
             activeTab === "consultations"
-              ? "bg-[#062e36] text-white shadow-sm font-black"
-              : "text-[#41484A] dark:text-slate-300 hover:text-[#062e36] dark:hover:text-white font-semibold"
+              ? "bg-[#1a4b84] text-white shadow-sm font-black"
+              : "text-[#41484A] dark:text-slate-300 hover:text-[#1a4b84] dark:hover:text-white font-semibold"
           }`}
         >
           Consultations
@@ -252,7 +252,7 @@ export default function RecordsPage() {
           {allConsultationItems.length === 0 ? (
             <div className="bg-white dark:bg-[#121a1d] border border-slate-200 dark:border-slate-800 rounded-3xl p-10 text-center space-y-3 shadow-xs">
               <FileText className="h-10 w-10 text-slate-300 mx-auto" />
-              <h3 className="text-sm font-bold text-[#062e36] dark:text-white">No Consultations Recorded Yet</h3>
+              <h3 className="text-sm font-bold text-[#1a4b84] dark:text-white">No Consultations Recorded Yet</h3>
               <p className="text-xs text-slate-500 max-w-sm mx-auto">
                 Your clinical consultation notes, doctor case sheets, and treatment records will appear here with instant PDF download.
               </p>
@@ -265,11 +265,11 @@ export default function RecordsPage() {
               return (
                 <div
                   key={item.id}
-                  className="bg-white dark:bg-[#121a1d] border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-4.5 shadow-xs flex items-center justify-between gap-3.5 hover:border-[#f9ab55]/60 transition-all group"
+                  className="bg-white dark:bg-[#121a1d] border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-4.5 shadow-xs flex items-center justify-between gap-3.5 hover:border-[#61a615]/60 transition-all group"
                 >
                   <div className="flex items-center gap-3.5 overflow-hidden">
                     {/* Left Circular Icon Badge */}
-                    <div className="h-12 w-12 rounded-full bg-[#fdeedc] dark:bg-amber-950/40 text-[#8a5100] dark:text-[#f9ab55] flex items-center justify-center shrink-0">
+                    <div className="h-12 w-12 rounded-full bg-[#fdeedc] dark:bg-amber-950/40 text-[#8a5100] dark:text-[#61a615] flex items-center justify-center shrink-0">
                       {isConsultation ? (
                         <FileText className="h-5 w-5 stroke-[2.2]" />
                       ) : (
@@ -279,7 +279,7 @@ export default function RecordsPage() {
 
                     {/* Middle Info */}
                     <div className="overflow-hidden space-y-0.5">
-                      <h3 className="text-xs sm:text-sm font-bold text-[#062e36] dark:text-white truncate">
+                      <h3 className="text-xs sm:text-sm font-bold text-[#1a4b84] dark:text-white truncate">
                         {item.title}
                       </h3>
                       <p className="text-[11px] text-slate-400 font-medium truncate">
@@ -295,7 +295,7 @@ export default function RecordsPage() {
                         href={item.raw.downloadLink || item.raw.webViewLink || (item.raw.googleDriveFileId ? `https://drive.google.com/file/d/${item.raw.googleDriveFileId}/view` : "#")}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-[#f9ab55] hover:bg-[#e09840] text-[#062e36] flex items-center justify-center shadow-xs transition-transform active:scale-95 cursor-pointer"
+                        className="h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] text-white flex items-center justify-center shadow-xs transition-transform active:scale-95 cursor-pointer"
                         title="Download Document PDF"
                       >
                         <Download className="h-4.5 w-4.5 stroke-[2.5]" />
@@ -304,7 +304,7 @@ export default function RecordsPage() {
                       <button
                         type="button"
                         onClick={() => handleDownloadUnifiedPrescription(item)}
-                        className="h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-[#f9ab55] hover:bg-[#e09840] text-[#062e36] flex items-center justify-center shadow-xs transition-transform active:scale-95 cursor-pointer"
+                        className="h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] text-white flex items-center justify-center shadow-xs transition-transform active:scale-95 cursor-pointer"
                         title="Download Consultation PDF"
                       >
                         <Download className="h-4.5 w-4.5 stroke-[2.5]" />
@@ -324,7 +324,7 @@ export default function RecordsPage() {
           {invoices.length === 0 ? (
             <div className="bg-white dark:bg-[#121a1d] border border-slate-200 dark:border-slate-800 rounded-3xl p-10 text-center space-y-3 shadow-xs">
               <Receipt className="h-10 w-10 text-slate-300 mx-auto" />
-              <h3 className="text-sm font-bold text-[#062e36] dark:text-white">No Invoices on Record</h3>
+              <h3 className="text-sm font-bold text-[#1a4b84] dark:text-white">No Invoices on Record</h3>
               <p className="text-xs text-slate-500 max-w-sm mx-auto">
                 When treatment invoices are generated by the clinic, you can download your official PDF tax receipts here.
               </p>
@@ -333,20 +333,20 @@ export default function RecordsPage() {
             invoices.map((inv) => (
               <div
                 key={inv.id}
-                className="bg-white dark:bg-[#121a1d] border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-4.5 shadow-xs flex items-center justify-between gap-3.5 hover:border-[#f9ab55]/60 transition-all"
+                className="bg-white dark:bg-[#121a1d] border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-4.5 shadow-xs flex items-center justify-between gap-3.5 hover:border-[#61a615]/60 transition-all"
               >
                 <div className="flex items-center gap-3.5 overflow-hidden">
-                  <div className="h-12 w-12 rounded-full bg-[#062e36]/10 dark:bg-[#062e36] text-[#062e36] dark:text-[#f9ab55] flex items-center justify-center shrink-0">
+                  <div className="h-12 w-12 rounded-full bg-[#1a4b84]/10 dark:bg-[#1a4b84] text-[#1a4b84] dark:text-[#61a615] flex items-center justify-center shrink-0">
                     <Receipt className="h-5 w-5" />
                   </div>
                   <div className="overflow-hidden space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-xs sm:text-sm font-bold text-[#062e36] dark:text-white truncate">
+                      <h3 className="text-xs sm:text-sm font-bold text-[#1a4b84] dark:text-white truncate">
                         Invoice #{inv.invoiceNumber}
                       </h3>
                       <span className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase ${
                         inv.status === "paid"
-                          ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                          ? "bg-[#f2f9e8] text-[#4f8a0f] dark:bg-emerald-950/60 dark:text-emerald-300"
                           : "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
                       }`}>
                         {(inv.status || "PAID").toUpperCase()}
@@ -362,7 +362,7 @@ export default function RecordsPage() {
                   <button
                     type="button"
                     onClick={() => handleDownloadInvoicePDF(inv)}
-                    className="h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-[#f9ab55] hover:bg-[#e09840] text-[#062e36] flex items-center justify-center shadow-xs transition-transform active:scale-95 cursor-pointer"
+                    className="h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] text-white flex items-center justify-center shadow-xs transition-transform active:scale-95 cursor-pointer"
                     title="Download Invoice PDF"
                   >
                     <Download className="h-4.5 w-4.5 stroke-[2.5]" />

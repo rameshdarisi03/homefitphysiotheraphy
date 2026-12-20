@@ -10,7 +10,7 @@ import { usePatientAuth } from "@/providers/PatientAuthProvider";
 
 // Avatar color palettes for pleasant Netflix/Prime style distinctiveness
 const AVATAR_GRADIENTS = [
-  "from-emerald-500 to-teal-600",
+  "from-[#1a4b84] to-[#61a615]",
   "from-blue-500 to-indigo-600",
   "from-amber-500 to-orange-600",
   "from-purple-500 to-pink-600",
@@ -56,7 +56,7 @@ export default function ProfileSelectorModal() {
           <div className="flex items-center gap-2">
             <span className="flex h-2.5 w-2.5 rounded-full bg-brand-green animate-pulse" />
             <span className="text-[11px] font-black uppercase tracking-wider text-brand-green">
-              Gait Physio Patient Hub
+              HomeFit Physiotherapy Patient Hub
             </span>
           </div>
 

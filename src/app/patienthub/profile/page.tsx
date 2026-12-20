@@ -45,80 +45,80 @@ export default function ProfilePage() {
     <div className="max-w-2xl mx-auto space-y-6 pb-12 select-none font-['Inter',sans-serif]">
       
       {/* Profile Overview Card */}
-      <div className="bg-white dark:bg-[#121a1d] border border-[#21444D]/15 dark:border-slate-800 p-6 sm:p-8 rounded-[28px] shadow-sm text-center space-y-4">
+      <div className="bg-white dark:bg-[#121a1d] border border-[#153c6b]/15 dark:border-slate-800 p-6 sm:p-8 rounded-[28px] shadow-sm text-center space-y-4">
         {/* Large Initials Avatar */}
-        <div className="h-20 w-20 rounded-full bg-[#062e36] text-[#f9ab55] border-4 border-[#f9ab55]/40 flex items-center justify-center font-bold text-2xl mx-auto shadow-md">
+        <div className="h-20 w-20 rounded-full bg-[#1a4b84] text-[#61a615] border-4 border-[#61a615]/40 flex items-center justify-center font-bold text-2xl mx-auto shadow-md">
           {initials}
         </div>
         
         <div>
-          <h1 className="text-xl font-bold text-[#062e36] dark:text-white leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
+          <h1 className="text-xl font-bold text-[#1a4b84] dark:text-white leading-tight font-['Montserrat',sans-serif]">
             {patientName}
           </h1>
-          <p className="text-xs text-[#8a5100] dark:text-[#f9ab55] font-extrabold tracking-wider uppercase mt-1">
+          <p className="text-xs text-[#8a5100] dark:text-[#61a615] font-extrabold tracking-wider uppercase mt-1">
             Care ID: {patient?.id ? patient.id.slice(0, 10).toUpperCase() : "GPC-PATIENT"}
           </p>
         </div>
 
         {/* Plan of Care badge */}
-        <div className="inline-flex items-center gap-1.5 bg-[#f9ab55]/15 text-[#8a5100] dark:text-[#f9ab55] text-xs font-bold px-4 py-1.5 rounded-full border border-[#f9ab55]/30">
+        <div className="inline-flex items-center gap-1.5 bg-[#61a615]/15 text-[#8a5100] dark:text-[#61a615] text-xs font-bold px-4 py-1.5 rounded-full border border-[#61a615]/30">
           <Activity className="h-3.5 w-3.5" />
           <span>Active: {patient?.treatmentPlan || "Physiotherapy Rehabilitation"}</span>
         </div>
       </div>
 
       {/* Account Details Block */}
-      <div className="bg-white dark:bg-[#121a1d] border border-[#21444D]/15 dark:border-slate-800 p-6 rounded-[28px] shadow-sm space-y-4">
+      <div className="bg-white dark:bg-[#121a1d] border border-[#153c6b]/15 dark:border-slate-800 p-6 rounded-[28px] shadow-sm space-y-4">
         <h3 className="text-xs font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-400 px-1">Patient Profile Information</h3>
         
         <div className="space-y-3">
           <div className="flex items-center gap-3 p-3 bg-[#FAF9F9] dark:bg-slate-900/60 rounded-2xl border border-slate-100 dark:border-slate-800">
-            <span className="p-2 bg-[#062e36]/10 text-[#062e36] dark:text-[#f9ab55] rounded-xl">
+            <span className="p-2 bg-[#1a4b84]/10 text-[#1a4b84] dark:text-[#61a615] rounded-xl">
               <User className="h-4 w-4" />
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider leading-none mb-1">Full Name</p>
-              <p className="text-xs font-bold text-[#062e36] dark:text-slate-100">{patientName}</p>
+              <p className="text-xs font-bold text-[#1a4b84] dark:text-slate-100">{patientName}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3 p-3 bg-[#FAF9F9] dark:bg-slate-900/60 rounded-2xl border border-slate-100 dark:border-slate-800">
-            <span className="p-2 bg-[#062e36]/10 text-[#062e36] dark:text-[#f9ab55] rounded-xl">
+            <span className="p-2 bg-[#1a4b84]/10 text-[#1a4b84] dark:text-[#61a615] rounded-xl">
               <Mail className="h-4 w-4" />
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider leading-none mb-1">Registered Email</p>
-              <p className="text-xs font-bold text-[#062e36] dark:text-slate-100">{patient?.email || "No email registered"}</p>
+              <p className="text-xs font-bold text-[#1a4b84] dark:text-slate-100">{patient?.email || "No email registered"}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3 p-3 bg-[#FAF9F9] dark:bg-slate-900/60 rounded-2xl border border-slate-100 dark:border-slate-800">
-            <span className="p-2 bg-[#062e36]/10 text-[#062e36] dark:text-[#f9ab55] rounded-xl">
+            <span className="p-2 bg-[#1a4b84]/10 text-[#1a4b84] dark:text-[#61a615] rounded-xl">
               <Phone className="h-4 w-4" />
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider leading-none mb-1">Contact Phone</p>
-              <p className="text-xs font-bold text-[#062e36] dark:text-slate-100">{patient?.phone || "No phone registered"}</p>
+              <p className="text-xs font-bold text-[#1a4b84] dark:text-slate-100">{patient?.phone || "No phone registered"}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3 p-3 bg-[#FAF9F9] dark:bg-slate-900/60 rounded-2xl border border-slate-100 dark:border-slate-800">
-            <span className="p-2 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-xl">
+            <span className="p-2 bg-[#61a615]/10 text-[#4f8a0f] dark:text-emerald-400 rounded-xl">
               <ShieldCheck className="h-4 w-4" />
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider leading-none mb-1">Security Status</p>
-              <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">Firebase Encrypted Patient Record</p>
+              <p className="text-xs font-bold text-[#4f8a0f] dark:text-emerald-400">Firebase Encrypted Patient Record</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Family Circle & Multi-Profile Management */}
-      <div className="bg-white dark:bg-[#121a1d] border border-[#21444D]/15 dark:border-slate-800 p-6 rounded-[28px] shadow-sm space-y-4">
+      <div className="bg-white dark:bg-[#121a1d] border border-[#153c6b]/15 dark:border-slate-800 p-6 rounded-[28px] shadow-sm space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 text-[#8a5100] dark:text-[#f9ab55]" />
+            <Users className="h-4 w-4 text-[#8a5100] dark:text-[#61a615]" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-400">
               Family Circle ({availableProfiles.length})
             </h3>
@@ -126,7 +126,7 @@ export default function ProfilePage() {
           {availableProfiles.length > 1 && (
             <button
               onClick={() => setShowProfileSelector(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-black text-brand-green dark:text-[#f9ab55] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-black text-brand-green dark:text-[#61a615] hover:underline cursor-pointer"
             >
               <SwitchProfilesIcon className="w-3.5 h-3.5" />
               <span>Switch Profile</span>
@@ -152,17 +152,17 @@ export default function ProfilePage() {
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs uppercase shadow-2xs ${
                     isActive
                       ? "bg-brand-green text-white"
-                      : "bg-[#062e36] text-[#f9ab55]"
+                      : "bg-[#1a4b84] text-[#61a615]"
                   }`}>
                     {p.name.charAt(0)}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <p className="text-xs font-bold text-[#062e36] dark:text-slate-100">
+                      <p className="text-xs font-bold text-[#1a4b84] dark:text-slate-100">
                         {p.name}
                       </p>
                       {isActive && (
-                        <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200/50">
+                        <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-[#4f8a0f] dark:text-emerald-400 bg-[#f2f9e8] dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-[#cde4aa]/50">
                           <Check className="w-2.5 h-2.5 stroke-[3]" />
                           Active
                         </span>
@@ -177,7 +177,7 @@ export default function ProfilePage() {
                 {!isActive ? (
                   <button
                     onClick={() => p.id && selectProfile(p.id)}
-                    className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-brand-green hover:text-white dark:hover:bg-brand-green text-[#062e36] dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 text-xs font-bold transition-all cursor-pointer shadow-2xs"
+                    className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-brand-green hover:text-white dark:hover:bg-brand-green text-[#1a4b84] dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 text-xs font-bold transition-all cursor-pointer shadow-2xs"
                   >
                     Select
                   </button>
@@ -191,12 +191,12 @@ export default function ProfilePage() {
           })}
         </div>
 
-        <div className="pt-3 border-t border-[#21444D]/10 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <div className="pt-3 border-t border-[#153c6b]/10 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
           <span className="text-[11px]">
             Family members are registered and linked by clinic reception.
           </span>
           <a
-            href="https://wa.me/918904456243?text=Hello%20Gait%20Physio%20Clinic,%20I%20would%20like%20to%20add/link%20a%20family%20member%20to%20my%20Patient%20Hub%20account."
+            href="https://wa.me/916002917410?text=Hello%20HomeFit%20Physiotherapy,%20I%20would%20like%20to%20add/link%20a%20family%20member%20to%20my%20Patient%20Hub%20account."
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-green hover:underline cursor-pointer"

@@ -201,20 +201,20 @@ function ExercisesContent() {
         <div className="flex items-center gap-3">
           <button 
             onClick={() => router.push("/patienthub/dashboard")}
-            className="h-10 w-10 rounded-2xl bg-white dark:bg-[#121a1d] border border-[#21444D]/15 dark:border-slate-800 flex items-center justify-center text-[#062e36] dark:text-slate-300 hover:text-[#f9ab55] transition-colors cursor-pointer shadow-xs"
+            className="h-10 w-10 rounded-2xl bg-white dark:bg-[#121a1d] border border-[#153c6b]/15 dark:border-slate-800 flex items-center justify-center text-[#1a4b84] dark:text-slate-300 hover:text-[#61a615] transition-colors cursor-pointer shadow-xs"
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#8a5100] dark:text-[#f9ab55] bg-[#f9ab55]/20 px-2 py-0.5 rounded-md">
+              <span className="text-[10px] font-black uppercase tracking-wider text-[#8a5100] dark:text-[#61a615] bg-[#61a615]/20 px-2 py-0.5 rounded-md">
                 Day {currentDay} of {duration}
               </span>
               <span className="text-xs text-slate-400 font-bold">
                 • {duration}-Day Recovery Plan
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#062e36] dark:text-white font-['Plus_Jakarta_Sans',sans-serif] mt-0.5">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1a4b84] dark:text-white font-['Montserrat',sans-serif] mt-0.5">
               Prescribed Workouts
             </h1>
           </div>
@@ -236,7 +236,7 @@ function ExercisesContent() {
               className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all shadow-xs cursor-pointer ${
                 isTodayDone
                   ? "bg-emerald-600 text-white"
-                  : "bg-[#f9ab55] text-[#062e36] hover:bg-[#e09840]"
+                  : "bg-[#4f8a0f] text-white hover:bg-[#4f8a0f]"
               }`}
             >
               {markingDay ? (
@@ -251,12 +251,12 @@ function ExercisesContent() {
       </div>
 
       {exercises.length === 0 ? (
-        <div className="py-16 px-6 rounded-3xl bg-white dark:bg-[#121a1d] border border-dashed border-[#21444D]/20 dark:border-slate-800 text-center space-y-4 shadow-sm">
-          <div className="w-16 h-16 rounded-2xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 flex items-center justify-center mx-auto shadow-xs border border-teal-200/50 dark:border-teal-800/60">
+        <div className="py-16 px-6 rounded-3xl bg-white dark:bg-[#121a1d] border border-dashed border-[#153c6b]/20 dark:border-slate-800 text-center space-y-4 shadow-sm">
+          <div className="w-16 h-16 rounded-2xl bg-[#f2f9e8] dark:bg-teal-950/60 text-[#1a4b84] dark:text-blue-200 flex items-center justify-center mx-auto shadow-xs border border-[#cde4aa]/50 dark:border-teal-800/60">
             <Dumbbell className="w-8 h-8" />
           </div>
           <div className="max-w-md mx-auto space-y-2">
-            <h2 className="text-xl font-bold text-[#062e36] dark:text-white font-['Plus_Jakarta_Sans',sans-serif]">
+            <h2 className="text-xl font-bold text-[#1a4b84] dark:text-white font-['Montserrat',sans-serif]">
               No Prescribed Exercises Yet
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
@@ -266,15 +266,15 @@ function ExercisesContent() {
           <div className="pt-2 flex items-center justify-center gap-3 flex-wrap">
             <Link
               href="/patienthub/dashboard"
-              className="inline-flex items-center gap-2 bg-[#062e36] hover:bg-[#21444D] text-white text-xs font-bold px-5 py-2.5 rounded-full transition-all shadow-xs"
+              className="inline-flex items-center gap-2 bg-[#1a4b84] hover:bg-[#153c6b] text-white text-xs font-bold px-5 py-2.5 rounded-full transition-all shadow-xs"
             >
               <span>Back to Dashboard</span>
             </Link>
             <a
-              href="https://wa.me/918904456243"
+              href="https://wa.me/916002917410"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-5 py-2.5 rounded-full transition-all shadow-xs"
+              className="inline-flex items-center gap-2 bg-[#4f8a0f] hover:bg-[#3f710a] text-white text-xs font-bold px-5 py-2.5 rounded-full transition-all shadow-xs"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>Ask Your Physiotherapist</span>
@@ -292,8 +292,8 @@ function ExercisesContent() {
                 onClick={() => setFilterCategory(cat)}
                 className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all shrink-0 cursor-pointer ${
                   filterCategory === cat
-                    ? "bg-[#062e36] text-white dark:bg-[#f9ab55] dark:text-[#062e36] shadow-xs"
-                    : "bg-white dark:bg-[#121a1d] text-[#41484A] dark:text-slate-300 border border-[#21444D]/10 dark:border-slate-800 hover:border-[#f9ab55]"
+                    ? "bg-[#1a4b84] text-white dark:bg-[#61a615] dark:text-[#1a4b84] shadow-xs"
+                    : "bg-white dark:bg-[#121a1d] text-[#41484A] dark:text-slate-300 border border-[#153c6b]/10 dark:border-slate-800 hover:border-[#61a615]"
                 }`}
               >
                 {cat}
@@ -303,10 +303,10 @@ function ExercisesContent() {
 
           {/* 3. Therapist Guidance Banner */}
           {prescription && prescription.generalNotes && (
-            <div className="bg-[#FFE5D4]/40 dark:bg-amber-950/20 border border-[#f9ab55]/40 p-4 rounded-2xl flex items-start gap-3 text-xs text-[#3e230b] dark:text-amber-200 font-medium shadow-xs">
-              <FileText className="h-5 w-5 text-[#8a5100] dark:text-[#f9ab55] shrink-0 mt-0.5" />
+            <div className="bg-[#FFE5D4]/40 dark:bg-amber-950/20 border border-[#61a615]/40 p-4 rounded-2xl flex items-start gap-3 text-xs text-[#3e230b] dark:text-amber-200 font-medium shadow-xs">
+              <FileText className="h-5 w-5 text-[#8a5100] dark:text-[#61a615] shrink-0 mt-0.5" />
               <div className="space-y-0.5">
-                <span className="font-bold uppercase tracking-wider text-[10px] text-[#8a5100] dark:text-[#f9ab55] block">
+                <span className="font-bold uppercase tracking-wider text-[10px] text-[#8a5100] dark:text-[#61a615] block">
                   Physiotherapist Instructions & Precautions
                 </span>
                 <p className="leading-relaxed">{prescription.generalNotes}</p>
@@ -315,7 +315,7 @@ function ExercisesContent() {
           )}
 
           {/* 4. Active Video Player Display with Fallback Overlay */}
-          <div className="bg-[#062e36] text-white rounded-[28px] p-4 sm:p-6 shadow-xl space-y-4 overflow-hidden border border-white/10">
+          <div className="bg-[#1a4b84] text-white rounded-[28px] p-4 sm:p-6 shadow-xl space-y-4 overflow-hidden border border-white/10">
             <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-slate-950 shadow-inner">
               <iframe
                 src={`https://www.youtube.com/embed/${activeVideo}?autoplay=1&rel=0&enablejsapi=1`}
@@ -328,11 +328,11 @@ function ExercisesContent() {
 
             <div className="p-1 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-lg sm:text-xl font-bold text-white font-['Plus_Jakarta_Sans',sans-serif]">
+                <h2 className="text-lg sm:text-xl font-bold text-white font-['Montserrat',sans-serif]">
                   {activeExerciseObj?.title}
                 </h2>
                 <div className="flex items-center gap-2">
-                  <span className="bg-[#f9ab55] text-[#062e36] px-3 py-1 rounded-full text-xs font-bold">
+                  <span className="bg-[#4f8a0f] text-white px-3 py-1 rounded-full text-xs font-bold">
                     {activeExerciseObj?.description}
                   </span>
                   <a
@@ -364,10 +364,10 @@ function ExercisesContent() {
           <div className="space-y-4 pt-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <h3 className="text-lg font-bold text-[#062e36] dark:text-white font-['Plus_Jakarta_Sans',sans-serif]">
+                <h3 className="text-lg font-bold text-[#1a4b84] dark:text-white font-['Montserrat',sans-serif]">
                   Prescribed Exercise Playlist
                 </h3>
-                <span className="bg-[#21444D]/10 dark:bg-teal-950/60 text-[#21444D] dark:text-teal-300 text-xs font-black px-2.5 py-0.5 rounded-full">
+                <span className="bg-[#153c6b]/10 dark:bg-teal-950/60 text-[#153c6b] dark:text-blue-200 text-xs font-black px-2.5 py-0.5 rounded-full">
                   {filteredExercises.length} Routines
                 </span>
               </div>
@@ -387,24 +387,24 @@ function ExercisesContent() {
                     onClick={() => setActiveVideo(ex.youtubeId)}
                     className={`rounded-2xl p-4 transition-all border flex items-center justify-between gap-3 group cursor-pointer ${
                       isActive
-                        ? "bg-[#062e36]/5 dark:bg-slate-850 border-[#062e36] dark:border-[#f9ab55] shadow-sm"
-                        : "bg-white dark:bg-[#121a1d] border-[#21444D]/10 dark:border-slate-800 hover:border-[#f9ab55] hover:shadow-xs"
+                        ? "bg-[#1a4b84]/5 dark:bg-slate-850 border-[#1a4b84] dark:border-[#61a615] shadow-sm"
+                        : "bg-white dark:bg-[#121a1d] border-[#153c6b]/10 dark:border-slate-800 hover:border-[#61a615] hover:shadow-xs"
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                         isActive 
-                          ? "bg-[#062e36] text-[#f9ab55]" 
-                          : "bg-slate-100 dark:bg-slate-800 text-slate-500 group-hover:bg-[#f9ab55]/20 group-hover:text-[#8a5100]"
+                          ? "bg-[#1a4b84] text-[#61a615]" 
+                          : "bg-slate-100 dark:bg-slate-800 text-slate-500 group-hover:bg-[#61a615]/20 group-hover:text-[#8a5100]"
                       }`}>
                         <Play className="h-4 w-4 fill-current" />
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <h4 className="text-xs font-bold text-[#1A1C1B] dark:text-slate-100 truncate group-hover:text-[#8a5100] dark:group-hover:text-[#f9ab55] transition-colors">
+                        <h4 className="text-xs font-bold text-[#1A1C1B] dark:text-slate-100 truncate group-hover:text-[#8a5100] dark:group-hover:text-[#61a615] transition-colors">
                           {ex.title}
                         </h4>
-                        <p className="text-xs font-black text-[#8a5100] dark:text-[#f9ab55] mt-0.5 tracking-tight truncate">
+                        <p className="text-xs font-black text-[#8a5100] dark:text-[#61a615] mt-0.5 tracking-tight truncate">
                           {ex.description}
                         </p>
                       </div>
@@ -418,7 +418,7 @@ function ExercisesContent() {
                         className={`px-3 py-1.5 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer flex items-center gap-1.5 ${
                           isCompleted
                             ? "bg-emerald-500 text-white shadow-xs"
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#f9ab55]/20 hover:text-[#8a5100]"
+                            : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#61a615]/20 hover:text-[#8a5100]"
                         }`}
                       >
                         {isToggling ? (
@@ -429,7 +429,7 @@ function ExercisesContent() {
                         <span>{isCompleted ? "Completed" : "Mark Done"}</span>
                       </button>
 
-                      <ChevronRight className={`h-4 w-4 shrink-0 transition-transform ${isActive ? "text-[#f9ab55] translate-x-1" : "text-slate-400"}`} />
+                      <ChevronRight className={`h-4 w-4 shrink-0 transition-transform ${isActive ? "text-[#61a615] translate-x-1" : "text-slate-400"}`} />
                     </div>
                   </div>
                 );

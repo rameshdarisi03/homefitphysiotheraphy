@@ -189,7 +189,7 @@ export default function DashboardPage() {
   }
 
   const patientName = patient?.name?.split(" ")[0] || "Guest";
-  const planName = patient?.treatmentPlan || "Rehabilitation & Gait Therapy";
+  const planName = patient?.treatmentPlan || "Home-Visit Physiotherapy Plan";
   const upcomingDate = patient?.upcoming || "No session scheduled";
 
   // Program timeline metrics
@@ -220,7 +220,7 @@ export default function DashboardPage() {
       {/* 1. Greeting & Recovery Momentum */}
       <section className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pt-1">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white font-['Plus_Jakarta_Sans',sans-serif]">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white font-['Montserrat',sans-serif]">
             Welcome back, {patientName}.
           </h1>
           <p className="text-xs sm:text-sm text-[#41484A] dark:text-slate-300 font-medium mt-1">
@@ -233,7 +233,7 @@ export default function DashboardPage() {
         {/* Live Momentum Streak Pill */}
         {hasActiveProtocol && (
           <div className="flex items-center gap-2">
-            <div className="inline-flex items-center gap-2 bg-[#FFE5D4] dark:bg-amber-950/50 border border-[#f9ab55]/40 text-[#3e230b] dark:text-amber-200 px-4 py-2 rounded-full font-bold text-xs shadow-xs">
+            <div className="inline-flex items-center gap-2 bg-[#FFE5D4] dark:bg-amber-950/50 border border-[#61a615]/40 text-[#3e230b] dark:text-amber-200 px-4 py-2 rounded-full font-bold text-xs shadow-xs">
               <Flame className="h-4 w-4 fill-current text-orange-500 animate-bounce" />
               <span>{streak} Day Momentum Streak</span>
             </div>
@@ -242,22 +242,22 @@ export default function DashboardPage() {
       </section>
 
       {/* 2. Hero Card: Upcoming Care Session */}
-      <section className="bg-[#062e36] text-white rounded-[28px] p-6 sm:p-7 shadow-[0_12px_32px_rgba(6,46,54,0.18)] relative overflow-hidden border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <section className="bg-[#1a4b84] text-white rounded-[28px] p-6 sm:p-7 shadow-[0_12px_32px_rgba(26,75,132,0.16)] relative overflow-hidden border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none" />
         
         <div className="flex items-center gap-4 relative z-10">
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#21444D] border border-[#f9ab55]/40 flex items-center justify-center text-[#f9ab55] shrink-0 font-bold text-lg shadow-inner">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#153c6b] border border-[#61a615]/40 flex items-center justify-center text-[#61a615] shrink-0 font-bold text-lg shadow-inner">
             <Activity className="h-7 w-7" />
           </div>
           <div>
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#f9ab55] block mb-1">
+            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#61a615] block mb-1">
               Next Care Appointment
             </span>
-            <h3 className="text-lg sm:text-xl font-bold text-white font-['Plus_Jakarta_Sans',sans-serif]">
-              {patient?.therapistName || "Dr. Kinnera (Lead Physiotherapist)"}
+            <h3 className="text-lg sm:text-xl font-bold text-white font-['Montserrat',sans-serif]">
+              {patient?.therapistName || "Dr. Sourav (PT)"}
             </h3>
             <p className="text-xs text-slate-300 font-medium mt-1 flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-[#f9ab55]" />
+              <Clock className="h-3.5 w-3.5 text-[#61a615]" />
               <span>{upcomingDate === "No session scheduled" ? "No active booking scheduled" : upcomingDate}</span>
             </p>
           </div>
@@ -268,7 +268,7 @@ export default function DashboardPage() {
             <button
               type="button"
               onClick={() => setRescheduleModalOpen(true)}
-              className="inline-flex items-center justify-center gap-2 bg-[#f9ab55] hover:bg-[#e09840] text-[#062e36] font-extrabold text-xs px-5 py-3 rounded-full transition-all shadow-md shrink-0 cursor-pointer active:scale-95"
+              className="inline-flex items-center justify-center gap-2 bg-[#4f8a0f] hover:bg-[#3f710a] text-white font-extrabold text-xs px-5 py-3 rounded-full transition-all shadow-md shrink-0 cursor-pointer active:scale-95"
             >
               <CalendarSync className="h-4 w-4" />
               <span>{activeAppointment?.reschedulePending ? "Change Reschedule Slot" : "Reschedule Session"}</span>
@@ -276,7 +276,7 @@ export default function DashboardPage() {
           ) : (
             <Link
               href="/patienthub/appointments"
-              className="inline-flex items-center justify-center gap-2 bg-[#f9ab55] hover:bg-[#e09840] text-[#062e36] font-bold text-xs px-5 py-3 rounded-full transition-all shadow-md shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 bg-[#4f8a0f] hover:bg-[#3f710a] text-white font-bold text-xs px-5 py-3 rounded-full transition-all shadow-md shrink-0 cursor-pointer"
             >
               <span>Schedule Visit</span>
               <ChevronRight className="h-4 w-4" />
@@ -290,9 +290,9 @@ export default function DashboardPage() {
       <section className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         <Link 
           href="/patienthub/appointments"
-          className="bg-white dark:bg-[#121a1d] rounded-2xl p-4 sm:p-5 shadow-xs border border-[#21444D]/10 dark:border-slate-800 flex flex-col items-center justify-center gap-2.5 hover:border-[#f9ab55] hover:shadow-md transition-all group cursor-pointer"
+          className="bg-white dark:bg-[#121a1d] rounded-2xl p-4 sm:p-5 shadow-xs border border-[#153c6b]/10 dark:border-slate-800 flex flex-col items-center justify-center gap-2.5 hover:border-[#61a615] hover:shadow-md transition-all group cursor-pointer"
         >
-          <div className="w-11 h-11 rounded-2xl bg-[#f9ab55]/15 text-[#8a5100] dark:text-[#f9ab55] flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+          <div className="w-11 h-11 rounded-2xl bg-[#61a615]/15 text-[#8a5100] dark:text-[#61a615] flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
             <Calendar className="h-5 w-5" />
           </div>
           <span className="text-xs font-bold text-[#1A1C1B] dark:text-slate-200 text-center">Book Session</span>
@@ -300,9 +300,9 @@ export default function DashboardPage() {
 
         <Link 
           href="/patienthub/records"
-          className="bg-white dark:bg-[#121a1d] rounded-2xl p-4 sm:p-5 shadow-xs border border-[#21444D]/10 dark:border-slate-800 flex flex-col items-center justify-center gap-2.5 hover:border-[#f9ab55] hover:shadow-md transition-all group cursor-pointer"
+          className="bg-white dark:bg-[#121a1d] rounded-2xl p-4 sm:p-5 shadow-xs border border-[#153c6b]/10 dark:border-slate-800 flex flex-col items-center justify-center gap-2.5 hover:border-[#61a615] hover:shadow-md transition-all group cursor-pointer"
         >
-          <div className="w-11 h-11 rounded-2xl bg-[#062e36]/10 dark:bg-[#062e36] text-[#062e36] dark:text-[#f9ab55] flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+          <div className="w-11 h-11 rounded-2xl bg-[#1a4b84]/10 dark:bg-[#1a4b84] text-[#1a4b84] dark:text-[#61a615] flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
             <FileText className="h-5 w-5" />
           </div>
           <span className="text-xs font-bold text-[#1A1C1B] dark:text-slate-200 text-center">Health Records</span>
@@ -310,21 +310,21 @@ export default function DashboardPage() {
 
         <Link 
           href="/patienthub/exercises"
-          className="bg-white dark:bg-[#121a1d] rounded-2xl p-4 sm:p-5 shadow-xs border border-[#21444D]/10 dark:border-slate-800 flex flex-col items-center justify-center gap-2.5 hover:border-[#f9ab55] hover:shadow-md transition-all group cursor-pointer"
+          className="bg-white dark:bg-[#121a1d] rounded-2xl p-4 sm:p-5 shadow-xs border border-[#153c6b]/10 dark:border-slate-800 flex flex-col items-center justify-center gap-2.5 hover:border-[#61a615] hover:shadow-md transition-all group cursor-pointer"
         >
-          <div className="w-11 h-11 rounded-2xl bg-[#21444D]/10 text-[#21444D] dark:text-teal-300 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+          <div className="w-11 h-11 rounded-2xl bg-[#153c6b]/10 text-[#153c6b] dark:text-blue-200 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
             <Dumbbell className="h-5 w-5" />
           </div>
           <span className="text-xs font-bold text-[#1A1C1B] dark:text-slate-200 text-center">My Workouts</span>
         </Link>
 
         <a 
-          href={`https://wa.me/${getCleanWhatsAppNumber(clinicConfig?.phone)}?text=${encodeURIComponent("Hello Gait Physio Clinic, I would like to consult with the doctor regarding my therapy routine.")}`}
+          href={`https://wa.me/${getCleanWhatsAppNumber(clinicConfig?.phone)}?text=${encodeURIComponent("Hello HomeFit Physiotherapy, I would like to consult with the doctor regarding my therapy routine.")}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-white dark:bg-[#121a1d] rounded-2xl p-4 sm:p-5 shadow-xs border border-[#21444D]/10 dark:border-slate-800 flex flex-col items-center justify-center gap-2.5 hover:border-[#f9ab55] hover:shadow-md transition-all group cursor-pointer"
+          className="bg-white dark:bg-[#121a1d] rounded-2xl p-4 sm:p-5 shadow-xs border border-[#153c6b]/10 dark:border-slate-800 flex flex-col items-center justify-center gap-2.5 hover:border-[#61a615] hover:shadow-md transition-all group cursor-pointer"
         >
-          <div className="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+          <div className="w-11 h-11 rounded-2xl bg-emerald-500/15 text-[#4f8a0f] dark:text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
             <MessageSquare className="h-5 w-5" />
           </div>
           <span className="text-xs font-bold text-[#1A1C1B] dark:text-slate-200 text-center">Connect with Doctor</span>
@@ -332,15 +332,15 @@ export default function DashboardPage() {
       </section>
 
       {/* 4. PRESCRIBED EXERCISES & PROGRESS ROADMAP */}
-      <section className="bg-white dark:bg-[#121a1d] border border-[#21444D]/10 dark:border-slate-800 rounded-[28px] p-6 shadow-sm space-y-6">
+      <section className="bg-white dark:bg-[#121a1d] border border-[#153c6b]/10 dark:border-slate-800 rounded-[28px] p-6 shadow-sm space-y-6">
         
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-4">
           <div>
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#8a5100] dark:text-[#f9ab55]">
+            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#8a5100] dark:text-[#61a615]">
               {hasActiveProtocol && prescription ? `${duration}-Day Protocol • Started ${prescription.prescribedDateFormatted}` : "Clinical Protocol"}
             </span>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#062e36] dark:text-white font-['Plus_Jakarta_Sans',sans-serif]">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#1a4b84] dark:text-white font-['Montserrat',sans-serif]">
               Prescribed Exercises
             </h2>
           </div>
@@ -354,7 +354,7 @@ export default function DashboardPage() {
                 className={`inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full transition-all shadow-xs cursor-pointer ${
                   isTodayDone
                     ? "bg-emerald-600 text-white"
-                    : "bg-[#f9ab55] text-[#062e36] hover:bg-[#e09840]"
+                    : "bg-[#4f8a0f] text-white hover:bg-[#4f8a0f]"
                 }`}
               >
                 <CheckCircle className="h-3.5 w-3.5" />
@@ -363,10 +363,10 @@ export default function DashboardPage() {
 
               <Link
                 href="/patienthub/exercises"
-                className="hidden sm:inline-flex items-center gap-2 bg-[#062e36] hover:bg-[#21444D] text-white text-xs font-bold px-5 py-2.5 rounded-full transition-all shadow-xs shrink-0"
+                className="hidden sm:inline-flex items-center gap-2 bg-[#1a4b84] hover:bg-[#153c6b] text-white text-xs font-bold px-5 py-2.5 rounded-full transition-all shadow-xs shrink-0"
               >
                 <span>{isTodayDone ? "Review Workouts" : `Start Day ${currentDay} Routine`}</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#f9ab55]" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#61a615]" />
               </Link>
             </div>
           )}
@@ -374,11 +374,11 @@ export default function DashboardPage() {
 
         {!hasActiveProtocol ? (
           <div className="py-12 px-6 rounded-3xl bg-slate-50/70 dark:bg-slate-900/50 border border-dashed border-slate-200 dark:border-slate-800 text-center space-y-3">
-            <div className="w-14 h-14 rounded-2xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 flex items-center justify-center mx-auto shadow-xs border border-teal-200/50 dark:border-teal-800/60">
+            <div className="w-14 h-14 rounded-2xl bg-[#f2f9e8] dark:bg-teal-950/60 text-[#1a4b84] dark:text-blue-200 flex items-center justify-center mx-auto shadow-xs border border-[#cde4aa]/50 dark:border-teal-800/60">
               <Dumbbell className="w-7 h-7" />
             </div>
             <div className="max-w-md mx-auto space-y-1.5">
-              <h3 className="text-base font-bold text-[#062e36] dark:text-white font-['Plus_Jakarta_Sans',sans-serif]">
+              <h3 className="text-base font-bold text-[#1a4b84] dark:text-white font-['Montserrat',sans-serif]">
                 No Care Protocol Prescribed Yet
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
@@ -388,7 +388,7 @@ export default function DashboardPage() {
             <div className="pt-2">
               <Link
                 href="/patienthub/records"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#062e36] dark:text-teal-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-2 rounded-full shadow-xs hover:border-teal-400 transition-all"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1a4b84] dark:text-blue-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-2 rounded-full shadow-xs hover:border-teal-400 transition-all"
               >
                 <span>Check Consultations & Invoices</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -396,11 +396,11 @@ export default function DashboardPage() {
             </div>
           </div>
         ) : (
-          <div className="bg-gradient-to-br from-[#062e36] to-[#21444D] text-white p-5 sm:p-6 rounded-3xl shadow-md space-y-5 relative overflow-hidden">
+          <div className="bg-gradient-to-br from-[#1a4b84] to-[#153c6b] text-white p-5 sm:p-6 rounded-3xl shadow-md space-y-5 relative overflow-hidden">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="px-3 py-0.5 rounded-full bg-[#f9ab55] text-[#062e36] text-[10px] font-black uppercase tracking-wider">
+                  <span className="px-3 py-0.5 rounded-full bg-[#4f8a0f] text-white text-[10px] font-black uppercase tracking-wider">
                     Day {currentDay} of {duration}
                   </span>
                   {isTodayDone && (
@@ -410,7 +410,7 @@ export default function DashboardPage() {
                     </span>
                   )}
                 </div>
-                <h3 className="text-lg font-bold text-white font-['Plus_Jakarta_Sans',sans-serif]">
+                <h3 className="text-lg font-bold text-white font-['Montserrat',sans-serif]">
                   Recovery Journey Progress
                 </h3>
                 <p className="text-xs text-slate-300 font-medium">
@@ -430,7 +430,7 @@ export default function DashboardPage() {
                       d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                     />
                     <path
-                      className="text-[#f9ab55]"
+                      className="text-[#61a615]"
                       strokeDasharray={`${percentDone}, 100`}
                       strokeWidth="3.5"
                       strokeLinecap="round"
@@ -439,13 +439,13 @@ export default function DashboardPage() {
                       d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                     />
                   </svg>
-                  <span className="absolute text-xs font-black text-[#f9ab55]">
+                  <span className="absolute text-xs font-black text-[#61a615]">
                     {percentDone}%
                   </span>
                 </div>
                 <div className="text-left leading-tight">
                   <p className="text-[11px] font-bold text-white">Program</p>
-                  <p className="text-[9px] text-[#f9ab55] font-extrabold uppercase tracking-wider">Adherence</p>
+                  <p className="text-[9px] text-[#61a615] font-extrabold uppercase tracking-wider">Adherence</p>
                 </div>
               </div>
             </div>
@@ -471,9 +471,9 @@ export default function DashboardPage() {
                       key={dayNum}
                       className={`w-full max-w-[32px] sm:max-w-[36px] aspect-square mx-auto rounded-full flex items-center justify-center text-[11px] sm:text-xs font-black transition-all ${
                         isDone
-                          ? "bg-[#f9ab55] text-[#062e36] shadow-sm font-black"
+                          ? "bg-[#4f8a0f] text-white shadow-sm font-black"
                           : isCurrent
-                          ? "bg-white/20 text-[#f9ab55] ring-2 ring-[#f9ab55] animate-pulse"
+                          ? "bg-white/20 text-[#61a615] ring-2 ring-[#61a615] animate-pulse"
                           : "bg-white/10 text-slate-300"
                       }`}
                       title={`Day ${dayNum} (${dayDateStr}): ${isDone ? "Completed" : isCurrent ? "Active Today" : "Pending"}`}
@@ -489,7 +489,7 @@ export default function DashboardPage() {
             <div className="pt-2 sm:hidden">
               <Link
                 href="/patienthub/exercises"
-                className="w-full flex items-center justify-center gap-2 bg-[#f9ab55] hover:bg-[#e09840] text-[#062e36] font-extrabold text-xs py-3 rounded-2xl shadow-sm transition-all uppercase tracking-wider"
+                className="w-full flex items-center justify-center gap-2 bg-[#4f8a0f] hover:bg-[#3f710a] text-white font-extrabold text-xs py-3 rounded-2xl shadow-sm transition-all uppercase tracking-wider"
               >
                 <span>Go to Workout Center</span>
                 <ArrowRight className="h-4 w-4" />
@@ -500,13 +500,13 @@ export default function DashboardPage() {
       </section>
 
       {/* 5. Clinical Provider Support Card */}
-      <section className="bg-gradient-to-br from-[#062e36] to-[#21444D] text-white rounded-[28px] p-6 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <section className="bg-gradient-to-br from-[#1a4b84] to-[#153c6b] text-white rounded-[28px] p-6 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="h-12 w-12 rounded-2xl bg-white/10 flex items-center justify-center text-[#f9ab55] shrink-0 font-bold">
+          <div className="h-12 w-12 rounded-2xl bg-white/10 flex items-center justify-center text-[#61a615] shrink-0 font-bold">
             <Activity className="h-6 w-6" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-white font-['Plus_Jakarta_Sans',sans-serif]">Gait Physio Clinic • Whitefield</h3>
+            <h3 className="text-sm font-bold text-white font-['Montserrat',sans-serif]">HomeFit Physiotherapy • Whitefield</h3>
             <p className="text-xs text-slate-300 font-normal mt-0.5">Need assistance or wish to reschedule? We&apos;re here for you.</p>
           </div>
         </div>

@@ -58,7 +58,7 @@ function getMaxDateString() {
 
 const SERVICES_LIST = [
   "General Physiotherapy Consultation",
-  "Gait & Biomechanical Analysis",
+  "Balance & Mobility Rehabilitation",
   "Sports Injury Rehabilitation",
   "Spine & Musculoskeletal Care",
   "Post-Operative Orthopedic Care",
@@ -287,8 +287,8 @@ export default function AppointmentsPage() {
     setErrorMsg("");
   };
 
-  // Doctor's official phone number from clinic config (fallback +918904456243)
-  const doctorWhatsAppNumber = getCleanWhatsAppNumber(clinicConfig?.phone) || "918904456243";
+  // Doctor's official phone number from clinic config (fallback +916002917410)
+  const doctorWhatsAppNumber = getCleanWhatsAppNumber(clinicConfig?.phone) || "916002917410";
 
   // Handle form submission
   const handleBookSession = async (e: React.FormEvent) => {
@@ -394,10 +394,10 @@ export default function AppointmentsPage() {
     <div className="space-y-8 pb-12 font-['Inter',sans-serif]">
       {/* Top Header */}
       <div>
-        <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#8a5100] dark:text-[#f9ab55]">
+        <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#8a5100] dark:text-[#61a615]">
           Direct Clinical Appointments
         </span>
-        <h1 className="text-2xl sm:text-3xl font-black text-[#062e36] dark:text-white leading-tight font-['Plus_Jakarta_Sans',sans-serif] mt-0.5">
+        <h1 className="text-2xl sm:text-3xl font-black text-[#1a4b84] dark:text-white leading-tight font-['Montserrat',sans-serif] mt-0.5">
           Request Therapy Appointment
         </h1>
         <p className="text-xs text-[#41484A] dark:text-slate-400 font-medium mt-1">
@@ -421,8 +421,8 @@ export default function AppointmentsPage() {
             )}
 
             {/* Section 1: Patient & Treatment Details */}
-            <div className="bg-white dark:bg-[#121a1d] border border-[#21444D]/15 dark:border-slate-800 rounded-3xl p-6 sm:p-7 shadow-sm space-y-5">
-              <h3 className="text-base font-black text-[#062e36] dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2 font-['Plus_Jakarta_Sans',sans-serif]">
+            <div className="bg-white dark:bg-[#121a1d] border border-[#153c6b]/15 dark:border-slate-800 rounded-3xl p-6 sm:p-7 shadow-sm space-y-5">
+              <h3 className="text-base font-black text-[#1a4b84] dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2 font-['Montserrat',sans-serif]">
                 <span className="h-6 w-6 rounded-full bg-brand-green text-white flex items-center justify-center text-xs font-black">1</span>
                 Patient & Treatment Details
               </h3>
@@ -489,8 +489,8 @@ export default function AppointmentsPage() {
             </div>
 
             {/* Section 2: Choose Date & Realtime Time Slot (Exact Table from Public Booking Portal) */}
-            <div className="bg-white dark:bg-[#121a1d] border border-[#21444D]/15 dark:border-slate-800 rounded-3xl p-6 sm:p-7 shadow-sm space-y-6 relative overflow-hidden">
-              <h3 className="text-base font-black text-[#062e36] dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2 font-['Plus_Jakarta_Sans',sans-serif]">
+            <div className="bg-white dark:bg-[#121a1d] border border-[#153c6b]/15 dark:border-slate-800 rounded-3xl p-6 sm:p-7 shadow-sm space-y-6 relative overflow-hidden">
+              <h3 className="text-base font-black text-[#1a4b84] dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2 font-['Montserrat',sans-serif]">
                 <span className="h-6 w-6 rounded-full bg-brand-green text-white flex items-center justify-center text-xs font-black">2</span>
                 Choose Date & Realtime Time Slot
               </h3>
@@ -560,13 +560,13 @@ export default function AppointmentsPage() {
                                   ? "bg-slate-100 dark:bg-slate-900/60 border-slate-200/60 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed opacity-60"
                                   : isSelected
                                   ? "bg-brand-green border-brand-green text-white shadow-md shadow-brand-green/20 scale-[1.02]"
-                                  : "bg-brand-sand/70 dark:bg-teal-950/30 border-brand-green/25 dark:border-teal-800/50 text-brand-green dark:text-teal-300 hover:bg-brand-green/15 dark:hover:bg-teal-900/30"
+                                  : "bg-brand-sand/70 dark:bg-[#1a4b84]/20 border-brand-green/25 dark:border-[#1a4b84]/40 text-brand-green dark:text-blue-200 hover:bg-brand-green/15 dark:hover:bg-[#1a4b84]/30"
                               }`}
                             >
                               <span className="leading-tight">{time}</span>
                               {!disabled && (
                                 <span className={`text-[9px] font-bold tracking-tight ${
-                                  isSelected ? "text-white/90" : "text-brand-green dark:text-teal-400 opacity-90"
+                                  isSelected ? "text-white/90" : "text-brand-green dark:text-blue-300 opacity-90"
                                 }`}>
                                   {remaining} {remaining === 1 ? "slot" : "slots"} left
                                 </span>
@@ -585,7 +585,7 @@ export default function AppointmentsPage() {
                         <div className="h-10 w-10 rounded-full bg-red-50 dark:bg-red-950/80 flex items-center justify-center text-red-600 dark:text-red-400 mx-auto">
                           <AlertCircle className="h-5 w-5" />
                         </div>
-                        <h4 className="font-black text-[#062e36] dark:text-white text-base">Clinic is Closed</h4>
+                        <h4 className="font-black text-[#1a4b84] dark:text-white text-base">Bookings Closed</h4>
                         <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-semibold">
                           We are closed today. Please select another operational date on our scheduling system.
                         </p>
@@ -638,7 +638,7 @@ export default function AppointmentsPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between px-1">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-400 flex items-center gap-1.5">
-              <CalendarCheck2 className="h-4 w-4 text-[#8a5100] dark:text-[#f9ab55]" />
+              <CalendarCheck2 className="h-4 w-4 text-[#8a5100] dark:text-[#61a615]" />
               <span>My Booking History</span>
             </h3>
             <span className="text-[10px] font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
@@ -666,11 +666,11 @@ export default function AppointmentsPage() {
                 return (
                   <div
                     key={app.id || idx}
-                    className="bg-white dark:bg-[#121a1d] border border-[#21444D]/15 dark:border-slate-800 p-4 rounded-2xl shadow-xs space-y-2 hover:border-[#f9ab55]/60 transition-all"
+                    className="bg-white dark:bg-[#121a1d] border border-[#153c6b]/15 dark:border-slate-800 p-4 rounded-2xl shadow-xs space-y-2 hover:border-[#61a615]/60 transition-all"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-[#062e36] dark:text-white truncate">
+                        <p className="text-xs font-bold text-[#1a4b84] dark:text-white truncate">
                           {app.serviceId}
                         </p>
                         <div className="flex gap-2 items-center text-[10px] font-medium text-slate-400 mt-0.5">
@@ -688,7 +688,7 @@ export default function AppointmentsPage() {
 
                       {/* Status Pills */}
                       {isApproved ? (
-                        <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full shrink-0">
+                        <span className="inline-flex items-center gap-1 bg-[#f2f9e8] text-[#4f8a0f] dark:bg-emerald-950/60 dark:text-emerald-300 text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full shrink-0">
                           Approved
                         </span>
                       ) : isPending ? (
@@ -717,7 +717,7 @@ export default function AppointmentsPage() {
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
+                          className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#4f8a0f] dark:text-emerald-400 hover:underline"
                         >
                           <MessageSquare className="h-3 w-3" />
                           <span>Chat with Clinic Desk</span>
@@ -749,16 +749,16 @@ export default function AppointmentsPage() {
             </button>
 
             {/* Checkmark Icon with Glow */}
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 ring-8 ring-emerald-50 dark:ring-emerald-950/30">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#f2f9e8] dark:bg-emerald-950/80 text-[#4f8a0f] dark:text-emerald-400 ring-8 ring-[#f2f9e8] dark:ring-emerald-950/30">
               <CheckCircle2 className="h-9 w-9 stroke-[2.2]" />
             </div>
 
             {/* Header Titles */}
             <div className="space-y-1">
-              <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+              <span className="text-[10px] font-black uppercase tracking-widest text-[#4f8a0f] dark:text-emerald-400">
                 Booking Request Logged
               </span>
-              <h3 className="text-xl sm:text-2xl font-black text-[#062e36] dark:text-white font-['Plus_Jakarta_Sans',sans-serif]">
+              <h3 className="text-xl sm:text-2xl font-black text-[#1a4b84] dark:text-white font-['Montserrat',sans-serif]">
                 Appointment Requested!
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed max-w-xs mx-auto">
@@ -770,7 +770,7 @@ export default function AppointmentsPage() {
             <div className="bg-[#FAF9F9] dark:bg-slate-900/80 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-left space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-slate-200/60 dark:border-slate-800">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Service</span>
-                <span className="text-xs font-bold text-[#062e36] dark:text-white text-right max-w-[65%] truncate">
+                <span className="text-xs font-bold text-[#1a4b84] dark:text-white text-right max-w-[65%] truncate">
                   {submittedApp.service}
                 </span>
               </div>
@@ -802,11 +802,11 @@ export default function AppointmentsPage() {
             <div className="space-y-2.5 pt-1">
               <a
                 href={`https://wa.me/${doctorWhatsAppNumber}?text=${encodeURIComponent(
-                  `Hi Gait Physio Clinic, I have submitted an appointment request for *${submittedApp.service}* on *${submittedApp.date}* at *${submittedApp.slot}* via Patient Hub.`
+                  `Hi HomeFit Physiotherapy, I have submitted an appointment request for *${submittedApp.service}* on *${submittedApp.date}* at *${submittedApp.slot}* via Patient Hub.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full py-3.5 px-6 text-xs font-bold shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 bg-[#4f8a0f] hover:bg-[#3f710a] text-white rounded-full py-3.5 px-6 text-xs font-bold shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
               >
                 <MessageSquare className="h-4 w-4" />
                 <span>Notify Clinic Desk on WhatsApp</span>
@@ -846,7 +846,7 @@ export default function AppointmentsPage() {
             </div>
 
             <div className="space-y-1.5">
-              <h3 className="text-lg font-black text-[#062e36] dark:text-white font-['Plus_Jakarta_Sans',sans-serif]">
+              <h3 className="text-lg font-black text-[#1a4b84] dark:text-white font-['Montserrat',sans-serif]">
                 Unable to Book Slot
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
@@ -858,7 +858,7 @@ export default function AppointmentsPage() {
               <button
                 type="button"
                 onClick={() => setShowErrorModal(false)}
-                className="w-full bg-[#062e36] dark:bg-slate-800 hover:bg-[#21444D] text-white rounded-full py-3 text-xs font-bold transition-all shadow-sm cursor-pointer"
+                className="w-full bg-[#1a4b84] dark:bg-slate-800 hover:bg-[#153c6b] text-white rounded-full py-3 text-xs font-bold transition-all shadow-sm cursor-pointer"
               >
                 Choose Another Time Slot
               </button>

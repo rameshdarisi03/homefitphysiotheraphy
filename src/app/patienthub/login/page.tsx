@@ -180,7 +180,7 @@ function LoginContent() {
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) {
-        setError(data.error || "This email address has not been registered with the clinic. Please contact our reception desk at +91 89044 56243.");
+        setError(data.error || "This email address has not been registered with the clinic. Please contact our reception desk at +91 60029 17410.");
         setIsSubmitting(false);
         return;
       }
@@ -604,7 +604,7 @@ function LoginContent() {
               <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-green text-white shadow-md mb-1">
                 <KeyRound className="h-7 w-7" />
               </div>
-              <h2 className="text-xl font-bold text-brand-green font-['Plus_Jakarta_Sans',sans-serif]">Link Google Account</h2>
+              <h2 className="text-xl font-bold text-brand-green font-['Montserrat',sans-serif]">Link Google Account</h2>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Enter your 8-character activation code to link <span className="font-bold text-brand-green">{pendingGoogle.email}</span>.
               </p>
@@ -695,8 +695,8 @@ function LoginContent() {
             )}
 
             {successMessage && (
-              <div className="flex gap-2.5 bg-emerald-50 border border-emerald-200 p-3 rounded-2xl text-xs text-emerald-800 font-medium mb-4">
-                <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
+              <div className="flex gap-2.5 bg-[#f2f9e8] border border-[#cde4aa] p-3 rounded-2xl text-xs text-[#365f0a] font-medium mb-4">
+                <CheckCircle2 className="h-5 w-5 text-[#4f8a0f] shrink-0" />
                 <span>{successMessage}</span>
               </div>
             )}
@@ -865,8 +865,8 @@ function LoginContent() {
             )}
 
             {successMessage && (
-              <div className="flex gap-2.5 bg-emerald-50 border border-emerald-200 p-3 rounded-2xl text-xs text-emerald-800 font-medium mb-4">
-                <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
+              <div className="flex gap-2.5 bg-[#f2f9e8] border border-[#cde4aa] p-3 rounded-2xl text-xs text-[#365f0a] font-medium mb-4">
+                <CheckCircle2 className="h-5 w-5 text-[#4f8a0f] shrink-0" />
                 <span>{successMessage}</span>
               </div>
             )}
@@ -1388,8 +1388,8 @@ function LoginContent() {
 
             {/* Success Alert Box */}
             {successMessage && (
-              <div className="flex gap-2.5 bg-emerald-50 border border-emerald-200 p-3 rounded-2xl text-xs text-emerald-800 font-medium mb-4">
-                <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
+              <div className="flex gap-2.5 bg-[#f2f9e8] border border-[#cde4aa] p-3 rounded-2xl text-xs text-[#365f0a] font-medium mb-4">
+                <CheckCircle2 className="h-5 w-5 text-[#4f8a0f] shrink-0" />
                 <span>{successMessage}</span>
               </div>
             )}
