@@ -790,22 +790,22 @@ export default function PatientsPage() {
       )}
 
       {/* Top Clinical Metrics Summary Bar */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4">
         {/* Metric 1: Active Patients */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 shadow-[0_6px_25px_-6px_var(--brand-shadow)] relative overflow-hidden">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">
-              Active Patient Recovery
+        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-[0_6px_25px_-6px_var(--brand-shadow)] relative overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-2.5 sm:mb-3">
+            <span className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider leading-tight">
+              Active Patients
             </span>
-            <div className="h-7 px-2.5 rounded-xl bg-brand-green/10 flex items-center justify-center text-brand-green font-black text-[11px]">
+            <div className="h-6 sm:h-7 w-fit px-2 sm:px-2.5 rounded-xl bg-brand-green/10 flex items-center justify-center text-brand-green font-black text-[10px] sm:text-[11px] whitespace-nowrap">
               {patients.filter((p) => p.status === "active").length} Active
             </div>
           </div>
-          <div className="flex items-baseline gap-2">
-            <h3 className="text-3xl font-black text-brand-charcoal dark:text-white">
+          <div className="flex items-baseline gap-1.5 flex-wrap">
+            <h3 className="text-2xl sm:text-3xl font-black text-brand-charcoal dark:text-white">
               {patients.length}
             </h3>
-            <span className="text-xs text-slate-400 font-bold uppercase">Total Enrolled</span>
+            <span className="text-[10px] sm:text-xs text-slate-400 font-bold uppercase">Enrolled</span>
           </div>
           <div className="mt-3 h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
             <div
@@ -815,43 +815,21 @@ export default function PatientsPage() {
           </div>
         </div>
 
-        {/* Metric 2: Completed Protocols */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 shadow-[0_6px_25px_-6px_var(--brand-shadow)] relative overflow-hidden">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">
-              Completed Protocols
-            </span>
-            <span className="text-emerald-500 font-bold text-xs">Discharged</span>
-          </div>
-          <div className="flex items-baseline gap-2">
-            <h3 className="text-3xl font-black text-brand-charcoal dark:text-white">
-              {patients.filter((p) => p.status === "completed").length}
-            </h3>
-            <span className="text-xs text-slate-400 font-bold uppercase">Recovered</span>
-          </div>
-          <div className="mt-3 h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-emerald-500 rounded-full transition-all duration-500"
-              style={{ width: `${patients.length > 0 ? Math.round((patients.filter((p) => p.status === "completed").length / patients.length) * 100) : 0}%` }}
-            />
-          </div>
-        </div>
-
-        {/* Metric 3: Pending Intake */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 shadow-[0_6px_25px_-6px_var(--brand-shadow)] relative overflow-hidden">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">
+        {/* Metric 2: Pending Intake */}
+        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-[0_6px_25px_-6px_var(--brand-shadow)] relative overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-2.5 sm:mb-3">
+            <span className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider leading-tight">
               Pending Evaluation
             </span>
-            <div className="h-7 px-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 font-black text-[11px]">
+            <div className="h-6 sm:h-7 w-fit px-2 sm:px-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 flex items-center justify-center text-amber-600 dark:text-amber-400 font-black text-[10px] sm:text-[11px] whitespace-nowrap">
               {patients.filter((p) => p.status === "pending").length} In Review
             </div>
           </div>
-          <div className="flex items-baseline gap-2">
-            <h3 className="text-3xl font-black text-brand-charcoal dark:text-white">
+          <div className="flex items-baseline gap-1.5 flex-wrap">
+            <h3 className="text-2xl sm:text-3xl font-black text-brand-charcoal dark:text-white">
               {patients.filter((p) => p.status === "pending").length}
             </h3>
-            <span className="text-xs text-slate-400 font-bold uppercase">Intakes Awaiting</span>
+            <span className="text-[10px] sm:text-xs text-slate-400 font-bold uppercase">Awaiting</span>
           </div>
           <div className="mt-3 h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
             <div
