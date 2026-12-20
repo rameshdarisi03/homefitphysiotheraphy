@@ -3027,11 +3027,11 @@ Warm regards,
             <div className="space-y-6">
               
               {/* Form to Log a New Consultation */}
-              <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
-                <div className="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-4">
-                  <h3 className="text-sm font-black uppercase text-slate-800 dark:text-white tracking-wider flex items-center gap-2">
-                    <PlusCircle className="w-5 h-5 text-brand-green" />
-                    Log Consultation & Clinical Notes
+              <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-6 shadow-sm space-y-4 overflow-hidden">
+                <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-3">
+                  <h3 className="text-xs sm:text-sm font-black uppercase text-brand-green tracking-wider flex items-center gap-2">
+                    <PlusCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[#4f8a0f] shrink-0" />
+                    <span>Log Consultation & Notes</span>
                   </h3>
                 </div>
 
@@ -3049,97 +3049,95 @@ Warm regards,
                     </div>
                   )}
 
-                  {/* Top Controls Toolbar: Date Picker, Quick Presets, Template & Expand */}
-                  <div className="bg-slate-50 dark:bg-slate-950/60 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
-                    
-                    {/* Date Input with [Today] and [Yesterday] quick buttons */}
-                    <div className="flex flex-wrap items-center gap-2">
-                      <label className="text-[10px] font-black uppercase text-slate-400 mr-1 select-none">
-                        Date:
-                      </label>
+                  {/* Clean Mobile-First Controls Toolbar */}
+                  <div className="bg-slate-50 dark:bg-slate-950/60 p-3 sm:p-4 rounded-2xl border border-slate-200/70 dark:border-slate-800 space-y-2.5">
+                    {/* Row 1: Date Picker + Today / Yesterday */}
+                    <div className="flex items-center gap-1.5 sm:gap-2 w-full">
                       <input
                         type="date"
                         required
                         max={maxDateStr}
                         value={visitDate}
                         onChange={(e) => setVisitDate(e.target.value)}
-                        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold outline-none focus:border-brand-green text-slate-900 dark:text-white"
+                        aria-label="Consultation date"
+                        className="flex-1 min-w-0 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 sm:px-3 text-xs font-bold outline-none focus:border-brand-green text-slate-900 dark:text-white"
                       />
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => setQuickDate("today")}
-                          className="px-2.5 py-1 text-[10px] font-bold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-brand-green hover:text-brand-green transition-all cursor-pointer"
-                        >
-                          Today
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setQuickDate("yesterday")}
-                          className="px-2.5 py-1 text-[10px] font-bold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-brand-green hover:text-brand-green transition-all cursor-pointer"
-                        >
-                          Yesterday
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setQuickDate("today")}
+                        className="h-9 px-2.5 sm:px-3 text-[11px] font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-brand-green hover:text-brand-green transition-all cursor-pointer shrink-0 whitespace-nowrap"
+                      >
+                        Today
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setQuickDate("yesterday")}
+                        className="h-9 px-2.5 sm:px-3 text-[11px] font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-brand-green hover:text-brand-green transition-all cursor-pointer shrink-0 whitespace-nowrap"
+                      >
+                        Yday
+                      </button>
                     </div>
 
-                    {/* Quick Format & Layout Actions */}
-                    <div className="flex items-center gap-2">
+                    {/* Row 2: Equal-height Quick Format & Layout Actions (never overflows) */}
+                    <div className={`grid gap-1.5 sm:gap-2 w-full ${notes ? "grid-cols-[1fr_1fr_1fr_auto]" : "grid-cols-3"}`}>
                       <button
                         type="button"
                         onClick={insertSoapSkeleton}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:border-brand-green hover:text-brand-green transition-all cursor-pointer"
+                        className="h-9 inline-flex items-center justify-center gap-1 px-2 sm:px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:border-brand-green hover:text-brand-green transition-all cursor-pointer whitespace-nowrap min-w-0"
                         title="Insert SOAP Clinical Note Template"
                       >
-                        <FileText className="w-3.5 h-3.5 text-brand-green" />
-                        <span>+ SOAP Template</span>
+                        <FileText className="w-3.5 h-3.5 text-brand-green shrink-0" />
+                        <span className="sm:hidden">SOAP</span>
+                        <span className="hidden sm:inline">+ SOAP Template</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={insertPackageSkeleton}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:border-amber-500 hover:text-amber-600 transition-all cursor-pointer"
+                        className="h-9 inline-flex items-center justify-center gap-1 px-2 sm:px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:border-[#4f8a0f] hover:text-[#4f8a0f] transition-all cursor-pointer whitespace-nowrap min-w-0"
                         title="Insert 7-Day Package Progress Log Template"
                       >
-                        <Calendar className="w-3.5 h-3.5 text-amber-500" />
-                        <span>+ 7-Day Package Log</span>
+                        <Calendar className="w-3.5 h-3.5 text-[#4f8a0f] shrink-0" />
+                        <span className="sm:hidden">7-Day Log</span>
+                        <span className="hidden sm:inline">+ 7-Day Package</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setIsEditorExpanded(!isEditorExpanded)}
+                        className={`h-9 inline-flex items-center justify-center gap-1 px-2 sm:px-3 rounded-xl border text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap min-w-0 ${
+                          isEditorExpanded
+                            ? "bg-brand-green text-white border-brand-green"
+                            : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-green"
+                        }`}
+                        title={isEditorExpanded ? "Collapse Editor View" : "Expand Editor View"}
+                      >
+                        {isEditorExpanded ? (
+                          <>
+                            <Minimize2 className="w-3.5 h-3.5 shrink-0" />
+                            <span>Compact</span>
+                          </>
+                        ) : (
+                          <>
+                            <Maximize2 className="w-3.5 h-3.5 shrink-0" />
+                            <span className="sm:hidden">Expand</span>
+                            <span className="hidden sm:inline">Expand View</span>
+                          </>
+                        )}
                       </button>
 
                       {notes && (
                         <button
                           type="button"
                           onClick={() => setNotes("")}
-                          className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-[11px] font-bold text-slate-400 hover:text-red-500 transition-all cursor-pointer"
+                          className="h-9 w-9 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-400 hover:text-rose-500 transition-all cursor-pointer shrink-0"
                           title="Clear notes"
+                          aria-label="Clear notes"
                         >
                           <RotateCcw className="w-3.5 h-3.5" />
                         </button>
                       )}
-
-                      <button
-                        type="button"
-                        onClick={() => setIsEditorExpanded(!isEditorExpanded)}
-                        className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-[11px] font-bold transition-all cursor-pointer ${
-                          isEditorExpanded
-                            ? "bg-brand-green text-white border-brand-green"
-                            : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-green"
-                        }`}
-                        title={isEditorExpanded ? "Collapse Editor View" : "Expand Editor View"}
-                      >
-                        {isEditorExpanded ? (
-                          <>
-                            <Minimize2 className="w-3.5 h-3.5" />
-                            <span>Compact</span>
-                          </>
-                        ) : (
-                          <>
-                            <Maximize2 className="w-3.5 h-3.5" />
-                            <span>Expand View</span>
-                          </>
-                        )}
-                      </button>
                     </div>
-
                   </div>
 
                   {/* Spacious Clinical Notes Area */}
@@ -3167,18 +3165,20 @@ Warm regards,
 
                     <div className="flex items-center justify-between px-1">
                       <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        Session Details & SOAP Clinical Recovery Notes
+                        Clinical Notes
                       </label>
-                      <span className="text-[10px] text-slate-400 font-semibold">
-                        {notes.length > 0 ? `${notes.length} characters` : "Auto-expand supported"}
-                      </span>
+                      {notes.length > 0 && (
+                        <span className="text-[10px] text-slate-400 font-semibold">
+                          {notes.length} chars
+                        </span>
+                      )}
                     </div>
                     <textarea
-                      placeholder="Type clinical session notes (Subjective complaints, Range of motion measurements, Modalities administered, and Home Exercise prescriptions) or click 'Scan Case Sheet' below."
-                      rows={isEditorExpanded ? 16 : 8}
+                      placeholder="Write session notes, ROM, pain score, or tap 'Scan Case Sheet' below..."
+                      rows={isEditorExpanded ? 14 : 6}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
-                      className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 text-xs sm:text-sm font-mono sm:font-sans font-medium outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/10 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 leading-relaxed shadow-inner transition-all"
+                      className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3.5 sm:p-4 text-sm font-sans font-medium outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/10 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 leading-relaxed transition-all"
                     />
                   </div>
 
