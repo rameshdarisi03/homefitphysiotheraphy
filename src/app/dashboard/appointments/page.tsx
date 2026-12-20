@@ -890,12 +890,12 @@ export default function DashboardAppointments() {
       {/* Search and Filters Bar */}
       <div className="flex flex-col sm:flex-row gap-4 items-center justify-between border-b border-slate-200/80 dark:border-slate-805 pb-4">
         {/* Tabs */}
-        <div className="flex gap-2 p-1 border border-slate-200/80 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 w-full sm:w-auto">
+        <div className="flex gap-1.5 sm:gap-2 p-1 border border-slate-200/80 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 w-full sm:w-auto">
           {(["pending", "approved", "rejected"] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`flex-1 sm:flex-none px-4 py-2 text-xs font-black capitalize rounded-lg transition-all ${
+              className={`flex-1 sm:flex-none whitespace-nowrap px-2.5 sm:px-4 py-2 text-xs font-black capitalize rounded-lg transition-all ${
                 activeTab === tab
                   ? "bg-brand-green/10 text-brand-green"
                   : "text-slate-500 hover:text-brand-green"
@@ -941,10 +941,10 @@ export default function DashboardAppointments() {
             return (
             <div
               key={app.id}
-              className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-[0_6px_25px_-6px_var(--brand-shadow)] hover:shadow-[0_12px_35px_-8px_var(--brand-shadow-hover)] transition-all duration-300"
+              className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 md:gap-6 shadow-[0_6px_25px_-6px_var(--brand-shadow)] hover:shadow-[0_12px_35px_-8px_var(--brand-shadow-hover)] transition-all duration-300 overflow-hidden"
             >
               {/* Patient and Service info */}
-              <div className="space-y-3 flex-grow">
+              <div className="space-y-3 flex-grow w-full min-w-0">
                 <div className="flex items-center gap-2.5 flex-wrap">
                   <h4 className="font-black text-brand-charcoal dark:text-white text-base leading-tight">
                     {cleanPatientName(app.patientName)}
@@ -959,45 +959,50 @@ export default function DashboardAppointments() {
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-y-2 gap-x-4 text-xs text-slate-500 font-semibold">
                   <span className="flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-brand-green" />
+                    <Calendar className="h-3.5 w-3.5 text-brand-green shrink-0" />
                     {app.date}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-brand-green" />
+                    <Clock className="h-3.5 w-3.5 text-brand-green shrink-0" />
                     {app.slot}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Phone className="h-3.5 w-3.5 text-brand-green" />
+                    <Phone className="h-3.5 w-3.5 text-brand-green shrink-0" />
                     {displayPhone}
                   </span>
                   {app.assignedTherapist && (
-                    <span className="flex items-center gap-1.5 text-brand-green bg-brand-green/10 dark:bg-brand-green/20 px-2 py-0.5 rounded-lg text-[11px] font-bold">
-                      <User className="h-3.5 w-3.5" />
+                    <span className="flex items-center gap-1.5 text-brand-green bg-brand-green/10 dark:bg-brand-green/20 px-2 py-0.5 rounded-lg text-[11px] font-bold w-fit">
+                      <User className="h-3.5 w-3.5 shrink-0" />
                       {app.assignedTherapist}
                     </span>
                   )}
-                  {app.patientAddress && (
-                    <span className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs font-semibold">
-                      <MapPin className="h-3.5 w-3.5 text-brand-green shrink-0" />
-                      {app.patientAddress}
-                    </span>
-                  )}
-                  {(() => {
-                    const directionsUrl = buildGoogleMapsDirectionsUrl(app);
-                    if (!directionsUrl) return null;
-                    return (
-                      <a
-                        href={directionsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-brand-green hover:bg-brand-green-hover text-white px-3 py-1 text-[11px] font-bold shadow-xs transition-colors"
-                      >
-                        <MapPin className="h-3 w-3 shrink-0" />
-                        <span>View Directions</span>
-                      </a>
-                    );
-                  })()}
                 </div>
+
+                {(app.patientAddress || buildGoogleMapsDirectionsUrl(app)) && (
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-0.5">
+                    {app.patientAddress && (
+                      <span className="flex items-start gap-1.5 text-slate-600 dark:text-slate-400 text-xs font-semibold leading-snug min-w-0">
+                        <MapPin className="h-3.5 w-3.5 text-[#4f8a0f] shrink-0 mt-0.5" />
+                        <span className="break-words">{app.patientAddress}</span>
+                      </span>
+                    )}
+                    {(() => {
+                      const directionsUrl = buildGoogleMapsDirectionsUrl(app);
+                      if (!directionsUrl) return null;
+                      return (
+                        <a
+                          href={directionsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-homefit-green/12 hover:bg-homefit-green/20 border border-homefit-green/35 text-[#4f8a0f] px-3 py-1.5 text-[11px] font-bold transition-colors"
+                        >
+                          <MapPin className="h-3 w-3 shrink-0" />
+                          <span>View Directions</span>
+                        </a>
+                      );
+                    })()}
+                  </div>
+                )}
 
                 <div className="bg-brand-bg dark:bg-slate-950 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-850">
                   <p className="text-xs font-black text-brand-green dark:text-white">{app.serviceId}</p>
@@ -1063,13 +1068,13 @@ export default function DashboardAppointments() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center gap-2.5 shrink-0 w-full md:w-auto border-t md:border-t-0 border-slate-100 dark:border-slate-850 pt-4 md:pt-0">
+              <div className="flex flex-col md:flex-row md:items-center gap-2 shrink-0 w-full md:w-auto border-t md:border-t-0 border-slate-100 dark:border-slate-850 pt-4 md:pt-0">
                 {activeTab === "pending" && (
                   <>
                     <button
                       onClick={() => initiateApprovalProcess(app)}
                       disabled={actionLoadingId === app.id}
-                      className="flex-1 md:flex-none inline-flex items-center justify-center gap-1 rounded-full bg-brand-green hover:bg-brand-green-hover text-white px-4.5 py-2.5 text-xs font-black shadow-sm transition-all duration-200"
+                      className="w-full md:w-auto inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] text-white px-5 py-2.5 text-xs font-black shadow-sm transition-all duration-200 cursor-pointer"
                     >
                       {actionLoadingId === app.id ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1079,27 +1084,29 @@ export default function DashboardAppointments() {
                       Approve
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedRescheduleApp(app);
-                        setRescheduleModalOpen(true);
-                      }}
-                      className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 dark:bg-teal-950/40 text-brand-green dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900/40 px-4 py-2.5 text-xs font-black transition-colors"
-                      title="Reschedule to another date & time (frees up current slot)"
-                    >
-                      <CalendarSync className="h-3.5 w-3.5" />
-                      Reschedule
-                    </button>
-                    
-                    <button
-                      onClick={() => triggerRejectionGuard(app.id!)}
-                      disabled={actionLoadingId === app.id}
-                      className="flex-1 md:flex-none inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 text-red-650 hover:bg-red-50 px-4.5 py-2.5 text-xs font-black transition-colors"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                      Reject
-                    </button>
+                    <div className="grid grid-cols-2 md:flex gap-2 w-full md:w-auto">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedRescheduleApp(app);
+                          setRescheduleModalOpen(true);
+                        }}
+                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-brand-green/25 bg-brand-green/8 text-brand-green hover:bg-brand-green/12 px-3.5 py-2 text-xs font-black transition-colors whitespace-nowrap cursor-pointer"
+                        title="Reschedule to another date & time (frees up current slot)"
+                      >
+                        <CalendarSync className="h-3.5 w-3.5 shrink-0" />
+                        Reschedule
+                      </button>
+                      
+                      <button
+                        onClick={() => triggerRejectionGuard(app.id!)}
+                        disabled={actionLoadingId === app.id}
+                        className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-full border border-rose-200 bg-rose-50/50 text-rose-600 hover:bg-rose-50 px-3.5 py-2 text-xs font-black transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        <X className="h-3.5 w-3.5 shrink-0" />
+                        Reject
+                      </button>
+                    </div>
                   </>
                 )}
 
@@ -1107,45 +1114,47 @@ export default function DashboardAppointments() {
                   <>
                     <button
                       type="button"
-                      onClick={() => {
-                        setSelectedRescheduleApp(app);
-                        setRescheduleModalOpen(true);
-                      }}
-                      className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 dark:bg-teal-950/40 text-brand-green dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900/40 px-4.5 py-2.5 text-xs font-black transition-colors"
-                      title="Reschedule to another date & time (frees up current slot)"
-                    >
-                      <CalendarSync className="h-3.5 w-3.5" />
-                      Reschedule
-                    </button>
-
-                    <button
-                      type="button"
                       onClick={() => handleSendConfirmation(app)}
                       disabled={sendingConfirmAppId === app.id}
                       title="Dispatch official Meta WhatsApp & Email confirmation with Add to Calendar & Get Location buttons"
-                      className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 text-xs font-black shadow-sm transition-all duration-200 disabled:opacity-50 cursor-pointer"
+                      className="w-full md:w-auto inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] text-white px-5 py-2.5 text-xs font-black shadow-sm transition-all duration-200 disabled:opacity-50 cursor-pointer whitespace-nowrap"
                     >
                       {sendingConfirmAppId === app.id ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
                       ) : (
-                        <Send className="h-3.5 w-3.5" />
+                        <Send className="h-3.5 w-3.5 shrink-0" />
                       )}
                       <span>Send Confirmation</span>
                     </button>
-                    <button
-                      onClick={() => triggerRejectionGuard(app.id!)}
-                      disabled={actionLoadingId === app.id}
-                      className="flex-1 md:flex-none inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 text-red-655 hover:bg-red-50 dark:hover:bg-red-950/20 px-4 py-2 text-xs font-black transition-colors"
-                    >
-                      Cancel Slot
-                    </button>
+
+                    <div className="grid grid-cols-2 md:flex gap-2 w-full md:w-auto">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedRescheduleApp(app);
+                          setRescheduleModalOpen(true);
+                        }}
+                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-brand-green/25 bg-brand-green/8 text-brand-green hover:bg-brand-green/12 px-3.5 py-2 text-xs font-black transition-colors whitespace-nowrap cursor-pointer"
+                        title="Reschedule to another date & time (frees up current slot)"
+                      >
+                        <CalendarSync className="h-3.5 w-3.5 shrink-0" />
+                        Reschedule
+                      </button>
+                      <button
+                        onClick={() => triggerRejectionGuard(app.id!)}
+                        disabled={actionLoadingId === app.id}
+                        className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-full border border-rose-200 bg-rose-50/50 text-rose-600 hover:bg-rose-50 px-3.5 py-2 text-xs font-black transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        Cancel Slot
+                      </button>
+                    </div>
                   </>
                 )}
 
                 {activeTab === "rejected" && (
                   <button
                     onClick={() => handleStatusChange(app.id!, "approved")}
-                    className="flex-1 md:flex-none inline-flex items-center justify-center gap-1 rounded-full bg-brand-charcoal hover:bg-brand-charcoal/90 text-white px-4.5 py-2.5 text-xs font-black transition-colors"
+                    className="w-full md:w-auto inline-flex min-h-[42px] items-center justify-center gap-1 rounded-full bg-brand-charcoal hover:bg-brand-charcoal/90 text-white px-5 py-2.5 text-xs font-black transition-colors cursor-pointer"
                   >
                     Restore
                   </button>
