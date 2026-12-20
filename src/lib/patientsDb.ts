@@ -23,6 +23,9 @@ export interface Patient {
   email: string;
   phone: string;
   address?: string;          // Residential address / locality
+  lat?: number;              // Pinned GPS latitude
+  lng?: number;              // Pinned GPS longitude
+  mapsUrl?: string;          // Google Maps directions URL
   dob?: string;              // YYYY-MM-DD (legacy)
   age?: string | number;     // Patient age in years
   gender?: string;

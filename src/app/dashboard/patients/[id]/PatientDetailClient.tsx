@@ -578,7 +578,7 @@ export default function PatientDetailClient({ id }: { id: string }) {
   const handleSendPortalInvite = async () => {
     if (!patient || !patient.activationCode) return;
     const cleanPhone = getCleanWhatsAppNumber(patient.phone);
-    const portalUrl = typeof window !== "undefined" ? `${window.location.origin}/patienthub/login?code=${patient.activationCode}` : `https://www.gaitphysioclinic.com/patienthub/login?code=${patient.activationCode}`;
+    const portalUrl = typeof window !== "undefined" ? `${window.location.origin}/patienthub/login?code=${patient.activationCode}` : `https://homefitphysiotheraphy.vercel.app/patienthub/login?code=${patient.activationCode}`;
 
     setFormSuccess("Dispatching portal invitation to patient via WhatsApp & Email...");
     try {
@@ -2555,21 +2555,37 @@ Warm regards,
                     )}
                   </div>
                 ) : patient.address ? (
-                  <div className="flex items-start justify-between gap-2 mt-0.5">
-                    <div className="flex items-start gap-1.5 text-xs font-bold text-brand-charcoal dark:text-slate-200 leading-snug">
-                      <MapPin className="w-3.5 h-3.5 text-brand-green shrink-0 mt-0.5" />
-                      <p className="break-words">{patient.address}</p>
+                  <div className="space-y-2 mt-0.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-start gap-1.5 text-xs font-bold text-brand-charcoal dark:text-slate-200 leading-snug">
+                        <MapPin className="w-3.5 h-3.5 text-brand-green shrink-0 mt-0.5" />
+                        <p className="break-words">{patient.address}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAddressInput(patient.address || "");
+                          setIsEditingAddress(true);
+                        }}
+                        className="text-[10px] font-black text-slate-400 hover:text-brand-green cursor-pointer shrink-0 ml-1"
+                      >
+                        Edit
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setAddressInput(patient.address || "");
-                        setIsEditingAddress(true);
-                      }}
-                      className="text-[10px] font-black text-slate-400 hover:text-brand-green cursor-pointer shrink-0 ml-1"
+                    <a
+                      href={
+                        typeof patient.lat === "number" && typeof patient.lng === "number"
+                          ? `https://www.google.com/maps/dir/?api=1&destination=${patient.lat},${patient.lng}`
+                          : patient.mapsUrl ||
+                            `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(patient.address)}`
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-fit items-center gap-1.5 rounded-full bg-homefit-green/12 hover:bg-homefit-green/20 border border-homefit-green/35 text-[#4f8a0f] px-3 py-1.5 text-[11px] font-bold transition-colors"
                     >
-                      Edit
-                    </button>
+                      <MapPin className="h-3 w-3 shrink-0" />
+                      <span>View Directions</span>
+                    </a>
                   </div>
                 ) : (
                   <div className="mt-1 flex items-center justify-between gap-2">

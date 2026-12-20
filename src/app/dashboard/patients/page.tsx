@@ -29,10 +29,11 @@ import {
   MapPin,
   X,
   RotateCcw,
-  Send
+  Send,
+  ExternalLink
 } from "lucide-react";
 import { getPatients, createPatient, updatePatient, checkDuplicatePatient, DuplicateCheckResult, PatientDeleteOptions, FAMILY_RELATIONSHIPS, FamilyRelationship } from "@/lib/patientsDb";
-import { getClinicConfig, ClinicConfig, generateSlotsFromHours, generateSlotsForDay, isSlotInPast, getRecentAppointments, Appointment } from "@/lib/db";
+import { getClinicConfig, ClinicConfig, generateSlotsFromHours, generateSlotsForDay, isSlotInPast, getRecentAppointments, Appointment, buildGoogleMapsDirectionsUrl } from "@/lib/db";
 import { db } from "@/lib/firebase";
 import { collection, addDoc, Timestamp, doc, updateDoc } from "firebase/firestore";
 import { sanitizePhone, sanitizeName, isValidIndianPhone, isValidEmail } from "@/lib/sanitizer";
@@ -46,6 +47,9 @@ interface Patient {
   email: string;
   phone: string;
   address?: string;
+  lat?: number;
+  lng?: number;
+  mapsUrl?: string;
   dob?: string;
   age?: string | number;
   gender?: string;
@@ -102,10 +106,13 @@ export default function PatientsPage() {
     email: "",
     phone: "",
     address: "",
+    lat: undefined as number | undefined,
+    lng: undefined as number | undefined,
+    mapsUrl: "",
     age: "",
     gender: "Male",
     treatmentPlan: "",
-    therapistName: "Dr.Kinnera",
+    therapistName: "Dr. Sourav (PT)",
     status: "active" as "active" | "completed" | "pending",
     joinedDate: getTodayDateString(),
     upcoming: "",
@@ -385,6 +392,9 @@ export default function PatientsPage() {
       email: app.patientEmail || prev.email,
       phone: parsedPhone || prev.phone,
       address: app.patientAddress || prev.address,
+      lat: typeof app.patientLat === "number" ? app.patientLat : prev.lat,
+      lng: typeof app.patientLng === "number" ? app.patientLng : prev.lng,
+      mapsUrl: app.patientMapsUrl || buildGoogleMapsDirectionsUrl(app) || prev.mapsUrl,
       treatmentPlan: app.serviceId || prev.treatmentPlan,
       therapistName: app.assignedTherapist || prev.therapistName,
       upcoming: app.date ? `${app.date}${app.slot ? ` (${app.slot})` : ""}` : prev.upcoming,
@@ -522,6 +532,10 @@ export default function PatientsPage() {
         email: formData.email ? formData.email.trim().toLowerCase() : "",
         phone: `${dialCode} ${cleanPhone}`,
         address: formData.address ? formData.address.trim() : "",
+        ...(typeof formData.lat === "number" && typeof formData.lng === "number"
+          ? { lat: formData.lat, lng: formData.lng }
+          : {}),
+        ...(formData.mapsUrl ? { mapsUrl: formData.mapsUrl } : {}),
         age: formData.age ? String(formData.age).trim() : "",
         gender: formData.gender,
         treatmentPlan: formData.treatmentPlan,
@@ -625,10 +639,13 @@ export default function PatientsPage() {
         email: "",
         phone: "",
         address: "",
+        lat: undefined,
+        lng: undefined,
+        mapsUrl: "",
         age: "",
         gender: "Male",
         treatmentPlan: "",
-        therapistName: enrolledTherapists[0] || "Dr.Kinnera",
+        therapistName: enrolledTherapists[0] || "Dr. Sourav (PT)",
         status: "active",
         joinedDate: getTodayDateString(),
         upcoming: "",
@@ -1667,6 +1684,28 @@ export default function PatientsPage() {
                       className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900 pl-10 pr-4 py-2.5 text-xs font-semibold outline-none focus:border-brand-green transition-colors text-slate-900 dark:text-white"
                     />
                   </div>
+                  {(formData.mapsUrl || (typeof formData.lat === "number" && typeof formData.lng === "number")) && (
+                    <div className="mt-2 flex items-center justify-between gap-2 rounded-xl bg-homefit-green/10 border border-homefit-green/30 px-3 py-1.5 text-[11px]">
+                      <span className="font-bold text-[#4f8a0f] truncate">
+                        ✓ Map pin saved
+                        {typeof formData.lat === "number" && typeof formData.lng === "number"
+                          ? ` (${formData.lat.toFixed(4)}, ${formData.lng.toFixed(4)})`
+                          : ""}
+                      </span>
+                      <a
+                        href={
+                          formData.mapsUrl ||
+                          `https://www.google.com/maps/dir/?api=1&destination=${formData.lat},${formData.lng}`
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-bold text-brand-green hover:underline shrink-0"
+                      >
+                        <span>View Directions</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                  )}
                 </div>
 
                 {/* Treatment Plan */}
