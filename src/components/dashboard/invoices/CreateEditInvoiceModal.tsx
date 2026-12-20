@@ -76,13 +76,11 @@ export default function CreateEditInvoiceModal({
     initialInvoice?.patientPhone || initialPatient?.phone || ""
   );
   const [therapistName, setTherapistName] = useState(
-    initialInvoice?.therapistName || initialPatient?.therapistName || "Dr.Kinnera"
+    "Dr. Sourav (PT)"
   );
   const [enrolledTherapists, setEnrolledTherapists] = useState<string[]>([
-    "Dr.Kinnera",
-    "Dr.Ridha",
-    "Dr.Ammulu John",
-    "Dr.Rakshitha"
+    "Dr. Sourav (PT)",
+    "Dr. Anand (PT)"
   ]);
 
   useEffect(() => {
@@ -804,7 +802,7 @@ export default function CreateEditInvoiceModal({
               rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="e.g., M54.5 Low Back Pain Protocol, Gait Biomechanical Assessment completed..."
+              placeholder="e.g., Low Back Pain home-visit session, post-op mobility rehab..."
               className="w-full rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none resize-none"
             />
           </div>
