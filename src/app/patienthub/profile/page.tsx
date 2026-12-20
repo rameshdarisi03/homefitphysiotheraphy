@@ -55,13 +55,13 @@ export default function ProfilePage() {
           <h1 className="text-xl font-bold text-[#1a4b84] dark:text-white leading-tight font-['Montserrat',sans-serif]">
             {patientName}
           </h1>
-          <p className="text-xs text-[#8a5100] dark:text-[#61a615] font-extrabold tracking-wider uppercase mt-1">
+          <p className="text-xs text-[#4f8a0f] dark:text-[#61a615] font-extrabold tracking-wider uppercase mt-1">
             Care ID: {patient?.id ? patient.id.slice(0, 10).toUpperCase() : "GPC-PATIENT"}
           </p>
         </div>
 
         {/* Plan of Care badge */}
-        <div className="inline-flex items-center gap-1.5 bg-[#61a615]/15 text-[#8a5100] dark:text-[#61a615] text-xs font-bold px-4 py-1.5 rounded-full border border-[#61a615]/30">
+        <div className="inline-flex items-center gap-1.5 bg-[#61a615]/15 text-[#4f8a0f] dark:text-[#61a615] text-xs font-bold px-4 py-1.5 rounded-full border border-[#61a615]/30">
           <Activity className="h-3.5 w-3.5" />
           <span>Active: {patient?.treatmentPlan || "Physiotherapy Rehabilitation"}</span>
         </div>
@@ -118,7 +118,7 @@ export default function ProfilePage() {
       <div className="bg-white dark:bg-[#121a1d] border border-[#153c6b]/15 dark:border-slate-800 p-6 rounded-[28px] shadow-sm space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 text-[#8a5100] dark:text-[#61a615]" />
+            <Users className="h-4 w-4 text-[#4f8a0f] dark:text-[#61a615]" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-400">
               Family Circle ({availableProfiles.length})
             </h3>

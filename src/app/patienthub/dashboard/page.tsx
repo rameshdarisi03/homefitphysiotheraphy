@@ -250,8 +250,8 @@ export default function DashboardPage() {
             <Activity className="h-7 w-7" />
           </div>
           <div>
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#61a615] block mb-1">
-              Next Care Appointment
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-white text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+              Next Home Visit
             </span>
             <h3 className="text-lg sm:text-xl font-bold text-white font-['Montserrat',sans-serif]">
               {patient?.therapistName || "Dr. Sourav (PT)"}
@@ -292,7 +292,7 @@ export default function DashboardPage() {
           href="/patienthub/appointments"
           className="bg-white dark:bg-[#121a1d] rounded-2xl p-4 sm:p-5 shadow-xs border border-[#153c6b]/10 dark:border-slate-800 flex flex-col items-center justify-center gap-2.5 hover:border-[#61a615] hover:shadow-md transition-all group cursor-pointer"
         >
-          <div className="w-11 h-11 rounded-2xl bg-[#61a615]/15 text-[#8a5100] dark:text-[#61a615] flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+          <div className="w-11 h-11 rounded-2xl bg-[#f2f9e8] text-[#4f8a0f] flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
             <Calendar className="h-5 w-5" />
           </div>
           <span className="text-xs font-bold text-[#1A1C1B] dark:text-slate-200 text-center">Book Session</span>
@@ -337,7 +337,7 @@ export default function DashboardPage() {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-4">
           <div>
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#8a5100] dark:text-[#61a615]">
+            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#4f8a0f]">
               {hasActiveProtocol && prescription ? `${duration}-Day Protocol • Started ${prescription.prescribedDateFormatted}` : "Clinical Protocol"}
             </span>
             <h2 className="text-xl sm:text-2xl font-bold text-[#1a4b84] dark:text-white font-['Montserrat',sans-serif]">

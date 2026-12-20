@@ -394,7 +394,7 @@ export default function AppointmentsPage() {
     <div className="space-y-8 pb-12 font-['Inter',sans-serif]">
       {/* Top Header */}
       <div>
-        <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#8a5100] dark:text-[#61a615]">
+        <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#4f8a0f] dark:text-[#61a615]">
           Direct Clinical Appointments
         </span>
         <h1 className="text-2xl sm:text-3xl font-black text-[#1a4b84] dark:text-white leading-tight font-['Montserrat',sans-serif] mt-0.5">
@@ -638,7 +638,7 @@ export default function AppointmentsPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between px-1">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#41484A] dark:text-slate-400 flex items-center gap-1.5">
-              <CalendarCheck2 className="h-4 w-4 text-[#8a5100] dark:text-[#61a615]" />
+              <CalendarCheck2 className="h-4 w-4 text-[#4f8a0f] dark:text-[#61a615]" />
               <span>My Booking History</span>
             </h3>
             <span className="text-[10px] font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">

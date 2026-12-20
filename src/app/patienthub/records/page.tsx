@@ -269,7 +269,7 @@ export default function RecordsPage() {
                 >
                   <div className="flex items-center gap-3.5 overflow-hidden">
                     {/* Left Circular Icon Badge */}
-                    <div className="h-12 w-12 rounded-full bg-[#fdeedc] dark:bg-amber-950/40 text-[#8a5100] dark:text-[#61a615] flex items-center justify-center shrink-0">
+                    <div className="h-12 w-12 rounded-full bg-[#fdeedc] dark:bg-amber-950/40 text-[#4f8a0f] dark:text-[#61a615] flex items-center justify-center shrink-0">
                       {isConsultation ? (
                         <FileText className="h-5 w-5 stroke-[2.2]" />
                       ) : (

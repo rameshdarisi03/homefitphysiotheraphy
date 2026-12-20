@@ -207,7 +207,7 @@ function ExercisesContent() {
           </button>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#8a5100] dark:text-[#61a615] bg-[#61a615]/20 px-2 py-0.5 rounded-md">
+              <span className="text-[10px] font-black uppercase tracking-wider text-[#4f8a0f] dark:text-[#61a615] bg-[#61a615]/20 px-2 py-0.5 rounded-md">
                 Day {currentDay} of {duration}
               </span>
               <span className="text-xs text-slate-400 font-bold">
@@ -304,9 +304,9 @@ function ExercisesContent() {
           {/* 3. Therapist Guidance Banner */}
           {prescription && prescription.generalNotes && (
             <div className="bg-[#FFE5D4]/40 dark:bg-amber-950/20 border border-[#61a615]/40 p-4 rounded-2xl flex items-start gap-3 text-xs text-[#3e230b] dark:text-amber-200 font-medium shadow-xs">
-              <FileText className="h-5 w-5 text-[#8a5100] dark:text-[#61a615] shrink-0 mt-0.5" />
+              <FileText className="h-5 w-5 text-[#4f8a0f] dark:text-[#61a615] shrink-0 mt-0.5" />
               <div className="space-y-0.5">
-                <span className="font-bold uppercase tracking-wider text-[10px] text-[#8a5100] dark:text-[#61a615] block">
+                <span className="font-bold uppercase tracking-wider text-[10px] text-[#4f8a0f] dark:text-[#61a615] block">
                   Physiotherapist Instructions & Precautions
                 </span>
                 <p className="leading-relaxed">{prescription.generalNotes}</p>
@@ -395,16 +395,16 @@ function ExercisesContent() {
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                         isActive 
                           ? "bg-[#1a4b84] text-[#61a615]" 
-                          : "bg-slate-100 dark:bg-slate-800 text-slate-500 group-hover:bg-[#61a615]/20 group-hover:text-[#8a5100]"
+                          : "bg-slate-100 dark:bg-slate-800 text-slate-500 group-hover:bg-[#61a615]/20 group-hover:text-[#4f8a0f]"
                       }`}>
                         <Play className="h-4 w-4 fill-current" />
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <h4 className="text-xs font-bold text-[#1A1C1B] dark:text-slate-100 truncate group-hover:text-[#8a5100] dark:group-hover:text-[#61a615] transition-colors">
+                        <h4 className="text-xs font-bold text-[#1A1C1B] dark:text-slate-100 truncate group-hover:text-[#4f8a0f] dark:group-hover:text-[#61a615] transition-colors">
                           {ex.title}
                         </h4>
-                        <p className="text-xs font-black text-[#8a5100] dark:text-[#61a615] mt-0.5 tracking-tight truncate">
+                        <p className="text-xs font-black text-[#4f8a0f] dark:text-[#61a615] mt-0.5 tracking-tight truncate">
                           {ex.description}
                         </p>
                       </div>
@@ -418,7 +418,7 @@ function ExercisesContent() {
                         className={`px-3 py-1.5 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer flex items-center gap-1.5 ${
                           isCompleted
                             ? "bg-emerald-500 text-white shadow-xs"
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#61a615]/20 hover:text-[#8a5100]"
+                            : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#61a615]/20 hover:text-[#4f8a0f]"
                         }`}
                       >
                         {isToggling ? (

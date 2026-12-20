@@ -120,7 +120,7 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
 
   if (loading || !patient) {
     return (
-      <div className="flex h-screen w-screen items-center justify-center bg-white dark:bg-[#062e36] text-slate-800 dark:text-white">
+      <div className="flex h-screen w-screen items-center justify-center bg-white dark:bg-[#1a4b84] text-slate-800 dark:text-white">
         <div className="text-center space-y-3 animate-fade-in flex flex-col items-center px-4">
           <img 
             src="/images/homefit_logo.png" 
@@ -147,7 +147,7 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[#F9F9F7] dark:bg-[#121a1d] text-[#1A1C1B] dark:text-[#f1f0f1] flex flex-col pb-24 md:pb-8 font-['Inter',sans-serif]">
       {/* Top Header Navbar */}
-      <header className="sticky top-0 z-40 w-full border-b border-[#21444D]/10 dark:border-slate-800 bg-[#F9F9F7]/90 dark:bg-[#062e36]/95 backdrop-blur-md select-none transition-colors">
+      <header className="sticky top-0 z-40 w-full border-b border-[#1a4b84]/10 dark:border-slate-800 bg-[#F9F9F7]/90 dark:bg-[#1a4b84]/95 backdrop-blur-md select-none transition-colors">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           
           {/* Brand Logo Link */}
@@ -173,13 +173,13 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-[#21444D]/5 dark:bg-white/5 p-1 rounded-full border border-[#21444D]/10 dark:border-white/10">
+          <nav className="hidden md:flex items-center gap-1 bg-[#1a4b84]/5 dark:bg-white/5 p-1 rounded-full border border-[#1a4b84]/10 dark:border-white/10">
             <Link 
               href="/patienthub/dashboard" 
               className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
                 pathname === "/patienthub/dashboard"
-                  ? "bg-[#062e36] text-white dark:bg-[#f9ab55] dark:text-[#062e36] shadow-sm"
-                  : "text-[#41484A] dark:text-slate-300 hover:text-[#062e36] dark:hover:text-white"
+                  ? "bg-[#1a4b84] text-white dark:bg-[#61a615] dark:text-white shadow-sm"
+                  : "text-[#41484A] dark:text-slate-300 hover:text-[#1a4b84] dark:hover:text-white"
               }`}
             >
               Dashboard
@@ -188,8 +188,8 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
               href="/patienthub/exercises" 
               className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
                 pathname === "/patienthub/exercises"
-                  ? "bg-[#062e36] text-white dark:bg-[#f9ab55] dark:text-[#062e36] shadow-sm"
-                  : "text-[#41484A] dark:text-slate-300 hover:text-[#062e36] dark:hover:text-white"
+                  ? "bg-[#1a4b84] text-white dark:bg-[#61a615] dark:text-white shadow-sm"
+                  : "text-[#41484A] dark:text-slate-300 hover:text-[#1a4b84] dark:hover:text-white"
               }`}
             >
               Exercises
@@ -198,8 +198,8 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
               href="/patienthub/records" 
               className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
                 pathname === "/patienthub/records"
-                  ? "bg-[#062e36] text-white dark:bg-[#f9ab55] dark:text-[#062e36] shadow-sm"
-                  : "text-[#41484A] dark:text-slate-300 hover:text-[#062e36] dark:hover:text-white"
+                  ? "bg-[#1a4b84] text-white dark:bg-[#61a615] dark:text-white shadow-sm"
+                  : "text-[#41484A] dark:text-slate-300 hover:text-[#1a4b84] dark:hover:text-white"
               }`}
             >
               Health Records
@@ -208,8 +208,8 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
               href="/patienthub/appointments" 
               className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
                 pathname === "/patienthub/appointments"
-                  ? "bg-[#062e36] text-white dark:bg-[#f9ab55] dark:text-[#062e36] shadow-sm"
-                  : "text-[#41484A] dark:text-slate-300 hover:text-[#062e36] dark:hover:text-white"
+                  ? "bg-[#1a4b84] text-white dark:bg-[#61a615] dark:text-white shadow-sm"
+                  : "text-[#41484A] dark:text-slate-300 hover:text-[#1a4b84] dark:hover:text-white"
               }`}
             >
               Appointments
@@ -218,8 +218,8 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
               href="/patienthub/profile" 
               className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
                 pathname === "/patienthub/profile"
-                  ? "bg-[#062e36] text-white dark:bg-[#f9ab55] dark:text-[#062e36] shadow-sm"
-                  : "text-[#41484A] dark:text-slate-300 hover:text-[#062e36] dark:hover:text-white"
+                  ? "bg-[#1a4b84] text-white dark:bg-[#61a615] dark:text-white shadow-sm"
+                  : "text-[#41484A] dark:text-slate-300 hover:text-[#1a4b84] dark:hover:text-white"
               }`}
             >
               Profile
@@ -231,11 +231,11 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
             {/* Theme Toggle Button */}
             <button
               onClick={toggleTheme}
-              className="w-9 h-9 rounded-full hover:bg-[#21444D]/10 dark:hover:bg-white/10 transition-colors flex items-center justify-center cursor-pointer shrink-0"
+              className="w-9 h-9 rounded-full hover:bg-[#1a4b84]/10 dark:hover:bg-white/10 transition-colors flex items-center justify-center cursor-pointer shrink-0"
               title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
             >
               {isDark ? (
-                <Sun className="h-4.5 w-4.5 text-[#f9ab55] fill-[#f9ab55]" />
+                <Sun className="h-4.5 w-4.5 text-[#a8e05f] fill-[#61a615]" />
               ) : (
                 <Moon className="h-4.5 w-4.5 text-slate-700 dark:text-slate-200 fill-current" />
               )}
@@ -245,13 +245,13 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
             {availableProfiles && availableProfiles.length > 1 && (
               <button
                 onClick={() => setShowProfileSelector(true)}
-                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-brand-green/10 dark:bg-[#f9ab55]/15 hover:bg-brand-green/20 dark:hover:bg-[#f9ab55]/25 text-brand-green dark:text-[#f9ab55] border border-brand-green/20 dark:border-[#f9ab55]/30 transition-all text-xs font-black cursor-pointer shadow-2xs group shrink-0"
+                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-brand-green/10 dark:bg-[#61a615]/15 hover:bg-brand-green/20 dark:hover:bg-[#61a615]/25 text-brand-green dark:text-[#a8e05f] border border-brand-green/20 dark:border-[#61a615]/30 transition-all text-xs font-black cursor-pointer shadow-2xs group shrink-0"
                 title="Switch Patient Profile"
                 aria-label="Switch Patient Profile"
               >
-                <SwitchProfilesIcon className="w-4 h-4 text-brand-green dark:text-[#f9ab55] group-hover:rotate-180 transition-transform duration-500" />
+                <SwitchProfilesIcon className="w-4 h-4 text-brand-green dark:text-[#a8e05f] group-hover:rotate-180 transition-transform duration-500" />
                 <span className="hidden md:inline">Switch Profile</span>
-                <span className="text-[10px] font-black bg-brand-green dark:bg-[#f9ab55] text-white dark:text-[#062e36] px-1.5 py-0.5 rounded-full leading-none">
+                <span className="text-[10px] font-black bg-brand-green dark:bg-[#61a615] text-white dark:text-[#1a4b84] px-1.5 py-0.5 rounded-full leading-none">
                   {availableProfiles.length}
                 </span>
               </button>
@@ -279,20 +279,20 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
 
       {/* Tactile Glassmorphism Bottom Navigation Dock - Mobile */}
       <div className="fixed bottom-3 left-0 right-0 z-40 md:hidden px-4 select-none pointer-events-none">
-        <nav className="max-w-md mx-auto pointer-events-auto bg-[#062e36]/95 dark:bg-[#121a1d]/95 backdrop-blur-xl border border-white/15 rounded-full shadow-[0_12px_32px_rgba(6,46,54,0.35)] flex justify-around items-center h-16 px-2">
+        <nav className="max-w-md mx-auto pointer-events-auto bg-[#1a4b84]/95 dark:bg-[#121a1d]/95 backdrop-blur-xl border border-white/15 rounded-full shadow-[0_12px_32px_rgba(6,46,54,0.35)] flex justify-around items-center h-16 px-2">
           
           <Link 
             href="/patienthub/dashboard" 
             className={`flex flex-col items-center justify-center w-14 h-12 rounded-2xl transition-all ${
               pathname === "/patienthub/dashboard" 
-                ? "text-[#f9ab55] font-extrabold" 
+                ? "text-[#a8e05f] font-extrabold" 
                 : "text-slate-300 hover:text-white"
             }`}
           >
             <Home className="h-5 w-5" />
             <span className="text-[9px] tracking-wider uppercase font-black mt-0.5">Home</span>
             {pathname === "/patienthub/dashboard" && (
-              <span className="w-1 h-1 bg-[#f9ab55] rounded-full mt-0.5 animate-pulse" />
+              <span className="w-1 h-1 bg-[#61a615] rounded-full mt-0.5 animate-pulse" />
             )}
           </Link>
           
@@ -300,14 +300,14 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
             href="/patienthub/exercises" 
             className={`flex flex-col items-center justify-center w-14 h-12 rounded-2xl transition-all ${
               pathname === "/patienthub/exercises" 
-                ? "text-[#f9ab55] font-extrabold" 
+                ? "text-[#a8e05f] font-extrabold" 
                 : "text-slate-300 hover:text-white"
             }`}
           >
             <Dumbbell className="h-5 w-5" />
             <span className="text-[9px] tracking-wider uppercase font-black mt-0.5">Workouts</span>
             {pathname === "/patienthub/exercises" && (
-              <span className="w-1 h-1 bg-[#f9ab55] rounded-full mt-0.5 animate-pulse" />
+              <span className="w-1 h-1 bg-[#61a615] rounded-full mt-0.5 animate-pulse" />
             )}
           </Link>
 
@@ -315,14 +315,14 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
             href="/patienthub/records" 
             className={`flex flex-col items-center justify-center w-14 h-12 rounded-2xl transition-all ${
               pathname === "/patienthub/records" 
-                ? "text-[#f9ab55] font-extrabold" 
+                ? "text-[#a8e05f] font-extrabold" 
                 : "text-slate-300 hover:text-white"
             }`}
           >
             <FileText className="h-5 w-5" />
             <span className="text-[9px] tracking-wider uppercase font-black mt-0.5">Records</span>
             {pathname === "/patienthub/records" && (
-              <span className="w-1 h-1 bg-[#f9ab55] rounded-full mt-0.5 animate-pulse" />
+              <span className="w-1 h-1 bg-[#61a615] rounded-full mt-0.5 animate-pulse" />
             )}
           </Link>
 
@@ -330,14 +330,14 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
             href="/patienthub/appointments" 
             className={`flex flex-col items-center justify-center w-14 h-12 rounded-2xl transition-all ${
               pathname === "/patienthub/appointments" 
-                ? "text-[#f9ab55] font-extrabold" 
+                ? "text-[#a8e05f] font-extrabold" 
                 : "text-slate-300 hover:text-white"
             }`}
           >
             <Calendar className="h-5 w-5" />
             <span className="text-[9px] tracking-wider uppercase font-black mt-0.5">Book</span>
             {pathname === "/patienthub/appointments" && (
-              <span className="w-1 h-1 bg-[#f9ab55] rounded-full mt-0.5 animate-pulse" />
+              <span className="w-1 h-1 bg-[#61a615] rounded-full mt-0.5 animate-pulse" />
             )}
           </Link>
 
@@ -345,14 +345,14 @@ function PatientHubContent({ children }: { children: React.ReactNode }) {
             href="/patienthub/profile" 
             className={`flex flex-col items-center justify-center w-14 h-12 rounded-2xl transition-all ${
               pathname === "/patienthub/profile" 
-                ? "text-[#f9ab55] font-extrabold" 
+                ? "text-[#a8e05f] font-extrabold" 
                 : "text-slate-300 hover:text-white"
             }`}
           >
             <User className="h-5 w-5" />
             <span className="text-[9px] tracking-wider uppercase font-black mt-0.5">Profile</span>
             {pathname === "/patienthub/profile" && (
-              <span className="w-1 h-1 bg-[#f9ab55] rounded-full mt-0.5 animate-pulse" />
+              <span className="w-1 h-1 bg-[#61a615] rounded-full mt-0.5 animate-pulse" />
             )}
           </Link>
 
