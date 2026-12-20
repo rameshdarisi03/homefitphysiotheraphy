@@ -19,6 +19,9 @@ export interface Appointment {
   patientEmail: string;
   patientPhone: string;
   patientAddress?: string; // Residential address / locality
+  patientLat?: number;
+  patientLng?: number;
+  patientMapsUrl?: string;
   serviceId: string;
   date: string; // YYYY-MM-DD
   slot: string; // e.g. "09:30 AM"
@@ -206,6 +209,27 @@ export const DEFAULT_CLINIC_CONFIG: ClinicConfig = {
   heroMobileImage: "/images/mobile_cover_teal_option_2.webp",
   customHeroPresets: [],
 };
+
+// Helper: Build Google Maps turn-by-turn directions URL for therapists
+export function buildGoogleMapsDirectionsUrl(app: {
+  patientLat?: number;
+  patientLng?: number;
+  patientMapsUrl?: string;
+  patientAddress?: string;
+}): string | null {
+  if (typeof app.patientLat === "number" && typeof app.patientLng === "number") {
+    return `https://www.google.com/maps/dir/?api=1&destination=${app.patientLat},${app.patientLng}`;
+  }
+  if (app.patientMapsUrl) {
+    return app.patientMapsUrl;
+  }
+  if (app.patientAddress && app.patientAddress.trim().length > 0) {
+    return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+      app.patientAddress.trim()
+    )}`;
+  }
+  return null;
+}
 
 // Helper: Calculate max patient capacity for a given time slot
 export function getSlotCapacity(config: ClinicConfig, slotStr: string): number {
@@ -695,11 +719,19 @@ export async function submitBookingRequest(
     }
 
     // 3. Write booking as pending
-    const sanitizedBooking = {
+    const hasCoords =
+      typeof booking.patientLat === "number" && typeof booking.patientLng === "number";
+    const mapsUrl = hasCoords
+      ? `https://www.google.com/maps/dir/?api=1&destination=${booking.patientLat},${booking.patientLng}`
+      : booking.patientMapsUrl || "";
+
+    const sanitizedBooking: Record<string, any> = {
       patientName: booking.patientName || "Patient",
       patientEmail: booking.patientEmail || "",
       patientPhone: booking.patientPhone || "",
       patientAddress: booking.patientAddress || "",
+      ...(hasCoords ? { patientLat: booking.patientLat, patientLng: booking.patientLng } : {}),
+      ...(mapsUrl ? { patientMapsUrl: mapsUrl } : {}),
       serviceId: booking.serviceId || "General Physiotherapy Consultation",
       date: booking.date,
       slot: booking.slot,

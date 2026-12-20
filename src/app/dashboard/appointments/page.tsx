@@ -23,6 +23,7 @@ import {
   getSlotCapacity,
   DEFAULT_CLINIC_CONFIG,
   getAppointmentsByDate,
+  buildGoogleMapsDirectionsUrl,
   getBlocksByDate,
   isSlotInPast
 } from "@/lib/db";
@@ -981,6 +982,21 @@ export default function DashboardAppointments() {
                       {app.patientAddress}
                     </span>
                   )}
+                  {(() => {
+                    const directionsUrl = buildGoogleMapsDirectionsUrl(app);
+                    if (!directionsUrl) return null;
+                    return (
+                      <a
+                        href={directionsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-brand-green hover:bg-brand-green-hover text-white px-3 py-1 text-[11px] font-bold shadow-xs transition-colors"
+                      >
+                        <MapPin className="h-3 w-3 shrink-0" />
+                        <span>View Directions</span>
+                      </a>
+                    );
+                  })()}
                 </div>
 
                 <div className="bg-brand-bg dark:bg-slate-950 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-850">

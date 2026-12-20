@@ -25,7 +25,8 @@ import {
   generateSlotsForDay,
   getSlotCapacity,
   DEFAULT_CLINIC_CONFIG,
-  isSlotInPast
+  isSlotInPast,
+  buildGoogleMapsDirectionsUrl
 } from "@/lib/db";
 import {
   getPatients,
@@ -1402,6 +1403,22 @@ export default function DaySnapshot() {
                                   <span className="truncate">{app.patientAddress}</span>
                                 </p>
                               )}
+                              {(() => {
+                                const directionsUrl = buildGoogleMapsDirectionsUrl(app);
+                                if (!directionsUrl) return null;
+                                return (
+                                  <a
+                                    href={directionsUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="inline-flex items-center gap-1 mt-1 text-[10px] font-bold text-brand-green hover:underline"
+                                  >
+                                    <MapPin className="w-2.5 h-2.5 shrink-0" />
+                                    <span>View Directions</span>
+                                  </a>
+                                );
+                              })()}
                             </div>
 
                             {/* Status Badge */}

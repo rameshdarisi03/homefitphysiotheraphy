@@ -4,7 +4,7 @@ import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { collection, getDocs, onSnapshot, Timestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import { Appointment, DayBlock, getClinicConfig, ClinicConfig } from "@/lib/db";
+import { Appointment, DayBlock, getClinicConfig, ClinicConfig, buildGoogleMapsDirectionsUrl } from "@/lib/db";
 import { Patient } from "@/lib/patientsDb";
 import { 
   Activity, 
@@ -38,7 +38,8 @@ import {
   BarChart2,
   CalendarCheck,
   AlertTriangle,
-  RefreshCw
+  RefreshCw,
+  MapPin
 } from "lucide-react";
 import FastTrackPatientImportModal from "@/components/dashboard/FastTrackPatientImportModal";
 import { cleanPatientName, isPractoAppointment } from "@/lib/practoSync";
@@ -796,16 +797,29 @@ export default function DashboardOverview() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                  <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 flex-wrap">
                     <span className="text-xs font-semibold text-slate-500">
                       {app.assignedTherapist || app.actionedByName || "Dr. Sourav"}
                     </span>
-                    <Link
-                      href="/dashboard/patients"
-                      className="min-h-[36px] inline-flex items-center px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-brand-green text-xs font-bold text-brand-green transition-all"
-                    >
-                      Case Sheet
-                    </Link>
+                    <div className="flex items-center gap-2">
+                      {buildGoogleMapsDirectionsUrl(app) && (
+                        <a
+                          href={buildGoogleMapsDirectionsUrl(app)!}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-homefit-green/12 border border-homefit-green/30 hover:bg-homefit-green/20 text-xs font-bold text-[#4f8a0f] transition-all"
+                        >
+                          <MapPin className="h-3.5 w-3.5 shrink-0" />
+                          <span>Directions</span>
+                        </a>
+                      )}
+                      <Link
+                        href="/dashboard/patients"
+                        className="min-h-[36px] inline-flex items-center px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-brand-green text-xs font-bold text-brand-green transition-all"
+                      >
+                        Case Sheet
+                      </Link>
+                    </div>
                   </div>
                 </div>
               ))}

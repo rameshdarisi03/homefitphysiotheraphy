@@ -19,6 +19,7 @@ import {
 } from "@/lib/db";
 import { Calendar as CalendarIcon, Clock, User, Phone, Mail, FileText, Loader2, CheckCircle2, AlertCircle, MessageSquare, ChevronDown } from "lucide-react";
 import { getCleanWhatsAppNumber, getPrimaryDialNumber } from "@/lib/phoneUtils";
+import LocationPicker from "@/components/public/LocationPicker";
 
 // Get today's date formatted as YYYY-MM-DD
 function getTodayDateString() {
@@ -53,6 +54,9 @@ function BookingFormContent() {
     patientName: "",
     patientEmail: "",
     patientPhone: "",
+    patientAddress: "",
+    patientLat: undefined as number | undefined,
+    patientLng: undefined as number | undefined,
     serviceId: preselectedService || "General Physiotherapy Consultation",
     date: getTodayDateString(),
     slot: "",
@@ -259,6 +263,9 @@ function BookingFormContent() {
         patientName: formData.patientName,
         patientEmail: formData.patientEmail,
         patientPhone: `${dialCode} ${formData.patientPhone.trim()}`,
+        patientAddress: formData.patientAddress.trim(),
+        patientLat: formData.patientLat,
+        patientLng: formData.patientLng,
         serviceId: formData.serviceId,
         date: formData.date,
         slot: formData.slot,
@@ -519,6 +526,22 @@ function BookingFormContent() {
                     ))}
                   </select>
                 </div>
+
+                <LocationPicker
+                  value={{
+                    address: formData.patientAddress,
+                    lat: formData.patientLat,
+                    lng: formData.patientLng,
+                  }}
+                  onChange={(next) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      patientAddress: next.address,
+                      patientLat: next.lat,
+                      patientLng: next.lng,
+                    }))
+                  }
+                />
 
                 <div>
                   <label className="block text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2">
