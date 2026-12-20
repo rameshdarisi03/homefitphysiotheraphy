@@ -1228,9 +1228,6 @@ export default function DaySnapshot() {
                     • {formattedSelectedDate}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 font-medium">
-                  Quick preview of scheduled patients. Tap any chip to manage or view details.
-                </p>
               </div>
             </div>
 
