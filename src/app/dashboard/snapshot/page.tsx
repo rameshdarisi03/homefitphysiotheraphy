@@ -83,6 +83,7 @@ interface UserProfile {
 export default function DaySnapshot() {
   const [mounted, setMounted] = useState(false);
   const [summaryExpanded, setSummaryExpanded] = useState(false);
+  const [headerCollapsed, setHeaderCollapsed] = useState(false);
   const [selectedDate, setSelectedDate] = useState(() => {
     const today = new Date();
     const year = today.getFullYear();
@@ -1120,96 +1121,124 @@ export default function DaySnapshot() {
 
   return (
     <div className="space-y-4">
-      {/* Compact Header Panel */}
-      <div className="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/80 shadow-2xs space-y-3">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          {/* Row 1: Title + Help Icon */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 relative">
-              <h1
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-                className="text-xl sm:text-2xl font-bold text-brand-green tracking-tight"
-              >
-                Day Snapshot
-              </h1>
-              <button
-                type="button"
-                onClick={handleToggleHelpTip}
-                aria-label="How to use Day Snapshot"
-                className="h-7 w-7 rounded-full bg-brand-green/10 hover:bg-brand-green/20 text-brand-green flex items-center justify-center transition-colors cursor-pointer shrink-0"
-              >
-                <HelpCircle className="h-4 w-4" />
-              </button>
+      {/* Collapsible Header Panel (auto-collapses on scroll to show only date) */}
+      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-2xs overflow-hidden transition-all duration-200">
+        {headerCollapsed ? (
+          <button
+            type="button"
+            onClick={() => setHeaderCollapsed(false)}
+            aria-expanded="false"
+            className="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left cursor-pointer hover:bg-slate-50/70 transition-colors"
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <Calendar className="h-4 w-4 text-brand-green shrink-0" />
+              <span className="text-xs sm:text-sm font-black text-brand-green truncate">
+                {formattedSelectedDate}
+              </span>
             </div>
-          </div>
+            <ChevronDown className="h-4 w-4 text-slate-400 shrink-0" />
+          </button>
+        ) : (
+          <div className="p-4 sm:p-5 space-y-3">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              {/* Row 1: Title + Help Icon + Collapse Button */}
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 relative">
+                  <h1
+                    style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                    className="text-xl sm:text-2xl font-bold text-brand-green tracking-tight"
+                  >
+                    Day Snapshot
+                  </h1>
+                  <button
+                    type="button"
+                    onClick={handleToggleHelpTip}
+                    aria-label="How to use Day Snapshot"
+                    className="h-7 w-7 rounded-full bg-brand-green/10 hover:bg-brand-green/20 text-brand-green flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  >
+                    <HelpCircle className="h-4 w-4" />
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setHeaderCollapsed(true)}
+                  aria-label="Collapse header"
+                  title="Collapse to date only"
+                  className="h-8 w-8 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-500 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                >
+                  <ChevronDown className="h-4 w-4 rotate-180" />
+                </button>
+              </div>
 
-          {/* Date Selector Controls (Full-width on mobile so date is never cropped) */}
-          <div className="flex items-center gap-1.5 w-full lg:w-auto">
-            <button
-              onClick={handlePreviousDay}
-              title="Previous Day"
-              type="button"
-              className="p-2.5 border border-slate-200 rounded-xl hover:bg-brand-bg text-slate-600 hover:text-brand-green transition-all focus:outline-none shrink-0 cursor-pointer"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
+              {/* Date Selector Controls (Full-width on mobile so date is never cropped) */}
+              <div className="flex items-center gap-1.5 w-full lg:w-auto">
+                <button
+                  onClick={handlePreviousDay}
+                  title="Previous Day"
+                  type="button"
+                  className="p-2.5 border border-slate-200 rounded-xl hover:bg-brand-bg text-slate-600 hover:text-brand-green transition-all focus:outline-none shrink-0 cursor-pointer"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
 
-            <div className="relative flex-1 min-w-[140px] lg:flex-none lg:w-44">
-              <Calendar className="absolute left-3 top-2.5 h-4 w-4 text-brand-green pointer-events-none" />
-              <input
-                type="date"
-                value={selectedDate}
-                onChange={(e) => setSelectedDate(e.target.value)}
-                className="w-full rounded-xl border border-slate-200/90 bg-slate-50/70 pl-9 pr-3 py-2 text-xs font-bold outline-none focus:border-brand-green transition-colors text-slate-900"
-              />
+                <div className="relative flex-1 min-w-[140px] lg:flex-none lg:w-44">
+                  <Calendar className="absolute left-3 top-2.5 h-4 w-4 text-brand-green pointer-events-none" />
+                  <input
+                    type="date"
+                    value={selectedDate}
+                    onChange={(e) => setSelectedDate(e.target.value)}
+                    className="w-full rounded-xl border border-slate-200/90 bg-slate-50/70 pl-9 pr-3 py-2 text-xs font-bold outline-none focus:border-brand-green transition-colors text-slate-900"
+                  />
+                </div>
+
+                <button
+                  onClick={handleNextDay}
+                  title="Next Day"
+                  type="button"
+                  className="p-2.5 border border-slate-200 rounded-xl hover:bg-brand-bg text-slate-600 hover:text-brand-green transition-all focus:outline-none shrink-0 cursor-pointer"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+
+                <button
+                  onClick={fetchDayData}
+                  disabled={loading}
+                  title="Refresh snapshot data"
+                  type="button"
+                  className="p-2.5 border border-slate-200 rounded-xl hover:bg-brand-bg text-slate-600 hover:text-brand-green transition-all focus:outline-none shrink-0 cursor-pointer"
+                >
+                  <RotateCw className={`h-4 w-4 ${loading ? "animate-spin text-brand-green" : ""}`} />
+                </button>
+              </div>
             </div>
 
-            <button
-              onClick={handleNextDay}
-              title="Next Day"
-              type="button"
-              className="p-2.5 border border-slate-200 rounded-xl hover:bg-brand-bg text-slate-600 hover:text-brand-green transition-all focus:outline-none shrink-0 cursor-pointer"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
+            {/* Auto-dismissing 2s Help Tip */}
+            {showHelpTip && (
+              <div className="rounded-xl bg-brand-green/8 border border-brand-green/20 px-3 py-2 text-[11px] font-semibold text-brand-green animate-fade-in">
+                Click to select, hold <strong>Shift</strong> for ranges. Right-click or use toolbar to Approve, Reject, or Block.
+              </div>
+            )}
 
-            <button
-              onClick={fetchDayData}
-              disabled={loading}
-              title="Refresh snapshot data"
-              type="button"
-              className="p-2.5 border border-slate-200 rounded-xl hover:bg-brand-bg text-slate-600 hover:text-brand-green transition-all focus:outline-none shrink-0 cursor-pointer"
-            >
-              <RotateCw className={`h-4 w-4 ${loading ? "animate-spin text-brand-green" : ""}`} />
-            </button>
-          </div>
-        </div>
-
-        {/* Auto-dismissing 2s Help Tip */}
-        {showHelpTip && (
-          <div className="rounded-xl bg-brand-green/8 border border-brand-green/20 px-3 py-2 text-[11px] font-semibold text-brand-green animate-fade-in">
-            Click to select, hold <strong>Shift</strong> for ranges. Right-click or use toolbar to Approve, Reject, or Block.
+            {/* Slim 1-Line Stats Strip */}
+            <div className="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/70 px-3 py-1.5 rounded-xl text-[11px] font-bold select-none">
+              <span className="text-slate-600">
+                <strong className="text-slate-900">{totalSlotsCount}</strong> Total
+              </span>
+              <span className="text-slate-300">•</span>
+              <span className="text-brand-green">
+                <strong>{bookedCount}</strong> Booked
+              </span>
+              <span className="text-slate-300">•</span>
+              <span className="text-[#4f8a0f]">
+                <strong>{availableCount}</strong> Open
+              </span>
+              <span className="text-slate-300">•</span>
+              <span className="text-red-500">
+                <strong>{blockedCount}</strong> Blocked
+              </span>
+            </div>
           </div>
         )}
-
-        {/* Slim 1-Line Stats Strip */}
-        <div className="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/70 px-3 py-1.5 rounded-xl text-[11px] font-bold select-none">
-          <span className="text-slate-600">
-            <strong className="text-slate-900">{totalSlotsCount}</strong> Total
-          </span>
-          <span className="text-slate-300">•</span>
-          <span className="text-brand-green">
-            <strong>{bookedCount}</strong> Booked
-          </span>
-          <span className="text-slate-300">•</span>
-          <span className="text-[#4f8a0f]">
-            <strong>{availableCount}</strong> Open
-          </span>
-          <span className="text-slate-300">•</span>
-          <span className="text-red-500">
-            <strong>{blockedCount}</strong> Blocked
-          </span>
-        </div>
       </div>
 
       {/* Collapsible Quick Summary (collapsed by default) */}
@@ -1305,7 +1334,15 @@ export default function DaySnapshot() {
       ) : (
         <div
           ref={containerRef}
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 max-h-[70vh] overflow-y-auto pr-2 pb-16 animate-fade-in"
+          onScroll={(e) => {
+            const top = e.currentTarget.scrollTop;
+            if (top > 40 && !headerCollapsed) {
+              setHeaderCollapsed(true);
+            } else if (top <= 8 && headerCollapsed) {
+              setHeaderCollapsed(false);
+            }
+          }}
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 max-h-[76vh] overflow-y-auto pr-2 pb-28 animate-fade-in"
         >
           {allSlots.map((slot) => {
             const slotData = getSlotData(slot);
@@ -1360,9 +1397,6 @@ export default function DaySnapshot() {
                     )}
                   </div>
 
-                  <span className="text-[10px] text-slate-400 font-bold">
-                    Cap: {slotData.maxCapacity}
-                  </span>
                 </div>
 
                 {/* Body: Booked Patients Cards List */}
@@ -1608,9 +1642,9 @@ export default function DaySnapshot() {
         </div>
       )}
 
-      {/* One-Handed Floating Actions Dock (sits cleanly above bottom nav on mobile) */}
-      {selectedSlots.length > 0 && (
-        <div className="fixed bottom-[76px] md:bottom-6 left-3 right-3 md:left-1/2 md:right-auto md:-translate-x-1/2 z-40 bg-brand-charcoal/95 backdrop-blur-md border border-white/10 text-white rounded-2xl md:rounded-full px-3.5 py-3 md:px-5 md:py-3 shadow-2xl flex flex-col md:flex-row md:items-center gap-2.5 md:gap-4 animate-slide-up md:max-w-[95vw]">
+      {/* One-Handed Floating Actions Dock (portaled to body so it always floats above bottom nav) */}
+      {mounted && selectedSlots.length > 0 && createPortal(
+        <div className="fixed bottom-[76px] md:bottom-6 left-3 right-3 md:left-1/2 md:right-auto md:-translate-x-1/2 z-[60] bg-brand-charcoal/95 backdrop-blur-md border border-white/10 text-white rounded-2xl md:rounded-full px-3.5 py-3 md:px-5 md:py-3 shadow-2xl flex flex-col md:flex-row md:items-center gap-2.5 md:gap-4 animate-slide-up md:max-w-[95vw]">
           <div className="flex items-center justify-between md:justify-start gap-2 text-xs font-black uppercase tracking-wider shrink-0 md:border-r md:border-white/15 md:pr-4">
             <div className="flex items-center gap-2">
               <span className="h-5 min-w-[20px] px-1 bg-[#61a615] text-white rounded-full flex items-center justify-center font-bold text-[10px]">
@@ -1690,7 +1724,8 @@ export default function DaySnapshot() {
               Clear
             </button>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Book for Patient Modal */}
