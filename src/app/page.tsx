@@ -892,7 +892,7 @@ export default function Home() {
       `}</style>
 
       {/* Hero Section: Full-Bleed Panoramic Clinical Cover Canvas */}
-      <section id="home" className="relative overflow-hidden min-h-[500px] lg:min-h-[660px] flex items-center py-14 sm:py-28 text-brand-charcoal bg-slate-950">
+      <section id="home" className="relative overflow-hidden min-h-[calc(100svh-4rem)] flex items-center py-10 sm:py-20 text-brand-charcoal bg-slate-950">
         {/* Mobile Background: Portrait Oriented Cover Canvas */}
         <div 
           className="sm:hidden absolute inset-0 bg-cover bg-no-repeat bg-center opacity-75 transition-all duration-700" 
@@ -1022,6 +1022,66 @@ export default function Home() {
         </div>
       </section>
 
+      {/* About Us Intro Band (Immediately below full-screen Hero) */}
+      <section id="about" className="relative bg-white border-b border-slate-200/70 py-14 sm:py-20 scroll-mt-16 sm:scroll-mt-20 overflow-hidden">
+        <div className="h-1 w-full bg-gradient-to-r from-brand-green to-homefit-green absolute top-0 inset-x-0" />
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="max-w-3xl mx-auto text-center space-y-4 reveal-on-scroll">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-homefit-green bg-homefit-green/10 px-3 py-1 rounded-full">
+              About Us
+            </span>
+            <h2
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-brand-green"
+            >
+              Care Built Around Your Home
+            </h2>
+            <p className="text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed">
+              At <span className="font-bold text-brand-green">Home</span><span className="font-bold text-homefit-green">Fit</span> <span className="font-bold text-brand-green">Physiotherapy</span>, we eliminate the stress of clinic commutes and waiting rooms. Our physiotherapists bring hospital-grade portable equipment and focused 1-on-1 care straight to your doorstep.
+            </p>
+          </div>
+
+          {/* 3 Core Pillars */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-5xl mx-auto reveal-stagger">
+            <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-brand-bg/60 p-4 sm:p-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green">
+                <HeartHandshake className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-brand-green">1-on-1 Doorstep Care</h3>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Uninterrupted personal attention in the comfort and privacy of your home.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-brand-bg/60 p-4 sm:p-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-homefit-green/12 text-homefit-green">
+                <Zap className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-brand-green">Portable Clinical Kit</h3>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                  TENS, IFT, Ultrasound, dry needling, and cupping brought directly to you.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-brand-bg/60 p-4 sm:p-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green">
+                <ShieldCheck className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-brand-green">Root-Cause Recovery</h3>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Evidence-based rehab plans tailored to your daily routine and recovery pace.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Services / Conditions & Treatment Approach Hub */}
       <section id="services" className="py-16 sm:py-20 bg-brand-bg dark:bg-slate-950 scroll-mt-16 sm:scroll-mt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
@@ -1144,67 +1204,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* About Us & Specialists Section (Option A: Centered About Us + 2 Clean Typographic Cards) */}
+      {/* Our Specialists Section (2 Clean Typographic Cards) */}
       <section id="team" className="py-16 sm:py-20 bg-brand-bg dark:bg-slate-950 scroll-mt-16 sm:scroll-mt-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
 
-          {/* About Us Header + Pillars */}
-          <div className="max-w-3xl mx-auto text-center space-y-4 reveal-on-scroll">
+          <div className="max-w-2xl mx-auto text-center space-y-3 reveal-on-scroll">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-homefit-green bg-homefit-green/10 px-3 py-1 rounded-full">
-              About Us
+              Our Specialists
             </span>
             <h2
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-brand-green dark:text-white"
+              className="text-3xl sm:text-4xl font-bold tracking-tight text-brand-green dark:text-white"
             >
-              Care Built Around Your Home
+              Meet Your Physiotherapists
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              At <span className="font-bold text-brand-green dark:text-white">Home</span><span className="font-bold text-homefit-green">Fit</span> <span className="font-bold text-brand-green dark:text-white">Physiotherapy</span>, we eliminate the stress of clinic commutes and waiting rooms. Our physiotherapists bring hospital-grade portable equipment and focused 1-on-1 care straight to your doorstep.
-            </p>
-          </div>
-
-          {/* 3 Pillars */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-5xl mx-auto reveal-stagger">
-            <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green dark:bg-slate-800 dark:text-homefit-green">
-                <HeartHandshake className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-brand-green dark:text-white">1-on-1 Doorstep Care</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                  Uninterrupted personal attention in the comfort and privacy of your home.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-homefit-green/12 text-homefit-green">
-                <Zap className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-brand-green dark:text-white">Portable Clinical Kit</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                  TENS, IFT, Ultrasound, dry needling, and cupping brought directly to you.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green dark:bg-slate-800 dark:text-homefit-green">
-                <ShieldCheck className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-brand-green dark:text-white">Root-Cause Recovery</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                  Evidence-based rehab plans tailored to your daily routine and recovery pace.
-                </p>
-              </div>
-            </div>
           </div>
 
           {/* 2 Balanced Typographic Specialist Cards (No Photos — Mobile Stack, Tablet/Desktop 2-Column) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto items-stretch reveal-stagger">
             {activeDoctors.map((doctor) => {
               const initials = doctor.name
                 .replace(/^Dr\.?\s*/i, "")
