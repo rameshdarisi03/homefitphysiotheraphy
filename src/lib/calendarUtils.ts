@@ -1,5 +1,5 @@
 /**
- * Calendar Link & Event Generation Utilities for Gait Physio Clinic
+ * Calendar Link & Event Generation Utilities for HomeFit Physiotherapy
  * Supports Google Calendar direct deep-links, Apple Calendar / Outlook (.ics), and compact slug encoding.
  */
 
@@ -13,9 +13,9 @@ export interface CalendarEventData {
   clinicAddress?: string;
 }
 
-const CLINIC_NAME = "Gait Physio Clinic";
-const CLINIC_ADDRESS = "Gait Physio Clinic, Near Hope Farm Signal, Whitefield, Bengaluru";
-const CLINIC_PHONE = "+91 89044 56243";
+const CLINIC_NAME = "HomeFit Physiotherapy";
+const CLINIC_ADDRESS = "Home Visit — Varthur, Hoodi, Whitefield, Panathur, Immadihalli & Balagere, Bengaluru";
+const CLINIC_PHONE = "+91 60029 17410";
 
 /**
  * Normalizes appointment date and slot strings into standard Date objects.
@@ -200,7 +200,7 @@ export function generateIcsCalendarData(event: {
   const dtStart = toIcsDate(event.start);
   const dtEnd = toIcsDate(event.end);
   const dtStamp = toIcsDate(new Date());
-  const uid = `gpc_${Date.now()}_${Math.random().toString(36).substring(2, 8)}@gaitphysioclinic.com`;
+  const uid = `hf_${Date.now()}_${Math.random().toString(36).substring(2, 8)}@homefitphysiotheraphy.vercel.app`;
 
   // Escape special iCal characters
   const cleanSummary = event.title.replace(/[\\;,]/g, " ");
@@ -210,7 +210,7 @@ export function generateIcsCalendarData(event: {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Gait Physio Clinic//Appointment Calendar//EN",
+    "PRODID:-//HomeFit Physiotherapy//Home Visit Calendar//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

@@ -1270,16 +1270,6 @@ export default function DashboardAppointments() {
             </div>
 
             {/* Automated Dispatch Indicator */}
-            <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 p-3.5 rounded-2xl text-left space-y-1.5">
-              <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold text-xs">
-                <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                ⚡ Automated Meta WhatsApp & Email Dispatch
-              </div>
-              <p className="text-[11px] text-emerald-700/90 dark:text-emerald-300/80 font-medium leading-relaxed">
-                Official booking confirmation with Google Calendar 1-tap addition will be dispatched instantly via Clinic Bot.
-              </p>
-            </div>
-
             {/* Preview box */}
             <div className="bg-slate-50 dark:bg-slate-950 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 text-left text-xs space-y-1.5 max-h-40 overflow-y-auto overscroll-contain">
               <p className="font-bold text-slate-400 text-[10px] uppercase">Message Preview:</p>
