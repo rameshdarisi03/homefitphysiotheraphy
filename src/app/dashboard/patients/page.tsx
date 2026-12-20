@@ -575,10 +575,15 @@ export default function PatientsPage() {
             patientName: cleanName,
             patientPhone: `${dialCode} ${cleanPhone}`,
             patientEmail: formData.email ? formData.email.trim().toLowerCase() : "",
+            ...(formData.address ? { patientAddress: formData.address.trim() } : {}),
+            ...(typeof formData.lat === "number" && typeof formData.lng === "number"
+              ? { patientLat: formData.lat, patientLng: formData.lng }
+              : {}),
+            ...(formData.mapsUrl ? { patientMapsUrl: formData.mapsUrl } : {}),
             serviceId: formData.treatmentPlan || "General Physiotherapy Consultation",
             date: formattedBookingDate,
             slot: walkInSlot,
-            notes: "Direct in-clinic walk-in registered at reception.",
+            notes: "Direct home-visit session logged during patient registration.",
             status: "approved",
             type: "walk-in",
             assignedTherapist: formData.therapistName,
@@ -1757,9 +1762,9 @@ export default function PatientsPage() {
                   />
                 </div>
 
-                {/* In-Clinic Walk-in Session Toggle */}
+                {/* Log Today's Home Visit Toggle */}
                 <div className="col-span-2 pt-2 border-t border-slate-100 dark:border-slate-850 space-y-3">
-                  <div className="flex items-center justify-between p-3.5 rounded-2xl bg-teal-50/80 dark:bg-teal-950/40 border border-teal-200/80 dark:border-teal-800/60">
+                  <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#f2f9e8] border border-[#cde4aa]">
                     <div className="flex items-center gap-3">
                       <input
                         type="checkbox"
@@ -1783,16 +1788,16 @@ export default function PatientsPage() {
                         className="h-4.5 w-4.5 rounded border-slate-300 text-teal-600 focus:ring-teal-500 accent-teal-600 cursor-pointer"
                       />
                       <label htmlFor="walkInCheck" className="cursor-pointer select-none">
-                        <span className="block text-xs font-black text-teal-950 dark:text-teal-200">
-                          In-Clinic Walk-in (Block Today&apos;s Treatment Bay)
+                        <span className="block text-xs font-black text-[#1a4b84]">
+                          Log Today&apos;s Home Visit (Auto-Approved)
                         </span>
-                        <span className="block text-[11px] font-semibold text-teal-700 dark:text-teal-400">
-                          Patient is physically in the clinic. Automatically logs an approved session on today&apos;s roster.
+                        <span className="block text-[11px] font-semibold text-[#4f8a0f]">
+                          Adds a confirmed home-visit session to today&apos;s schedule.
                         </span>
                       </label>
                     </div>
 
-                    <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-teal-200/70 dark:bg-teal-900/60 text-teal-800 dark:text-teal-200 shrink-0">
+                    <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#61a615]/15 text-[#4f8a0f] shrink-0">
                       ⚡ Walk-in
                     </span>
                   </div>
