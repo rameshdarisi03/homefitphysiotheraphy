@@ -131,21 +131,38 @@ export function PatientAuthProvider({ children }: { children: React.ReactNode })
       const cleanPhoneDigits = storedPhone.replace(/\D/g, "").slice(-10);
 
       // Tier 1: Infallible Serverless REST API lookup (bypasses all client Firestore security limits)
+      let apiConfirmedEmpty = false;
       try {
         const params = new URLSearchParams();
         if (cleanPhoneDigits) params.set("phone", cleanPhoneDigits);
         if (uid) params.set("uid", uid);
         if (email) params.set("email", email);
 
-        const res = await fetch(`/api/patient/profiles?${params.toString()}`);
+        const res = await fetch(`/api/patient/profiles?${params.toString()}`, {
+          cache: "no-store",
+        });
         if (res.ok) {
           const data = await res.json();
-          if (data?.success && Array.isArray(data.profiles) && data.profiles.length > 0) {
-            return data.profiles;
+          if (data?.success && Array.isArray(data.profiles)) {
+            if (data.profiles.length > 0) {
+              return data.profiles;
+            }
+            apiConfirmedEmpty = true;
           }
         }
       } catch (apiErr) {
         console.warn("[lookupAllPatientProfiles] Serverless API lookup warning:", apiErr);
+      }
+
+      // If network/API failed (offline or transient error) and we have cached profiles, keep them instead of logging out!
+      if (!apiConfirmedEmpty && typeof window !== "undefined") {
+        try {
+          const cached = localStorage.getItem("gpc_available_profiles");
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
       }
 
       // Tier 2: Direct Document Lookup by UID (e.g. if fbUser.uid is the patient document ID)
@@ -298,6 +315,9 @@ export function PatientAuthProvider({ children }: { children: React.ReactNode })
 
   // Central Initializer: runs ONCE on app mount
   useEffect(() => {
+    let cancelled = false;
+    let unsubscribe: (() => void) | null = null;
+
     // 1. Instant Fast Path from Local Storage Cache (0ms render)
     if (typeof window !== "undefined") {
       try {
@@ -322,42 +342,110 @@ export function PatientAuthProvider({ children }: { children: React.ReactNode })
       } catch (e) {}
     }
 
-    ensureLocalPersistence();
+    // 2. Ensure local persistence is ready BEFORE attaching auth listener (prevents false logout on cold launch)
+    (async () => {
+      await ensureLocalPersistence();
+      if (cancelled) return;
 
-    // 2. Single Unified Auth Listener
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      setUser(currentUser);
+      unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+        if (cancelled) return;
+        setUser(currentUser);
 
-      if (currentUser) {
-        // Look up verified patient profiles in Firestore
-        const profiles = await lookupAllPatientProfiles(currentUser);
+        if (currentUser) {
+          // Look up verified patient profiles in Firestore (falls back to cache on transient network errors)
+          const profiles = await lookupAllPatientProfiles(currentUser);
+          if (cancelled) return;
 
-        if (profiles.length > 0) {
-          setAvailableProfiles(profiles);
-          if (typeof window !== "undefined") {
-            localStorage.setItem("gpc_available_profiles", JSON.stringify(profiles));
+          if (profiles.length > 0) {
+            setAvailableProfiles(profiles);
+            if (typeof window !== "undefined") {
+              localStorage.setItem("gpc_available_profiles", JSON.stringify(profiles));
+            }
+
+            // Determine which profile is active
+            const storedActiveId = typeof window !== "undefined" 
+              ? localStorage.getItem("gpc_active_patient_id") 
+              : null;
+
+            let chosenProfile = profiles.find((p) => p.id === storedActiveId);
+            if (!chosenProfile) {
+              chosenProfile = profiles.find((p) => p.isPrimaryAccount) ||
+                              profiles.find((p) => p.email?.toLowerCase() === currentUser.email?.toLowerCase()) ||
+                              profiles[0];
+            }
+
+            // Check if clinic explicitly revoked or disabled access
+            const isAccessRevoked = 
+              (chosenProfile.status as string) === "inactive" || 
+              (chosenProfile.status as string) === "revoked" ||
+              (chosenProfile.status as string) === "suspended";
+
+            if (isAccessRevoked) {
+              setPatient(null);
+              setAvailableProfiles([]);
+              if (typeof window !== "undefined") {
+                localStorage.removeItem("gpc_patient");
+                localStorage.removeItem("gpc_available_profiles");
+                localStorage.removeItem("gpc_active_patient_id");
+              }
+              await signOut(auth);
+              setError("Your Patient Hub access has been disabled by the clinic.");
+              setLoading(false);
+              return;
+            }
+
+            // Patient is valid! If newly logging in, ensure activated & linked
+            if (chosenProfile.id && (!chosenProfile.activated || chosenProfile.authUid !== currentUser.uid)) {
+              chosenProfile.activated = true;
+              chosenProfile.authUid = currentUser.uid;
+              syncPatientActivation({
+                patientId: chosenProfile.id,
+                authUid: currentUser.uid,
+                email: currentUser.email || undefined,
+              });
+              updateDoc(doc(db, "patients", chosenProfile.id), {
+                authUid: currentUser.uid,
+                activated: true,
+              }).catch(() => {});
+            }
+
+            setPatient(chosenProfile);
+            setActiveProfileId(chosenProfile.id || null);
+            if (typeof window !== "undefined") {
+              localStorage.setItem("gpc_patient", JSON.stringify(chosenProfile));
+              if (chosenProfile.id) {
+                localStorage.setItem("gpc_active_patient_id", chosenProfile.id);
+              }
+            }
+
+            // If account has > 1 profile, and this is the very first time entering in this browser session
+            if (profiles.length > 1 && typeof window !== "undefined" && !sessionStorage.getItem("gpc_profile_selected_session")) {
+              setShowProfileSelector(true);
+              sessionStorage.setItem("gpc_profile_selected_session", "true");
+            }
+          } else {
+            // Only clear if we didn't have a valid cached patient matching this user (prevents transient logout)
+            const cachedRaw = typeof window !== "undefined" ? localStorage.getItem("gpc_patient") : null;
+            if (!cachedRaw) {
+              setPatient(null);
+              setAvailableProfiles([]);
+              if (typeof window !== "undefined") {
+                localStorage.removeItem("gpc_patient");
+                localStorage.removeItem("gpc_available_profiles");
+                localStorage.removeItem("gpc_active_patient_id");
+              }
+              if (typeof window !== "undefined" && !window.location.pathname.startsWith("/patienthub/login")) {
+                await signOut(auth);
+              }
+            }
           }
-
-          // Determine which profile is active
-          const storedActiveId = typeof window !== "undefined" 
-            ? localStorage.getItem("gpc_active_patient_id") 
-            : null;
-
-          let chosenProfile = profiles.find((p) => p.id === storedActiveId);
-          if (!chosenProfile) {
-            // Priority: Primary account owner, or direct email match, or first
-            chosenProfile = profiles.find((p) => p.isPrimaryAccount) ||
-                            profiles.find((p) => p.email?.toLowerCase() === currentUser.email?.toLowerCase()) ||
-                            profiles[0];
-          }
-
-          // Check if clinic explicitly revoked or disabled access
-          const isAccessRevoked = 
-            (chosenProfile.status as string) === "inactive" || 
-            (chosenProfile.status as string) === "revoked" ||
-            (chosenProfile.status as string) === "suspended";
-
-          if (isAccessRevoked) {
+        } else {
+          // Signed out: wait for authStateReady so cold-start persistence never causes a false logout
+          try {
+            await auth.authStateReady();
+          } catch {}
+          if (cancelled) return;
+          if (!auth.currentUser) {
             setPatient(null);
             setAvailableProfiles([]);
             if (typeof window !== "undefined") {
@@ -365,68 +453,17 @@ export function PatientAuthProvider({ children }: { children: React.ReactNode })
               localStorage.removeItem("gpc_available_profiles");
               localStorage.removeItem("gpc_active_patient_id");
             }
-            await signOut(auth);
-            setError("Your Patient Hub access has been disabled by the clinic.");
-            return;
-          }
-
-          // Patient is valid! If newly logging in, ensure activated & linked
-          if (chosenProfile.id && (!chosenProfile.activated || chosenProfile.authUid !== currentUser.uid)) {
-            chosenProfile.activated = true;
-            chosenProfile.authUid = currentUser.uid;
-            syncPatientActivation({
-              patientId: chosenProfile.id,
-              authUid: currentUser.uid,
-              email: currentUser.email || undefined,
-            });
-            updateDoc(doc(db, "patients", chosenProfile.id), {
-              authUid: currentUser.uid,
-              activated: true,
-            }).catch(() => {});
-          }
-
-          setPatient(chosenProfile);
-          setActiveProfileId(chosenProfile.id || null);
-          if (typeof window !== "undefined") {
-            localStorage.setItem("gpc_patient", JSON.stringify(chosenProfile));
-            if (chosenProfile.id) {
-              localStorage.setItem("gpc_active_patient_id", chosenProfile.id);
-            }
-          }
-
-          // If account has > 1 profile, and this is the very first time entering in this browser session
-          if (profiles.length > 1 && typeof window !== "undefined" && !sessionStorage.getItem("gpc_profile_selected_session")) {
-            setShowProfileSelector(true);
-            sessionStorage.setItem("gpc_profile_selected_session", "true");
-          }
-        } else {
-          // No profile found yet for this currentUser
-          setPatient(null);
-          setAvailableProfiles([]);
-          if (typeof window !== "undefined") {
-            localStorage.removeItem("gpc_patient");
-            localStorage.removeItem("gpc_available_profiles");
-            localStorage.removeItem("gpc_active_patient_id");
-          }
-          // Do NOT sign out immediately if user is on login page (they may be in the middle of linking activation code)
-          if (typeof window !== "undefined" && !window.location.pathname.startsWith("/patienthub/login")) {
-            await signOut(auth);
           }
         }
-      } else {
-        setPatient(null);
-        setAvailableProfiles([]);
-        if (typeof window !== "undefined") {
-          localStorage.removeItem("gpc_patient");
-          localStorage.removeItem("gpc_available_profiles");
-          localStorage.removeItem("gpc_active_patient_id");
-        }
-      }
 
-      setLoading(false);
-    });
+        setLoading(false);
+      });
+    })();
 
-    return () => unsubscribe();
+    return () => {
+      cancelled = true;
+      if (unsubscribe) unsubscribe();
+    };
   }, []);
 
   // Action: Google OAuth Sign-In
