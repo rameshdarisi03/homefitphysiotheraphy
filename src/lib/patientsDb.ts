@@ -79,7 +79,9 @@ export const FAMILY_RELATIONSHIPS: FamilyRelationship[] = [
 export interface Consultation {
   id?: string;
   date: string;              // DD-MM-YYYY
-  summary: string;           // Brief summary
+  summary: string;           // Patient-visible summary (plus SOAP notes only if explicitly opted in)
+  privateSoapNotes?: string; // Doctor-only private SOAP / internal clinical notes
+  includeSoapInPatientReport?: boolean; // Whether SOAP notes were explicitly shared with patient
   notesFileId?: string;      // Google Drive File ID containing detailed session notes text
   notesWebViewLink?: string; // View link in Drive
   therapistName: string;

@@ -127,6 +127,8 @@ interface Consultation {
   id: string;
   date: string;
   summary: string;
+  privateSoapNotes?: string;
+  includeSoapInPatientReport?: boolean;
   therapistName: string;
 }
 
@@ -311,6 +313,8 @@ export default function PatientDetailClient({ id }: { id: string }) {
 
   // New consultation log / upload form states
   const [notes, setNotes] = useState("");
+  const [privateSoapNotes, setPrivateSoapNotes] = useState("");
+  const [includeSoapInPatientReport, setIncludeSoapInPatientReport] = useState(false);
   const [visitDate, setVisitDate] = useState("");
   const [maxDateStr, setMaxDateStr] = useState("");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -682,7 +686,7 @@ PLAN:
 • Treatment / Modalities Given: 
 • Home Exercise Prescriptions: 
 • Next Review Date: `;
-    setNotes(template);
+    setPrivateSoapNotes(template);
   };
 
   const insertPackageSkeleton = () => {
@@ -1285,8 +1289,8 @@ PLAN:
 
   const handleLogVisit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!notes && !selectedFile) {
-      setFormError("Please write consultation notes or select a file to upload.");
+    if (!notes.trim() && !privateSoapNotes.trim() && !selectedFile) {
+      setFormError("Please write patient notes, private SOAP notes, or attach a file.");
       return;
     }
 
@@ -1351,7 +1355,14 @@ PLAN:
       }
 
       // 2. Log Consultation session in Firestore client-side
-      if (notes) {
+      const cleanPatientNotes = notes.trim();
+      const cleanSoapNotes = privateSoapNotes.trim();
+      const patientVisibleSummary =
+        includeSoapInPatientReport && cleanSoapNotes
+          ? [cleanPatientNotes, cleanSoapNotes].filter(Boolean).join("\n\n")
+          : cleanPatientNotes;
+
+      if (cleanPatientNotes || cleanSoapNotes) {
         console.log("[Detail Page] Logging session details to Firestore...");
         
         let loggingTherapist = patient?.therapistName || defaultTherapist;
@@ -1365,12 +1376,14 @@ PLAN:
 
         await addConsultation(id, {
           date: formattedDate,
-          summary: notes,
+          summary: patientVisibleSummary,
+          ...(cleanSoapNotes ? { privateSoapNotes: cleanSoapNotes } : {}),
+          includeSoapInPatientReport,
           therapistName: loggingTherapist,
         });
 
         // Auto-generate and upload unified consultation sheet if Drive folder is linked
-        if (patient?.googleDriveFolderId) {
+        if (patient?.googleDriveFolderId && patientVisibleSummary) {
           try {
             const hasExercises = Boolean(activePrescription?.exercises && activePrescription.exercises.length > 0);
             const rxDoc = buildUnifiedPrescriptionPdf({
@@ -1379,7 +1392,7 @@ PLAN:
               dateStr: formattedDate,
               therapistName: loggingTherapist,
               durationDays: activePrescription?.durationDays || 14,
-              consultationSummary: notes,
+              consultationSummary: patientVisibleSummary,
               generalNotes: hasExercises ? activePrescription?.generalNotes : undefined,
               exercises: hasExercises ? activePrescription?.exercises : [],
               diagnosis: patient.treatmentPlan,
@@ -1417,7 +1430,7 @@ PLAN:
         }
 
         // Dispatch Consultation & Prescription Report PDF to patient email (strictly for clinical notes)
-        if (patient?.email && patient.email.includes("@")) {
+        if (patient?.email && patient.email.includes("@") && patientVisibleSummary) {
           try {
             const hasExercises = Boolean(activePrescription?.exercises && activePrescription.exercises.length > 0);
             const rxDoc = buildUnifiedPrescriptionPdf({
@@ -1426,7 +1439,7 @@ PLAN:
               dateStr: formattedDate,
               therapistName: loggingTherapist,
               durationDays: activePrescription?.durationDays || 14,
-              consultationSummary: notes,
+              consultationSummary: patientVisibleSummary,
               generalNotes: hasExercises ? activePrescription?.generalNotes : undefined,
               exercises: hasExercises ? activePrescription?.exercises : [],
               diagnosis: patient.treatmentPlan,
@@ -1446,7 +1459,7 @@ PLAN:
                   date: formattedDate,
                   therapistName: loggingTherapist,
                   diagnosis: patient.treatmentPlan,
-                  summary: notes,
+                  summary: patientVisibleSummary,
                   exercisesCount: hasExercises ? activePrescription?.exercises?.length : 0,
                   pdfBase64,
                 },
@@ -1486,6 +1499,8 @@ PLAN:
       // Success Reset
       setFormSuccess("Session logged and files synced successfully!");
       setNotes("");
+      setPrivateSoapNotes("");
+      setIncludeSoapInPatientReport(false);
       setSelectedFile(null);
       // Reset file and camera input values
       const fileInput = document.getElementById("file-input") as HTMLInputElement;
@@ -3163,23 +3178,75 @@ Warm regards,
                       </div>
                     )}
 
-                    <div className="flex items-center justify-between px-1">
-                      <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        Clinical Notes
-                      </label>
-                      {notes.length > 0 && (
-                        <span className="text-[10px] text-slate-400 font-semibold">
-                          {notes.length} chars
-                        </span>
-                      )}
+                    {/* Box 1: Patient-Visible Notes */}
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 px-1">
+                        <label className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#1a4b84]">
+                          <span>Patient Notes</span>
+                          <span className="px-1.5 py-0.5 rounded-full bg-[#f2f9e8] text-[#4f8a0f] border border-[#cde4aa] text-[9px] font-extrabold normal-case tracking-normal">
+                            Visible to Patient
+                          </span>
+                        </label>
+                        {notes.length > 0 && (
+                          <span className="text-[10px] text-slate-400 font-semibold">
+                            {notes.length} chars
+                          </span>
+                        )}
+                      </div>
+                      <textarea
+                        placeholder="Write guidance, home exercises, or recovery notes the patient should see..."
+                        rows={isEditorExpanded ? 10 : 4}
+                        value={notes}
+                        onChange={(e) => setNotes(e.target.value)}
+                        className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3.5 sm:p-4 text-sm font-sans font-medium outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/10 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 leading-relaxed transition-all"
+                      />
                     </div>
-                    <textarea
-                      placeholder="Write session notes, ROM, pain score, or tap 'Scan Case Sheet' below..."
-                      rows={isEditorExpanded ? 14 : 6}
-                      value={notes}
-                      onChange={(e) => setNotes(e.target.value)}
-                      className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3.5 sm:p-4 text-sm font-sans font-medium outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/10 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 leading-relaxed transition-all"
-                    />
+
+                    {/* Box 2: Private Therapist SOAP Notes */}
+                    <div className="space-y-1.5 pt-2">
+                      <div className="flex items-center justify-between gap-2 px-1">
+                        <label className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                          <Lock className="w-3 h-3 text-amber-600 shrink-0" />
+                          <span>SOAP / Internal Notes</span>
+                          <span className={`px-1.5 py-0.5 rounded-full text-[9px] font-extrabold normal-case tracking-normal border ${
+                            includeSoapInPatientReport
+                              ? "bg-[#f2f9e8] text-[#4f8a0f] border-[#cde4aa]"
+                              : "bg-amber-50 text-amber-700 border-amber-200"
+                          }`}>
+                            {includeSoapInPatientReport ? "Included for Patient" : "Doctor Only"}
+                          </span>
+                        </label>
+                        {privateSoapNotes.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => setPrivateSoapNotes("")}
+                            className="text-[10px] font-bold text-slate-400 hover:text-rose-500 cursor-pointer"
+                          >
+                            Clear
+                          </button>
+                        )}
+                      </div>
+                      <textarea
+                        placeholder="Private clinical observations, ROM, special tests, or tap 'SOAP' above..."
+                        rows={isEditorExpanded ? 10 : 4}
+                        value={privateSoapNotes}
+                        onChange={(e) => setPrivateSoapNotes(e.target.value)}
+                        className="w-full rounded-2xl border border-amber-200/80 dark:border-slate-700 bg-amber-50/30 dark:bg-slate-950 p-3.5 sm:p-4 text-sm font-sans font-medium outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/10 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 leading-relaxed transition-all"
+                      />
+
+                      {/* Opt-in Checkbox (unchecked by default) */}
+                      <label className="flex items-start gap-2.5 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200/70 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={includeSoapInPatientReport}
+                          onChange={(e) => setIncludeSoapInPatientReport(e.target.checked)}
+                          className="mt-0.5 h-4 w-4 rounded accent-[#4f8a0f] cursor-pointer shrink-0"
+                        />
+                        <span className="text-[11px] font-semibold text-slate-600 leading-snug">
+                          Include SOAP notes in <strong className="text-slate-800">Patient Hub & Prescription PDF</strong>
+                        </span>
+                      </label>
+                    </div>
                   </div>
 
                   {/* Slim Attachment Bar (AI Case Sheet Scanner hidden for now) */}
@@ -3368,11 +3435,43 @@ Warm regards,
                               </div>
                             </div>
 
-                            <p className={`text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-pre-wrap leading-relaxed ${
-                              !isExpanded && isLong ? "line-clamp-3" : ""
-                            }`}>
-                              {consult.summary}
-                            </p>
+                            <div className="space-y-2.5">
+                              {consult.summary ? (
+                                <div>
+                                  <span className="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider text-[#4f8a0f] bg-[#f2f9e8] border border-[#cde4aa] px-2 py-0.5 rounded-full mb-1">
+                                    Patient Notes
+                                  </span>
+                                  <p className={`text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-pre-wrap leading-relaxed ${
+                                    !isExpanded && isLong ? "line-clamp-3" : ""
+                                  }`}>
+                                    {consult.summary}
+                                  </p>
+                                </div>
+                              ) : null}
+
+                              {consult.privateSoapNotes ? (
+                                <div className="rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-800/50 p-3">
+                                  <div className="flex items-center gap-1.5 mb-1">
+                                    <Lock className="w-3 h-3 text-amber-600 shrink-0" />
+                                    <span className="text-[9px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                                      Private SOAP Notes
+                                    </span>
+                                    <span className={`px-1.5 py-0.5 rounded-full text-[8.5px] font-extrabold border ${
+                                      consult.includeSoapInPatientReport
+                                        ? "bg-[#f2f9e8] text-[#4f8a0f] border-[#cde4aa]"
+                                        : "bg-white text-amber-700 border-amber-200"
+                                    }`}>
+                                      {consult.includeSoapInPatientReport ? "Shared with Patient" : "Doctor Only"}
+                                    </span>
+                                  </div>
+                                  <p className={`text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-pre-wrap leading-relaxed ${
+                                    !isExpanded && consult.privateSoapNotes.length > 220 ? "line-clamp-3" : ""
+                                  }`}>
+                                    {consult.privateSoapNotes}
+                                  </p>
+                                </div>
+                              ) : null}
+                            </div>
 
                             <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
                               <div className="flex items-center gap-1.5">
