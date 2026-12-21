@@ -23,6 +23,7 @@ import {
   Video
 } from "lucide-react";
 import { FEATURES } from "@/lib/features";
+import { getClinicConfig } from "@/lib/db";
 import InstallManagementAppButton from "@/components/dashboard/InstallManagementAppButton";
 import { auth } from "@/lib/firebase";
 import { onAuthStateChanged } from "firebase/auth";
@@ -45,6 +46,35 @@ export default function DashboardLayout({
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(!isLoginPage);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showRecoveryStories, setShowRecoveryStories] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    getClinicConfig()
+      .then((cfg) => {
+        if (active) setShowRecoveryStories(cfg?.showRecoveryStories === true);
+      })
+      .catch(() => {});
+
+    const handleConfigUpdated = (e: Event) => {
+      const detail = (e as CustomEvent)?.detail;
+      if (detail && typeof detail.showRecoveryStories === "boolean") {
+        setShowRecoveryStories(detail.showRecoveryStories);
+      } else {
+        getClinicConfig()
+          .then((cfg) => {
+            if (active) setShowRecoveryStories(cfg?.showRecoveryStories === true);
+          })
+          .catch(() => {});
+      }
+    };
+
+    window.addEventListener("homefit_config_updated", handleConfigUpdated);
+    return () => {
+      active = false;
+      window.removeEventListener("homefit_config_updated", handleConfigUpdated);
+    };
+  }, []);
 
   useEffect(() => {
     if (isLoginPage) return;
@@ -129,7 +159,9 @@ export default function DashboardLayout({
     { name: "Patients Database", href: "/dashboard/patients", icon: Users, role: "all" },
     { name: "Schedule Blocks", href: "/dashboard/blocks", icon: Clock, role: "all" },
     { name: "Exercise Library", href: "/dashboard/exercises", icon: Dumbbell, role: "all" },
-    { name: "Recovery Stories", href: "/dashboard/stories", icon: Video, role: "all" },
+    ...(showRecoveryStories
+      ? [{ name: "Recovery Stories", href: "/dashboard/stories", icon: Video, role: "all" }]
+      : []),
     ...(FEATURES.enableModularInvoicing
       ? [{ name: "Invoices & Billing", href: "/dashboard/invoices", icon: Receipt, role: "admin" }]
       : []),
@@ -272,10 +304,10 @@ export default function DashboardLayout({
       {/* Main Panel Content Area */}
       <div className="flex flex-1 flex-col overflow-hidden">
         {/* Mobile Header Bar */}
-        <header className="flex h-16 items-center justify-between border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 sm:px-6 md:px-8 shrink-0">
+        <header className="flex h-16 items-center justify-end border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 sm:px-6 md:px-8 shrink-0">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="text-slate-500 focus:outline-none hover:text-slate-700 md:hidden"
+            className="hidden"
           >
             <Menu className="h-6 w-6" />
           </button>

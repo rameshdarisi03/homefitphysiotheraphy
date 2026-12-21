@@ -243,7 +243,7 @@ export async function sendWhatsAppPatientOnboarding(params: {
 }): Promise<SendWhatsAppResult> {
   const cleanPhone = getCleanWhatsAppNumber(params.patientPhone);
   const portalUrl = `${BASE_URL}/patienthub/login?code=${params.activationCode}`;
-  const patientId = params.patientId || "GPC-PATIENT";
+  const patientId = params.patientId || "HFP-PATIENT";
 
   // In the Meta-Approved Template (patient_welcome_gpc):
   // Header: Welcome to Gait Physio Clinic
@@ -303,7 +303,7 @@ export async function sendWhatsAppOtpCode(params: {
   otp: string;
 }): Promise<SendWhatsAppResult> {
   const cleanPhone = getCleanWhatsAppNumber(params.patientPhone);
-  const patientId = params.patientId || "GPC-PATIENT";
+  const patientId = params.patientId || "HFP-PATIENT";
 
   // Tier 1: Dedicated official authentication template (patient_authcode_gpc)
   // Approved in "en" with native Copy Code button

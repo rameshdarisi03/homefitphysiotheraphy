@@ -195,7 +195,7 @@ export default function LinkFamilyMemberModal({
                 <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
-                  placeholder="Type name, phone (e.g. 98765...), or ID (GPC-...)"
+                  placeholder="Type name, phone (e.g. 98765...), or ID (HFP-...)"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="w-full pl-9 pr-9 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-brand-green transition-colors"

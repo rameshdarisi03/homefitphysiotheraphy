@@ -23,6 +23,7 @@ import {
   FileVideo
 } from "lucide-react";
 import Link from "next/link";
+import { getClinicConfig } from "@/lib/db";
 import { RecoveryStory, recoveryStories as defaultStories } from "@/data/stories";
 import StoryVideoModal from "@/components/public/StoryVideoModal";
 import { 
@@ -43,6 +44,7 @@ const CATEGORIES = [
 export default function DashboardStoriesPage() {
   const [stories, setStories] = useState<RecoveryStory[]>(defaultStories);
   const [loading, setLoading] = useState(true);
+  const [storiesEnabled, setStoriesEnabled] = useState<boolean | null>(null);
   const [saving, setSaving] = useState(false);
   const [actionSuccess, setActionSuccess] = useState<string | null>(null);
 
@@ -60,12 +62,24 @@ export default function DashboardStoriesPage() {
   const [previewStory, setPreviewStory] = useState<RecoveryStory | null>(null);
 
   useEffect(() => {
+    let active = true;
+    getClinicConfig()
+      .then((cfg) => {
+        if (active) setStoriesEnabled(cfg?.showRecoveryStories === true);
+      })
+      .catch(() => {
+        if (active) setStoriesEnabled(false);
+      });
+
     seedDefaultStoriesIfEmpty();
     const unsub = subscribeRecoveryStories((liveStories) => {
       setStories(liveStories);
       setLoading(false);
     });
-    return () => unsub();
+    return () => {
+      active = false;
+      unsub();
+    };
   }, []);
 
   const openNewStoryModal = () => {
@@ -222,6 +236,37 @@ export default function DashboardStoriesPage() {
     const updated = { ...story, featured: !story.featured };
     await saveRecoveryStory(updated);
   };
+
+  if (storiesEnabled === null) {
+    return (
+      <div className="flex h-[50vh] items-center justify-center text-slate-500 text-xs font-semibold">
+        <Loader2 className="h-5 w-5 animate-spin text-brand-green mr-2" />
+        <span>Loading...</span>
+      </div>
+    );
+  }
+
+  if (!storiesEnabled) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[55vh] text-center p-6 bg-white border border-slate-200 rounded-3xl max-w-md mx-auto shadow-sm space-y-4">
+        <div className="h-14 w-14 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400">
+          <EyeOff className="h-7 w-7" />
+        </div>
+        <div className="space-y-1">
+          <h2 className="text-lg font-extrabold text-brand-green">Recovery Stories Hidden</h2>
+          <p className="text-xs text-slate-500">
+            Stories are currently turned off in Clinic Settings.
+          </p>
+        </div>
+        <Link
+          href="/dashboard/settings"
+          className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-brand-green hover:bg-brand-green-hover text-white text-xs font-bold transition-colors"
+        >
+          Open Settings
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8 font-['Inter',sans-serif]">

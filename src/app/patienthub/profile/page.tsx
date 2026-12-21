@@ -56,7 +56,7 @@ export default function ProfilePage() {
             {patientName}
           </h1>
           <p className="text-xs text-[#4f8a0f] dark:text-[#61a615] font-extrabold tracking-wider uppercase mt-1">
-            Care ID: {patient?.id ? patient.id.slice(0, 10).toUpperCase() : "GPC-PATIENT"}
+            Care ID: {patient?.id ? patient.id.slice(0, 10).toUpperCase() : "HFP-PATIENT"}
           </p>
         </div>
 

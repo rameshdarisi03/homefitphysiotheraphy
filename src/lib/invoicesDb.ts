@@ -66,11 +66,11 @@ export const CLINICAL_SERVICES_PRESETS = [
 const INVOICES_COLLECTION = "invoices";
 
 /**
- * Generate next invoice number e.g., GPC-INV-8821
+ * Generate next invoice number e.g., HFP-INV-8821
  */
 export function generateInvoiceNumber(): string {
   const randomNum = Math.floor(1000 + Math.random() * 9000);
-  return `GPC-INV-${randomNum}`;
+  return `HFP-INV-${randomNum}`;
 }
 
 /**
@@ -316,7 +316,10 @@ export function subscribePatientInvoices(
     const cleanStr = identifier.trim();
     if (cleanStr.includes("@")) {
       targetEmail = cleanStr.toLowerCase();
-    } else if (cleanStr.toUpperCase().startsWith("GPC-")) {
+    } else if (
+      cleanStr.toUpperCase().startsWith("HFP-") ||
+      cleanStr.toUpperCase().startsWith("GPC-")
+    ) {
       targetPid = cleanStr.toUpperCase();
     } else {
       const digits = cleanStr.replace(/\D/g, "");
@@ -410,7 +413,11 @@ export function subscribePatientInvoices(
 
           // Rule 2: Non-guest mismatch isolation
           if (invPid && targetPid && invPid !== targetPid) {
-            const isCorruptedOrGuest = invPid.startsWith("GPC-GPC-") || invPid === "GPC-GUEST";
+            const isCorruptedOrGuest =
+              invPid.startsWith("HFP-HFP-") ||
+              invPid === "HFP-GUEST" ||
+              invPid.startsWith("GPC-GPC-") ||
+              invPid === "GPC-GUEST";
             if (!isCorruptedOrGuest) {
               return false;
             }

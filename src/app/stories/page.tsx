@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import PageHeader from "@/components/public/PageHeader";
 import { recoveryStories, RecoveryStory } from "@/data/stories";
+import { getClinicConfig } from "@/lib/db";
 import StoryVideoModal from "@/components/public/StoryVideoModal";
 import Link from "next/link";
 import { 
@@ -30,6 +31,21 @@ export default function RecoveryStoriesPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All Stories");
   const [selectedStory, setSelectedStory] = useState<RecoveryStory | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [storiesEnabled, setStoriesEnabled] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    getClinicConfig()
+      .then((cfg) => {
+        if (active) setStoriesEnabled(cfg?.showRecoveryStories === true);
+      })
+      .catch(() => {
+        if (active) setStoriesEnabled(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filteredStories = useMemo(() => {
     if (selectedCategory === "All Stories") return recoveryStories;
@@ -40,6 +56,46 @@ export default function RecoveryStoriesPage() {
     setSelectedStory(story);
     setModalOpen(true);
   };
+
+  if (storiesEnabled === null) {
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center bg-brand-bg">
+        <div className="h-8 w-8 rounded-full border-2 border-brand-green border-t-transparent animate-spin" />
+      </div>
+    );
+  }
+
+  if (!storiesEnabled) {
+    return (
+      <div className="min-h-[70vh] flex flex-col items-center justify-center px-4 py-16 text-center bg-brand-bg">
+        <div className="max-w-md w-full bg-white rounded-3xl border border-slate-200 p-8 shadow-sm space-y-4">
+          <div className="mx-auto h-14 w-14 rounded-2xl bg-brand-green/10 flex items-center justify-center text-brand-green">
+            <Play className="w-7 h-7" />
+          </div>
+          <h1 className="text-xl font-extrabold text-brand-green">
+            Recovery Stories Unavailable
+          </h1>
+          <p className="text-sm text-slate-500">
+            This section is currently hidden. Check back soon for patient recovery videos from HomeFit Physiotherapy.
+          </p>
+          <div className="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-brand-green text-white text-xs font-bold hover:bg-brand-green-hover transition-colors"
+            >
+              Back to Home
+            </Link>
+            <Link
+              href="/book"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#4f8a0f] text-white text-xs font-bold hover:bg-[#42750c] transition-colors"
+            >
+              Book Home Visit
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 font-['Inter',sans-serif]">

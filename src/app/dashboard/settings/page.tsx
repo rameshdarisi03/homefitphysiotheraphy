@@ -1282,6 +1282,9 @@ export default function DashboardSettings() {
           ", " + now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
         setLastSavedTime(formatted);
         localStorage.setItem("gpc_config_saved_at", formatted);
+        if (typeof window !== "undefined") {
+          window.dispatchEvent(new CustomEvent("homefit_config_updated", { detail: updatedConfig }));
+        }
         return true;
       } else {
         alert(result.error ? `Failed to save settings: ${result.error}` : "Failed to save settings. Please try again.");

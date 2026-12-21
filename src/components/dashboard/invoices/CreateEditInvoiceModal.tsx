@@ -293,7 +293,7 @@ export default function CreateEditInvoiceModal({
         rate: Math.max(0, Number(item.rate) || 0)
       }));
 
-      const cleanFinalPid = (patientPid || selectedPatientId || "GPC-GUEST").trim().toUpperCase();
+      const cleanFinalPid = (patientPid || selectedPatientId || "HFP-GUEST").trim().toUpperCase();
       const invoicePayload = {
         invoiceNumber: currentInvNumber,
         patientId: cleanFinalPid,
@@ -607,7 +607,7 @@ export default function CreateEditInvoiceModal({
                         <p className="text-[9px] font-bold text-slate-400">{p.phone || "No phone"} • {p.email || "No email"}</p>
                       </div>
                       <span className="text-[9px] font-black bg-slate-100 dark:bg-slate-800 text-slate-500 px-2 py-0.5 rounded-full">
-                        {p.id || p.customId || "GPC-PATIENT"}
+                        {p.id || p.customId || "HFP-PATIENT"}
                       </span>
                     </div>
                   ))}
