@@ -922,7 +922,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-white/70 to-white/35 sm:bg-gradient-to-r sm:from-white/98 sm:via-white/85 sm:to-white/10 dark:from-slate-950/94 dark:via-slate-950/75 dark:to-slate-950/30" />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="max-w-2xl md:max-w-3xl space-y-4 sm:space-y-6 md:space-y-0 md:grid md:grid-cols-[auto_1fr] md:gap-x-4 md:gap-y-5 text-center sm:text-left">
+          <div className="max-w-2xl md:max-w-4xl md:w-fit md:mx-auto md:scale-[1.06] lg:scale-[1.12] md:origin-center space-y-4 sm:space-y-6 md:space-y-0 md:grid md:grid-cols-[auto_1fr] md:gap-x-4 md:gap-y-5 text-center sm:text-left">
             
             {/* Inline Brand Identity Lockup (Logo + Name on Same Line on Mobile & Desktop) */}
             <div className="flex flex-row items-center justify-center sm:justify-start gap-2.5 sm:gap-4 md:contents animate-fade-in-up">
