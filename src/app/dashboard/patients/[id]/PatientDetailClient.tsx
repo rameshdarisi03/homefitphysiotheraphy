@@ -2771,10 +2771,11 @@ Warm regards,
                     <button
                       type="button"
                       onClick={() => handleUnlinkMember(member)}
-                      className="p-1 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 hover:text-rose-700 text-[10px] font-bold transition-colors cursor-pointer shrink-0 active:scale-95"
                       title={`Unlink ${member.name} from Family Circle`}
                     >
-                      <Unlink className="w-3.5 h-3.5" />
+                      <Unlink className="w-3 h-3 shrink-0" />
+                      <span>Unlink</span>
                     </button>
                     <Link href={`/dashboard/patients/${member.id}`}>
                       <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-green group-hover:translate-x-0.5 transition-all" />
