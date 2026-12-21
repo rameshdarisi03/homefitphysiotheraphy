@@ -719,19 +719,79 @@ function WalkInBookingContent() {
         </h1>
       </div>
 
-      {/* Success Alert Banner */}
+      {/* Instant Centered Confirmation Popup */}
       {successBooking && (
-        <div className="p-4 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-2xl text-emerald-800 dark:text-emerald-400 text-xs font-black shadow-sm flex items-center gap-3 animate-fade-in">
-          <ShieldCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-          <span>
-            Successfully booked <strong>{successBooking.patientName}</strong> for <strong>{successBooking.serviceId}</strong> on <strong>{successBooking.date}</strong> at <strong>{successBooking.slot}</strong>!
-          </span>
-          <button 
-            onClick={() => setSuccessBooking(null)}
-            className="ml-auto underline hover:text-emerald-900 cursor-pointer"
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 animate-in fade-in duration-200"
+          onClick={() => setSuccessBooking(null)}
+        >
+          <div
+            className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-sm w-full overflow-hidden text-center"
+            onClick={(e) => e.stopPropagation()}
           >
-            Dismiss
-          </button>
+            <div className="h-1.5 w-full bg-gradient-to-r from-[#1a4b84] to-[#61a615]" />
+            <div className="p-6 space-y-4">
+              <div className="mx-auto h-14 w-14 rounded-2xl bg-[#f2f9e8] border border-[#cde4aa] flex items-center justify-center text-[#4f8a0f]">
+                <ShieldCheck className="h-8 w-8" />
+              </div>
+
+              <div>
+                <h2 className="text-lg font-extrabold text-brand-green">
+                  Booking Confirmed
+                </h2>
+                <p className="text-xs text-slate-500 mt-1">
+                  Added to the schedule right away
+                </p>
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-left space-y-1.5 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-slate-400 font-semibold">Patient</span>
+                  <span className="font-bold text-slate-900 dark:text-white truncate">
+                    {successBooking.patientName}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-slate-400 font-semibold">Service</span>
+                  <span className="font-semibold text-slate-700 dark:text-slate-200 truncate max-w-[190px]">
+                    {successBooking.serviceId}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-slate-400 font-semibold">Date</span>
+                  <span className="font-bold text-brand-green">
+                    {successBooking.date}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-slate-400 font-semibold">Time</span>
+                  <span className="font-bold text-[#4f8a0f]">
+                    {successBooking.slot}
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setSuccessBooking(null)}
+                  className="py-2.5 px-3 rounded-full border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                >
+                  Book Another
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSuccessBooking(null);
+                    router.push("/dashboard/appointments");
+                  }}
+                  className="py-2.5 px-3 rounded-full bg-brand-green hover:bg-brand-green-hover text-white text-xs font-bold shadow-sm transition-colors cursor-pointer"
+                >
+                  View Schedule
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       )}
 
