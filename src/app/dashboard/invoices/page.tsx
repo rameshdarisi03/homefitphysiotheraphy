@@ -1394,12 +1394,20 @@ Warm regards,
 
       {/* Floating Action Feedback Toast */}
       {actionSuccess && mounted && createPortal(
-        <div className="fixed bottom-6 right-6 z-50 animate-in slide-in-from-bottom-5 duration-300 pointer-events-none">
-          <div className="bg-slate-900/95 dark:bg-slate-800/95 text-white backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-2xl border border-emerald-500/30 flex items-center gap-3 max-w-md pointer-events-auto">
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+        <div className="fixed bottom-20 md:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 animate-in slide-in-from-bottom-5 duration-300 pointer-events-none flex justify-end">
+          <div className="bg-slate-900/95 dark:bg-slate-800/95 text-white backdrop-blur-md px-4 py-3 rounded-2xl shadow-2xl border border-emerald-500/30 flex items-center gap-3 w-full sm:w-auto max-w-md pointer-events-auto">
+            <div className="w-7 h-7 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
               <CheckCircle2 className="w-4 h-4" />
             </div>
-            <p className="text-xs font-semibold leading-snug">{actionSuccess}</p>
+            <p className="text-xs font-semibold leading-snug flex-1 min-w-0 break-words">{actionSuccess}</p>
+            <button
+              type="button"
+              onClick={() => setActionSuccess("")}
+              className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
+              aria-label="Dismiss notification"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
         </div>,
         document.body

@@ -1902,9 +1902,17 @@ export default function PatientsPage() {
 
       {/* Toast Notification Banner */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3 rounded-2xl shadow-2xl animate-fade-in text-xs font-black">
+        <div className="fixed bottom-20 md:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 flex items-center gap-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-2xl shadow-2xl animate-fade-in text-xs font-bold max-w-md sm:w-auto">
           <CheckCircle2 className="h-4 w-4 text-emerald-400 dark:text-emerald-600 shrink-0" />
-          <span>{toastMessage}</span>
+          <span className="flex-1 min-w-0 break-words">{toastMessage}</span>
+          <button
+            type="button"
+            onClick={() => setToastMessage("")}
+            className="p-1 rounded-lg opacity-70 hover:opacity-100 shrink-0 cursor-pointer"
+            aria-label="Dismiss notification"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
         </div>
       )}
 
