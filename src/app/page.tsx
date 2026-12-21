@@ -1098,49 +1098,45 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Mobile & Tablet (< lg): Condition Bubbles Cloud above Central Treatment Hub */}
-          <div className="lg:hidden space-y-6">
-            <div className="space-y-3">
-              <p className="text-center text-xs font-bold uppercase tracking-wider text-brand-green dark:text-teal-400">
-                Conditions We Treat
-              </p>
-              <div className="flex flex-wrap justify-center gap-2 reveal-stagger">
-                {CONDITIONS_WE_TREAT.map((condition) => (
-                  <Link
-                    key={condition}
-                    href={`/book?condition=${encodeURIComponent(condition)}`}
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 shadow-2xs hover:border-homefit-green hover:text-brand-green transition-colors active:scale-95"
+          {/* Mobile (< lg): Stacked (Conditions above, Treatments below) | Desktop (lg+): Side by side (Conditions Left, Treatments Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+
+            {/* Left Column: All Conditions We Treat */}
+            <div className="lg:col-span-5 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-md flex flex-col reveal-on-scroll">
+              <div className="h-1.5 w-full bg-gradient-to-r from-brand-green to-homefit-green" />
+              <div className="p-5 sm:p-7 flex flex-col flex-1 justify-between space-y-5">
+                <div className="text-center lg:text-left space-y-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-homefit-green">
+                    Problems We Solve
+                  </span>
+                  <h3
+                    style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                    className="text-xl sm:text-2xl font-bold text-brand-green dark:text-white"
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-homefit-green shrink-0" />
-                    <span>{condition}</span>
-                  </Link>
-                ))}
+                    Conditions We Treat
+                  </h3>
+                </div>
+
+                <div className="flex flex-wrap justify-center lg:justify-start gap-2.5 reveal-stagger">
+                  {CONDITIONS_WE_TREAT.map((condition) => (
+                    <Link
+                      key={condition}
+                      href={`/book?condition=${encodeURIComponent(condition)}`}
+                      className="group inline-flex min-h-[42px] items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-brand-bg/70 dark:bg-slate-950/60 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 shadow-2xs hover:border-brand-green hover:bg-brand-green hover:text-white transition-all active:scale-95"
+                    >
+                      <CheckCircle2 className="h-4 w-4 text-homefit-green group-hover:text-white shrink-0 transition-colors" />
+                      <span>{condition}</span>
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Desktop (lg+): Left 6 Bubbles | Center Treatment Hub | Right 5 Bubbles */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-5 items-center">
-
-            {/* Left Bubbles (Desktop only) */}
-            <div className="hidden lg:flex lg:col-span-3 flex-col items-end gap-3 reveal-stagger">
-              {CONDITIONS_WE_TREAT.slice(0, 6).map((condition) => (
-                <Link
-                  key={condition}
-                  href={`/book?condition=${encodeURIComponent(condition)}`}
-                  className="group inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-200 shadow-xs hover:border-brand-green hover:bg-brand-green hover:text-white transition-all"
-                >
-                  <CheckCircle2 className="h-4 w-4 text-homefit-green group-hover:text-white shrink-0 transition-colors" />
-                  <span className="whitespace-nowrap">{condition}</span>
-                </Link>
-              ))}
-            </div>
-
-            {/* Center Hub: Our Treatment Approach (All breakpoints) */}
-            <div className="lg:col-span-6 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-md reveal-scale">
+            {/* Right Column: Our Treatment Approach */}
+            <div className="lg:col-span-7 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-md flex flex-col reveal-scale">
               <div className="h-1.5 w-full bg-gradient-to-r from-brand-green to-homefit-green" />
-              <div className="p-5 sm:p-7 space-y-5">
-                <div className="text-center space-y-1">
+              <div className="p-5 sm:p-7 space-y-5 flex-1 flex flex-col">
+                <div className="text-center lg:text-left space-y-1">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-homefit-green">
                     Portable &amp; Hands-On
                   </span>
@@ -1152,7 +1148,7 @@ export default function Home() {
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 reveal-stagger">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 reveal-stagger">
                   {TREATMENT_APPROACHES.map((item) => (
                     <div
                       key={item.name}
@@ -1181,20 +1177,6 @@ export default function Home() {
                   </Link>
                 </div>
               </div>
-            </div>
-
-            {/* Right Bubbles (Desktop only) */}
-            <div className="hidden lg:flex lg:col-span-3 flex-col items-start gap-3 reveal-stagger">
-              {CONDITIONS_WE_TREAT.slice(6).map((condition) => (
-                <Link
-                  key={condition}
-                  href={`/book?condition=${encodeURIComponent(condition)}`}
-                  className="group inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-200 shadow-xs hover:border-brand-green hover:bg-brand-green hover:text-white transition-all"
-                >
-                  <CheckCircle2 className="h-4 w-4 text-homefit-green group-hover:text-white shrink-0 transition-colors" />
-                  <span className="whitespace-nowrap">{condition}</span>
-                </Link>
-              ))}
             </div>
 
           </div>
