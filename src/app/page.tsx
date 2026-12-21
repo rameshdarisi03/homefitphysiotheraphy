@@ -922,18 +922,18 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-white/70 to-white/35 sm:bg-gradient-to-r sm:from-white/98 sm:via-white/85 sm:to-white/10 dark:from-slate-950/94 dark:via-slate-950/75 dark:to-slate-950/30" />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="max-w-2xl space-y-4 sm:space-y-6 text-center sm:text-left">
+          <div className="max-w-2xl md:max-w-3xl space-y-4 sm:space-y-6 md:space-y-0 md:grid md:grid-cols-[auto_1fr] md:gap-x-4 md:gap-y-5 text-center sm:text-left">
             
             {/* Inline Brand Identity Lockup (Logo + Name on Same Line on Mobile & Desktop) */}
-            <div className="flex flex-row items-center justify-center sm:justify-start gap-2.5 sm:gap-4 animate-fade-in-up">
+            <div className="flex flex-row items-center justify-center sm:justify-start gap-2.5 sm:gap-4 md:contents animate-fade-in-up">
               <img
                 src="/images/homefit_logo.png"
                 alt="HomeFit Physiotherapy Official Logo"
-                className="h-11 w-auto sm:h-16 lg:h-20 object-contain shrink-0 drop-shadow-md"
+                className="h-11 w-auto sm:h-16 lg:h-20 object-contain shrink-0 drop-shadow-md md:self-center"
               />
               <h1
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-                className="text-[17px] sm:text-3xl lg:text-[38px] xl:text-[44px] font-bold tracking-tight leading-none whitespace-nowrap drop-shadow-2xs"
+                className="text-[17px] sm:text-3xl lg:text-[38px] xl:text-[44px] font-bold tracking-tight leading-none whitespace-nowrap drop-shadow-2xs md:self-center"
               >
                 <span className="text-brand-green">HOME</span>
                 <span className="text-homefit-green">FIT</span>{" "}
@@ -941,6 +941,8 @@ export default function Home() {
               </h1>
             </div>
 
+            {/* Tagline + Intro + Actions + Reviews aligned directly under "H" on Tablet & Desktop only */}
+            <div className="space-y-4 sm:space-y-6 md:col-start-2">
             {/* Tagline */}
             <p className="text-sm sm:text-lg lg:text-xl font-bold tracking-tight animate-fade-in-up" style={{ animationDelay: '150ms' }}>
               <span className="text-slate-800">Expert Physiotherapy.</span>{" "}
@@ -1027,6 +1029,7 @@ export default function Home() {
                   5.0 • Google Reviews
                 </span>
               </a>
+            </div>
             </div>
           </div>
         </div>
