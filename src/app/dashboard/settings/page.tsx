@@ -2169,120 +2169,45 @@ export default function DashboardSettings() {
               </div>
             </div>
 
-            {/* Clinic Location & Contact Info Card */}
+            {/* Contact Info Card */}
             <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 rounded-3xl shadow-sm space-y-4">
               <div className="flex items-center gap-3">
                 <div className="h-9 w-9 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
-                  <MapPin className="h-4.5 w-4.5" />
+                  <Globe className="h-4.5 w-4.5" />
                 </div>
                 <h3 className="font-extrabold text-brand-charcoal dark:text-white text-sm sm:text-base">
-                  Contact &amp; Location
+                  Contact Info
                 </h3>
               </div>
 
-              {/* Two Column details split */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-                
-                {/* Inputs Left Column */}
-                <div className="md:col-span-7 space-y-4">
-                  
-                  {/* Address */}
-                  <div>
-                    <label className="block text-[9px] font-black text-slate-400 uppercase tracking-wider mb-2">
-                      Clinic Location Address
-                    </label>
-                    <input
-                      type="text"
-                      name="address"
-                      required
-                      value={config.address || ""}
-                      onChange={handleInputChange}
-                      placeholder="Shop No:26, 2nd Floor, Arya Hub Mall..."
-                      className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 px-4 py-2.5 text-xs outline-none focus:border-brand-green text-slate-700 dark:text-slate-200 font-semibold"
-                    />
-                  </div>
-
-                  {/* Landmark */}
-                  <div>
-                    <label className="block text-[9px] font-black text-slate-400 uppercase tracking-wider mb-2">
-                      Landmark
-                    </label>
-                    <input
-                      type="text"
-                      name="landmark"
-                      value={config.landmark || ""}
-                      onChange={handleInputChange}
-                      placeholder="e.g. Near Phoenix Marketcity"
-                      className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 px-4 py-2.5 text-xs outline-none focus:border-brand-green text-slate-700 dark:text-slate-200 font-semibold"
-                    />
-                  </div>
-
-                  {/* Contact Info (Phone / Email side-by-side) */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-[9px] font-black text-slate-400 uppercase tracking-wider mb-2">
-                        Phone Number
-                      </label>
-                      <input
-                        type="text"
-                        name="phone"
-                        required
-                        value={config.phone || ""}
-                        onChange={handleInputChange}
-                        className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 px-4 py-2.5 text-xs outline-none focus:border-brand-green text-slate-700 dark:text-slate-200 font-bold"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[9px] font-black text-slate-400 uppercase tracking-wider mb-2">
-                        Contact Email
-                      </label>
-                      <input
-                        type="email"
-                        name="email"
-                        required
-                        value={config.email || ""}
-                        onChange={handleInputChange}
-                        className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 px-4 py-2.5 text-xs outline-none focus:border-brand-green text-slate-700 dark:text-slate-200 font-semibold"
-                      />
-                    </div>
-                  </div>
-
-                </div>
-
-                {/* Map Preview Right Column */}
-                <div className="md:col-span-5 space-y-3">
-                  <label className="block text-[9px] font-black text-slate-400 uppercase tracking-wider">
-                    Map Preview
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                    Phone Number
                   </label>
-                  
-                  {/* Styled Map frame */}
-                  <div className="relative rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-955 h-36">
-                    <iframe
-                      src={getEmbedUrl(config.googleMapsEmbed || "") || "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.012301980838!2d77.7479703!3d12.9711227!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU4JzE2LjAiTiA3N8KwNDQnNTIuNyJFCg!5e0!3m2!1sen!2sin!4v1700000000000"}
-                      className="absolute inset-0 w-full h-full border-0"
-                      allowFullScreen={false}
-                      loading="lazy"
-                    />
-                  </div>
-
-                  {/* Navigation share link field */}
-                  <div className="relative">
-                    <input
-                      type="text"
-                      name="googleMapsLink"
-                      required
-                      value={config.googleMapsLink || ""}
-                      onChange={handleInputChange}
-                      placeholder="https://maps.google.com/..."
-                      className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 px-3 py-2 text-[10px] outline-none focus:border-brand-green text-slate-500 dark:text-slate-400 font-normal pr-8 truncate"
-                      title={config.googleMapsLink}
-                    />
-                    <Map className="absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 pointer-events-none" />
-                  </div>
+                  <input
+                    type="text"
+                    name="phone"
+                    required
+                    value={config.phone || ""}
+                    onChange={handleInputChange}
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 px-3.5 py-2.5 text-xs outline-none focus:border-brand-green text-slate-700 dark:text-slate-200 font-bold"
+                  />
                 </div>
-
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                    Contact Email
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    value={config.email || ""}
+                    onChange={handleInputChange}
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 px-3.5 py-2.5 text-xs outline-none focus:border-brand-green text-slate-700 dark:text-slate-200 font-semibold"
+                  />
+                </div>
               </div>
-
             </div>
 
             {/* Homepage Hero Cover Banners (Desktop & Mobile) Card */}
