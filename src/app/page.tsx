@@ -941,8 +941,8 @@ export default function Home() {
               </h1>
             </div>
 
-            {/* Tagline + Intro + Actions + Reviews centered directly under "HOMEFIT PHYSIOTHERAPY" on Tablet & Desktop */}
-            <div className="space-y-4 sm:space-y-6 md:col-start-2 md:flex md:flex-col md:items-center md:text-center">
+            {/* Tagline + Intro + Actions + Reviews centered under full Logo + Business Name on Tablet & Desktop */}
+            <div className="space-y-4 sm:space-y-6 md:col-span-2 md:flex md:flex-col md:items-center md:text-center">
             {/* Tagline */}
             <p className="text-sm sm:text-lg lg:text-xl font-bold tracking-tight animate-fade-in-up" style={{ animationDelay: '150ms' }}>
               <span className="text-slate-800">Expert Physiotherapy.</span>{" "}
