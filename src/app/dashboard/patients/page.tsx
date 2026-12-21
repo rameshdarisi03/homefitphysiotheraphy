@@ -185,11 +185,11 @@ export default function PatientsPage() {
         const slots = generateSlotsForDay(config, undefined);
         setTodaySlots(slots);
       } else {
-        setEnrolledTherapists(["Dr.Kinnera", "Dr.Ridha", "Dr.Ammulu John", "Dr.Rakshitha"]);
+        setEnrolledTherapists(["Dr. Sourav Roy", "Dr. Anand"]);
       }
     } catch (err) {
       console.error("Error loading enrolled therapists: ", err);
-      setEnrolledTherapists(["Dr.Kinnera", "Dr.Ridha", "Dr.Ammulu John", "Dr.Rakshitha"]);
+      setEnrolledTherapists(["Dr. Sourav Roy", "Dr. Anand"]);
     }
   };
 
@@ -444,7 +444,7 @@ export default function PatientsPage() {
       age: "",
       gender: "Male",
       treatmentPlan: "",
-      therapistName: enrolledTherapists[0] || "Dr.Kinnera",
+      therapistName: enrolledTherapists[0] || "Dr. Sourav Roy",
       status: "active",
       joinedDate: getTodayDateString(),
       upcoming: "",

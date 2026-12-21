@@ -329,7 +329,7 @@ export function renderAppointmentApprovalEmail(params: {
         </tr>
         <tr>
           <td style="padding: 14px 18px; border-bottom: 1px solid #e2e8f0; color: #64748b; font-weight: 600;">Physiotherapist</td>
-          <td style="padding: 14px 18px; border-bottom: 1px solid #e2e8f0; color: ${BRAND_BLUE}; font-weight: 800;">${params.assignedTherapist || "Dr. Sourav (PT)"}</td>
+          <td style="padding: 14px 18px; border-bottom: 1px solid #e2e8f0; color: ${BRAND_BLUE}; font-weight: 800;">${params.assignedTherapist || "Dr. Sourav Roy"}</td>
         </tr>
         <tr>
           <td style="padding: 14px 18px; color: #64748b; font-weight: 600;">Visit Type</td>
@@ -400,7 +400,7 @@ export function renderWalkinBookingConfirmationEmail(params: {
           </tr>
           <tr>
             <td style="padding: 14px 18px; color: #64748b; font-weight: 600;">Physiotherapist</td>
-            <td style="padding: 14px 18px; color: ${BRAND_BLUE}; font-weight: 800;">${params.assignedTherapist || "Dr. Sourav (PT)"}</td>
+            <td style="padding: 14px 18px; color: ${BRAND_BLUE}; font-weight: 800;">${params.assignedTherapist || "Dr. Sourav Roy"}</td>
           </tr>
         </table>
 
@@ -507,7 +507,7 @@ export function renderAppointmentRescheduledEmail(params: {
         </tr>
         <tr>
           <td style="padding: 12px 16px; color: #64748b; font-weight: 600;">Physiotherapist</td>
-          <td style="padding: 12px 16px; color: ${BRAND_BLUE}; font-weight: 800;">${params.assignedTherapist || "Dr. Sourav (PT)"}</td>
+          <td style="padding: 12px 16px; color: ${BRAND_BLUE}; font-weight: 800;">${params.assignedTherapist || "Dr. Sourav Roy"}</td>
         </tr>
       </table>
 
@@ -563,7 +563,7 @@ export function renderPreSessionReminderEmail(params: {
         </tr>
         <tr>
           <td style="padding: 12px 16px; color: #64748b; font-weight: 600;">Physiotherapist</td>
-          <td style="padding: 12px 16px; color: ${BRAND_BLUE}; font-weight: 700;">${params.assignedTherapist || "Dr. Sourav (PT)"}</td>
+          <td style="padding: 12px 16px; color: ${BRAND_BLUE}; font-weight: 700;">${params.assignedTherapist || "Dr. Sourav Roy"}</td>
         </tr>
       </table>
 
@@ -813,7 +813,7 @@ export function renderConsultationReportEmail(params: {
         </tr>
         <tr>
           <td style="padding: 12px 16px; border-bottom: 1px solid #e2e8f0; color: #64748b; font-weight: 600;">Attending Therapist</td>
-          <td style="padding: 12px 16px; border-bottom: 1px solid #e2e8f0; color: ${BRAND_GREEN}; font-weight: 800;">${params.therapistName || "Dr. Sourav (PT)"}</td>
+          <td style="padding: 12px 16px; border-bottom: 1px solid #e2e8f0; color: ${BRAND_GREEN}; font-weight: 800;">${params.therapistName || "Dr. Sourav Roy"}</td>
         </tr>
         ${params.diagnosis ? `
         <tr>

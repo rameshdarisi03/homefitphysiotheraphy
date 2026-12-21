@@ -178,7 +178,7 @@ export default function DashboardAppointments() {
       if (!res.ok || !data.success) {
         throw new Error(data.error || "Failed to send schedule.");
       }
-      setScheduleSentAlert(`Dispatched today's schedule (${data.count} bookings) to Dr. Kinnera's WhatsApp!`);
+      setScheduleSentAlert(`Dispatched today's schedule (${data.count} bookings) to Dr. Sourav Roy's WhatsApp!`);
       setTimeout(() => setScheduleSentAlert(null), 6000);
     } catch (err: any) {
       alert(err.message || "Could not dispatch schedule alert.");
@@ -357,7 +357,7 @@ export default function DashboardAppointments() {
                 serviceId: updatedApp.serviceId,
                 date: updatedApp.date,
                 slot: updatedApp.slot,
-                assignedTherapist: updatedApp.assignedTherapist || "Clinical Team",
+                assignedTherapist: updatedApp.assignedTherapist || "Dr. Sourav Roy",
                 googleCalendarUrl: calUrl,
               },
             }),
@@ -395,7 +395,7 @@ export default function DashboardAppointments() {
                 serviceName: updatedApp.serviceId,
                 date: updatedApp.date,
                 slot: updatedApp.slot,
-                therapistName: updatedApp.assignedTherapist || "Clinical Team",
+                therapistName: updatedApp.assignedTherapist || "Dr. Sourav Roy",
               },
             }),
           }).catch((err) => console.warn("[WhatsApp Engine] Failed to dispatch approval WhatsApp:", err));
@@ -586,7 +586,7 @@ export default function DashboardAppointments() {
             serviceName: app.serviceId,
             date: app.date,
             slot: app.slot,
-            therapistName: app.assignedTherapist || "Clinical Team",
+            therapistName: app.assignedTherapist || "Dr. Sourav Roy",
             appointmentId: app.id,
           },
         }),
@@ -619,7 +619,7 @@ export default function DashboardAppointments() {
               serviceId: app.serviceId,
               date: app.date,
               slot: app.slot,
-              assignedTherapist: app.assignedTherapist || "Clinical Team",
+              assignedTherapist: app.assignedTherapist || "Dr. Sourav Roy",
               googleCalendarUrl: calUrl,
             },
           }),
@@ -654,7 +654,7 @@ export default function DashboardAppointments() {
       date: app.date,
       slot: app.slot,
       serviceName: app.serviceId,
-      therapistName: app.assignedTherapist || "Clinical Team",
+      therapistName: app.assignedTherapist || "Dr. Sourav Roy",
       whatsappStatus: waStatus,
       whatsappMessageId: waMsgId,
       whatsappError: waError,
@@ -734,7 +734,7 @@ export default function DashboardAppointments() {
               serviceId: manualForm.serviceId,
               date: manualForm.date,
               slot: manualForm.slot,
-              assignedTherapist: "Clinical Team",
+              assignedTherapist: "Dr. Sourav Roy",
               googleCalendarUrl: calUrl,
             },
           }),

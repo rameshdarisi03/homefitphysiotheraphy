@@ -1095,7 +1095,7 @@ export async function sendWhatsAppDoctorDailySchedule(params: {
     phone?: string;
   }>;
 }): Promise<SendWhatsAppResult> {
-  const doctorName = params.doctorName || "Kinnera";
+  const doctorName = params.doctorName || "Sourav Roy";
   const cleanPhone = getCleanWhatsAppNumber(params.rawPhone);
   const count = params.appointments.length;
 

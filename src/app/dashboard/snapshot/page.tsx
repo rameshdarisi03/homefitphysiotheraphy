@@ -559,7 +559,7 @@ export default function DaySnapshot() {
                 serviceId: updatedApp.serviceId,
                 date: updatedApp.date,
                 slot: updatedApp.slot,
-                assignedTherapist: updatedApp.assignedTherapist || "Clinical Team",
+                assignedTherapist: updatedApp.assignedTherapist || "Dr. Sourav Roy",
                 googleCalendarUrl: calUrl,
               },
             }),
@@ -597,7 +597,7 @@ export default function DaySnapshot() {
                 serviceName: updatedApp.serviceId,
                 date: updatedApp.date,
                 slot: updatedApp.slot,
-                therapistName: updatedApp.assignedTherapist || "Clinical Team",
+                therapistName: updatedApp.assignedTherapist || "Dr. Sourav Roy",
               },
             }),
           }).catch((err) => console.warn("[WhatsApp Engine] Failed to dispatch approval WhatsApp:", err));
@@ -1014,7 +1014,7 @@ export default function DaySnapshot() {
               serviceName: app.serviceId,
               date: app.date,
               slot: app.slot,
-              therapistName: app.assignedTherapist || "Clinical Team",
+              therapistName: app.assignedTherapist || "Dr. Sourav Roy",
               appointmentId: app.id,
             },
           }),
@@ -1033,7 +1033,7 @@ export default function DaySnapshot() {
                 serviceId: app.serviceId,
                 date: app.date,
                 slot: app.slot,
-                assignedTherapist: app.assignedTherapist || "Clinical Team",
+                assignedTherapist: app.assignedTherapist || "Dr. Sourav Roy",
                 googleCalendarUrl: calUrl,
               },
             }),
@@ -2022,7 +2022,7 @@ export default function DaySnapshot() {
                   >
                     {(clinicConfig.therapists && clinicConfig.therapists.length > 0
                       ? clinicConfig.therapists
-                      : ["Dr.Kinnera", "Dr.Ridha", "Dr.Ammulu John", "Dr.Rakshitha"]
+                      : ["Dr. Sourav Roy", "Dr. Anand"]
                     ).map((docName) => (
                       <option key={docName} value={docName}>{docName}</option>
                     ))}
@@ -2724,7 +2724,7 @@ export default function DaySnapshot() {
                             type="button"
                             disabled={!customWhatsAppMessage.trim() || sendingActionType === "custom"}
                             onClick={() => {
-                              const fullText = `Hi ${cleanPatientName(activePatientApp.patientName)}, regarding your appointment at Gait Physio Clinic:\n\n${customWhatsAppMessage.trim()}\n\n- Dr. ${activePatientApp.assignedTherapist || "Clinical Team"}, Gait Physio Clinic`;
+                              const fullText = `Hi ${cleanPatientName(activePatientApp.patientName)}, regarding your appointment at Gait Physio Clinic:\n\n${customWhatsAppMessage.trim()}\n\n- Dr. ${activePatientApp.assignedTherapist || "Dr. Sourav Roy"}, Gait Physio Clinic`;
                               sendWhatsAppWithTemplate(activePatientApp, "custom", fullText, "api");
                             }}
                             className="flex-1 py-2 px-3 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white text-xs font-black flex items-center justify-center gap-1.5 shadow-xs transition-all cursor-pointer"
@@ -2741,7 +2741,7 @@ export default function DaySnapshot() {
                             type="button"
                             disabled={!customWhatsAppMessage.trim()}
                             onClick={() => {
-                              const fullText = `Hi ${cleanPatientName(activePatientApp.patientName)}, regarding your appointment at Gait Physio Clinic:\n\n${customWhatsAppMessage.trim()}\n\n- Dr. ${activePatientApp.assignedTherapist || "Clinical Team"}, Gait Physio Clinic`;
+                              const fullText = `Hi ${cleanPatientName(activePatientApp.patientName)}, regarding your appointment at Gait Physio Clinic:\n\n${customWhatsAppMessage.trim()}\n\n- Dr. ${activePatientApp.assignedTherapist || "Dr. Sourav Roy"}, Gait Physio Clinic`;
                               sendWhatsAppWithTemplate(activePatientApp, "custom", fullText, "redirect");
                             }}
                             className="py-2 px-3 rounded-xl border border-purple-300 dark:border-purple-800 text-purple-700 dark:text-purple-300 hover:bg-purple-100/60 text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"

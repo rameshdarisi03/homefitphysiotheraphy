@@ -836,11 +836,11 @@ PLAN:
         if (config && config.therapists && config.therapists.length > 0) {
           setEnrolledTherapists(config.therapists);
         } else {
-          setEnrolledTherapists(["Dr.Kinnera", "Dr.Ridha", "Dr.Ammulu John", "Dr.Rakshitha"]);
+          setEnrolledTherapists(["Dr. Sourav Roy", "Dr. Anand"]);
         }
       } catch (err) {
         console.error("Error loading therapists list in patient details:", err);
-        setEnrolledTherapists(["Dr.Kinnera", "Dr.Ridha", "Dr.Ammulu John", "Dr.Rakshitha"]);
+        setEnrolledTherapists(["Dr. Sourav Roy", "Dr. Anand"]);
       }
     }
     loadTherapists();
@@ -852,7 +852,7 @@ PLAN:
     };
   }, [id]);
 
-  const defaultTherapist = enrolledTherapists[0] || "Dr.Kinnera";
+  const defaultTherapist = enrolledTherapists[0] || "Dr. Sourav Roy";
 
   // Set default visit date to today
   useEffect(() => {
@@ -1902,7 +1902,7 @@ Your official treatment invoice from Gait Physio Clinic is ready:
 
 📄 *Invoice #*: ${inv.invoiceNumber}
 📅 *Date*: ${inv.serviceDate}
-👨‍⚕️ *Therapist*: ${inv.therapistName || "Dr. Kinnera"}
+👨‍⚕️ *Therapist*: ${inv.therapistName || "Dr. Sourav Roy"}
 💳 *Total Amount*: ₹${(inv.totalAmount || 0).toLocaleString("en-IN")} (${(inv.status || "PAID").toUpperCase()})
 
 Thank you for choosing Gait Physio Clinic! You can also view your complete billing and prescription history anytime in your Patient Hub.
@@ -3822,7 +3822,7 @@ Warm regards,
                           </p>
 
                           <div className="text-[11px] font-bold text-slate-400">
-                            Therapist: <span className="text-slate-600 dark:text-slate-200">{inv.therapistName || "Dr. Kinnera"}</span>
+                            Therapist: <span className="text-slate-600 dark:text-slate-200">{inv.therapistName || "Dr. Sourav Roy"}</span>
                           </div>
                         </div>
 
@@ -3944,7 +3944,7 @@ Warm regards,
           pid={patient.id}
           lastSeen={patient.lastVisit || "Today"}
           googleDriveFolderId={patient.googleDriveFolderId}
-          therapistName={patient.therapistName || defaultTherapist || "Dr. Kinnera"}
+          therapistName={patient.therapistName || defaultTherapist || "Dr. Sourav Roy"}
           diagnosis={patient.treatmentPlan}
           consultationSummary={consultations[0]?.summary}
           providerAlerts={patient.reminders}

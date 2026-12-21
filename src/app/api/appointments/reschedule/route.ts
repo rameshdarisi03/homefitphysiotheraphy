@@ -112,7 +112,7 @@ export async function POST(req: NextRequest) {
     let patientPhone = appData.patientPhone || appData.phone || "";
     let patientEmail = appData.patientEmail || appData.email || "";
     const serviceId = appData.serviceId || "Physiotherapy Session";
-    const assignedTherapist = appData.assignedTherapist || "Dr. Kinnera";
+    const assignedTherapist = appData.assignedTherapist || "Dr. Sourav Roy";
 
     // If phone or email missing from appointment doc, try looking up linked patient profile
     if ((!patientPhone || !patientEmail) && appData.patientId) {
