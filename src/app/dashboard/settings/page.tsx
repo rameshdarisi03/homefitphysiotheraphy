@@ -407,8 +407,8 @@ export default function DashboardSettings() {
   const [saving, setSaving] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [isDirty, setIsDirty] = useState(false);
-  const [currentTheme, setCurrentTheme] = useState<ThemeKey>("teal");
-  const [initialTheme, setInitialTheme] = useState<ThemeKey>("teal");
+  const [currentTheme, setCurrentTheme] = useState<ThemeKey>("royal");
+  const [initialTheme, setInitialTheme] = useState<ThemeKey>("royal");
 
   // Practo Calendar Sync state & handlers
   const [testingPracto, setTestingPracto] = useState(false);
@@ -1495,190 +1495,138 @@ export default function DashboardSettings() {
           {/* Left Column (Span 8) */}
           <div className="lg:col-span-8 space-y-8">
 
-            {/* Master Public Online Booking Toggle Card */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 rounded-[2rem] shadow-sm space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
+            {/* Online Booking Toggle Card */}
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 rounded-3xl shadow-sm">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <div className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 ${
                     config.enablePublicBooking !== false
-                      ? "bg-emerald-500/10 text-brand-green"
-                      : "bg-amber-500/10 text-amber-600"
+                      ? "bg-[#f2f9e8] text-[#4f8a0f]"
+                      : "bg-amber-50 text-amber-600"
                   }`}>
-                    <Globe className="h-5 w-5" />
+                    <Globe className="h-4.5 w-4.5" />
                   </div>
-                  <div>
-                    <h3 className="font-black text-brand-charcoal dark:text-white text-sm sm:text-base leading-none">
-                      Public Online Appointment Booking
+                  <div className="min-w-0">
+                    <h3 className="font-extrabold text-brand-charcoal dark:text-white text-sm sm:text-base truncate">
+                      Online Booking
                     </h3>
-                    <p className="text-[10px] text-slate-400 mt-1 font-semibold">
-                      Control direct customer booking access on the website
+                    <p className="text-[11px] text-slate-400 font-medium truncate">
+                      {config.enablePublicBooking !== false
+                        ? "Live on website"
+                        : "Call & WhatsApp only"}
                     </p>
                   </div>
                 </div>
 
-                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
-                  config.enablePublicBooking !== false
-                    ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
-                    : "bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800"
-                }`}>
-                  <span className={`h-1.5 w-1.5 rounded-full ${config.enablePublicBooking !== false ? "bg-emerald-500 animate-pulse" : "bg-amber-500"}`} />
-                  {config.enablePublicBooking !== false ? "Online Booking: Enabled" : "Online Booking: Disabled"}
-                </span>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-50/80 dark:bg-slate-950 p-4.5 rounded-2xl border border-slate-200/60 dark:border-slate-800">
-                <p className="text-xs text-slate-600 dark:text-slate-300 font-semibold leading-relaxed max-w-md">
-                  {config.enablePublicBooking !== false
-                    ? "Enabled: Website visitors can view real-time time slots and schedule appointments directly."
-                    : "Disabled: Online booking slots are hidden from visitors. Website shows direct Call and WhatsApp booking buttons."}
-                </p>
-                
-                <button
-                  type="button"
-                  onClick={() => {
-                    setConfig((prev) => ({ ...prev, enablePublicBooking: prev.enablePublicBooking === false ? true : false }));
-                    setIsDirty(true);
-                    setSavedSuccess(false);
-                  }}
-                  className={`px-4 py-2.5 rounded-xl font-black text-xs transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide whitespace-nowrap border ${
                     config.enablePublicBooking !== false
-                      ? "bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300"
-                      : "bg-brand-green text-white hover:bg-brand-green-hover shadow-sm"
-                  }`}
-                >
-                  <Power className="w-3.5 h-3.5" />
-                  <span>{config.enablePublicBooking !== false ? "Disable Online Booking" : "Enable Online Booking"}</span>
-                </button>
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                      : "bg-amber-50 text-amber-700 border-amber-200"
+                  }`}>
+                    <span className={`h-1.5 w-1.5 rounded-full ${config.enablePublicBooking !== false ? "bg-emerald-500 animate-pulse" : "bg-amber-500"}`} />
+                    {config.enablePublicBooking !== false ? "On" : "Off"}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setConfig((prev) => ({ ...prev, enablePublicBooking: prev.enablePublicBooking === false ? true : false }));
+                      setIsDirty(true);
+                      setSavedSuccess(false);
+                    }}
+                    className={`px-3 py-1.5 rounded-xl font-bold text-xs transition-all cursor-pointer whitespace-nowrap ${
+                      config.enablePublicBooking !== false
+                        ? "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                        : "bg-brand-green hover:bg-brand-green-hover text-white shadow-xs"
+                    }`}
+                  >
+                    {config.enablePublicBooking !== false ? "Disable" : "Enable"}
+                  </button>
+                </div>
               </div>
             </div>
 
-            {/* Patient Recovery Stories Videos Toggle Card */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 rounded-[2rem] shadow-sm space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
+            {/* Recovery Stories Toggle Card */}
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 rounded-3xl shadow-sm">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <div className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 ${
                     config.showRecoveryStories === true
-                      ? "bg-emerald-500/10 text-brand-green"
-                      : "bg-slate-100 dark:bg-slate-800 text-slate-500"
+                      ? "bg-[#f2f9e8] text-[#4f8a0f]"
+                      : "bg-slate-100 text-slate-400"
                   }`}>
-                    <Sparkles className="h-5 w-5" />
+                    <Sparkles className="h-4.5 w-4.5" />
                   </div>
-                  <div>
-                    <h3 className="font-black text-brand-charcoal dark:text-white text-sm sm:text-base leading-none">
-                      Patient Recovery Stories (Videos)
+                  <div className="min-w-0">
+                    <h3 className="font-extrabold text-brand-charcoal dark:text-white text-sm sm:text-base truncate">
+                      Recovery Stories
                     </h3>
-                    <p className="text-[10px] text-slate-400 mt-1 font-semibold">
-                      Show or hide the Recovery Stories video carousel on the homepage
+                    <p className="text-[11px] text-slate-400 font-medium truncate">
+                      {config.showRecoveryStories === true
+                        ? "Shown on site & menu"
+                        : "Hidden from site & menu"}
                     </p>
                   </div>
                 </div>
 
-                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
-                  config.showRecoveryStories === true
-                    ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
-                    : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
-                }`}>
-                  <span className={`h-1.5 w-1.5 rounded-full ${config.showRecoveryStories === true ? "bg-emerald-500 animate-pulse" : "bg-slate-400"}`} />
-                  {config.showRecoveryStories === true ? "Stories: Visible" : "Stories: Hidden"}
-                </span>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-50/80 dark:bg-slate-950 p-4.5 rounded-2xl border border-slate-200/60 dark:border-slate-800">
-                <p className="text-xs text-slate-600 dark:text-slate-300 font-semibold leading-relaxed max-w-md">
-                  {config.showRecoveryStories === true
-                    ? "Visible: Patient recovery story videos are displayed on the public homepage."
-                    : "Hidden: Recovery story videos are hidden from the public homepage until you upload your videos and turn this on."}
-                </p>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setConfig((prev) => ({ ...prev, showRecoveryStories: prev.showRecoveryStories !== true }));
-                    setIsDirty(true);
-                    setSavedSuccess(false);
-                  }}
-                  className={`px-4 py-2.5 rounded-xl font-black text-xs transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide whitespace-nowrap border ${
                     config.showRecoveryStories === true
-                      ? "bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300"
-                      : "bg-brand-green text-white hover:bg-brand-green-hover shadow-sm"
-                  }`}
-                >
-                  <Power className="w-3.5 h-3.5" />
-                  <span>{config.showRecoveryStories === true ? "Hide Stories on Homepage" : "Show Stories on Homepage"}</span>
-                </button>
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                      : "bg-slate-100 text-slate-500 border-slate-200"
+                  }`}>
+                    <span className={`h-1.5 w-1.5 rounded-full ${config.showRecoveryStories === true ? "bg-emerald-500 animate-pulse" : "bg-slate-400"}`} />
+                    {config.showRecoveryStories === true ? "Visible" : "Hidden"}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setConfig((prev) => ({ ...prev, showRecoveryStories: prev.showRecoveryStories !== true }));
+                      setIsDirty(true);
+                      setSavedSuccess(false);
+                    }}
+                    className={`px-3 py-1.5 rounded-xl font-bold text-xs transition-all cursor-pointer whitespace-nowrap ${
+                      config.showRecoveryStories === true
+                        ? "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                        : "bg-brand-green hover:bg-brand-green-hover text-white shadow-xs"
+                    }`}
+                  >
+                    {config.showRecoveryStories === true ? "Hide" : "Show"}
+                  </button>
+                </div>
               </div>
             </div>
 
             {/* WhatsApp Cloud API Live Usage & Billing Card */}
             <WhatsAppUsageCard />
 
-
-            {/* Website Brand Theme Palette Card */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 rounded-[2rem] shadow-sm space-y-5">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="h-9 w-9 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
-                    <Palette className="h-5 w-5" />
+            {/* Locked Brand Theme Card */}
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 rounded-3xl shadow-sm">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="h-9 w-9 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+                    <Palette className="h-4.5 w-4.5" />
                   </div>
-                  <div>
-                    <h3 className="font-black text-brand-charcoal dark:text-white text-sm sm:text-base leading-none">
-                      Website Color Theme & Branding
+                  <div className="min-w-0">
+                    <h3 className="font-extrabold text-brand-charcoal dark:text-white text-sm sm:text-base truncate">
+                      Brand Theme
                     </h3>
-                    <p className="text-[10px] text-slate-400 mt-1 font-semibold">
-                      Select the primary color palette displayed across the public clinic website
-                    </p>
+                    <div className="flex items-center gap-1.5 mt-0.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#1a4b84] border border-white shadow-xs shrink-0" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#61a615] border border-white shadow-xs -ml-2 shrink-0" />
+                      <span className="text-[11px] text-slate-500 font-semibold truncate">
+                        Kinetic Royal Blue
+                      </span>
+                    </div>
                   </div>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
-                  <Sparkles className="h-3 w-3 text-purple-500" />
-                  Active: {THEME_OPTIONS.find((t) => t.id === currentTheme)?.name || "Medical Teal"}
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide whitespace-nowrap shrink-0 bg-brand-green/10 text-brand-green border border-brand-green/20">
+                  <Check className="h-3 w-3" />
+                  Locked
                 </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {THEME_OPTIONS.map((theme) => {
-                  const isSelected = theme.id === currentTheme;
-                  return (
-                    <button
-                      key={theme.id}
-                      type="button"
-                      onClick={() => handleSelectTheme(theme.id)}
-                      className={`relative flex flex-col justify-between p-4 rounded-2xl border text-left transition-all cursor-pointer ${
-                        isSelected
-                          ? "border-brand-green bg-brand-green/5 dark:bg-brand-green/10 shadow-sm ring-2 ring-brand-green/20"
-                          : "border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 hover:bg-slate-50 hover:border-slate-300"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center -space-x-1">
-                          <span
-                            className="w-5 h-5 rounded-full border-2 border-white dark:border-slate-900 shadow-xs"
-                            style={{ backgroundColor: theme.primaryColor }}
-                          />
-                          <span
-                            className="w-4 h-4 rounded-full border-2 border-white dark:border-slate-900 shadow-xs"
-                            style={{ backgroundColor: theme.accentColor }}
-                          />
-                        </div>
-                        {isSelected && (
-                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-green text-white shadow-2xs">
-                            <Check className="h-3 w-3" />
-                          </span>
-                        )}
-                      </div>
-
-                      <div>
-                        <div className="text-xs font-black text-brand-charcoal dark:text-white">
-                          {theme.name}
-                        </div>
-                        <div className="text-[10px] text-slate-400 font-semibold mt-0.5">
-                          {theme.badge} Palette
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
               </div>
             </div>
             

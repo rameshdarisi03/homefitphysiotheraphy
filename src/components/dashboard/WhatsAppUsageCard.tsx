@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MessageSquare, RefreshCw, Send, CheckCircle2, ShieldCheck, Zap, AlertCircle, ArrowUpRight } from "lucide-react";
+import {
+  MessageSquare,
+  RefreshCw,
+  Send,
+  CheckCircle2,
+  ShieldCheck,
+  AlertCircle,
+} from "lucide-react";
 
 interface UsageData {
   success: boolean;
@@ -42,11 +49,11 @@ export default function WhatsAppUsageCard() {
       const res = await fetch("/api/admin/whatsapp-usage");
       const json = await res.json();
       if (!res.ok || !json.success) {
-        throw new Error(json.error || "Failed to load WhatsApp usage.");
+        throw new Error(json.error || "Failed to load usage.");
       }
       setData(json);
     } catch (err: any) {
-      setError(err.message || "Network error loading usage.");
+      setError(err.message || "Unable to connect.");
     } finally {
       setLoading(false);
     }
@@ -63,169 +70,188 @@ export default function WhatsAppUsageCard() {
       const res = await fetch("/api/cron/fortnight-usage", { method: "POST" });
       const json = await res.json();
       if (!res.ok || !json.success) {
-        throw new Error(json.error || "Failed to send fortnight digest.");
+        throw new Error(json.error || "Failed to send digest.");
       }
-      setDispatchSuccess("Fortnightly usage digest dispatched to Dr. Kinnera and Pavan Kumar!");
-      setTimeout(() => setDispatchSuccess(null), 6000);
+      setDispatchSuccess("Usage digest sent to Dr. Sourav Roy.");
+      setTimeout(() => setDispatchSuccess(null), 5000);
     } catch (err: any) {
-      alert(err.message || "Could not dispatch report.");
+      alert(err.message || "Could not send digest.");
     } finally {
       setDispatching(false);
     }
   };
 
+  const isNotConfigured = Boolean(error && /token|not configured/i.test(error));
+
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 rounded-[2rem] shadow-sm space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-            <MessageSquare className="h-5 w-5" />
+    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 rounded-3xl shadow-sm space-y-4">
+      {/* Compact Header */}
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="h-9 w-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+            <MessageSquare className="h-4.5 w-4.5" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h3 className="font-black text-brand-charcoal dark:text-white text-base sm:text-lg leading-tight">
-                WhatsApp Cloud API Usage & Spend
-              </h3>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Live Meta Sync
-              </span>
-            </div>
-            <p className="text-xs text-slate-500 mt-1 font-semibold">
-              Live consumption metrics, estimated billing in INR, and health stats without logging into Meta
+          <div className="min-w-0">
+            <h3 className="font-extrabold text-brand-charcoal dark:text-white text-sm sm:text-base truncate">
+              WhatsApp Cloud API
+            </h3>
+            <p className="text-[11px] text-slate-400 font-medium truncate">
+              {data?.displayPhone || "+91 60029 17410"}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
-          <button
-            onClick={fetchUsage}
-            disabled={loading}
-            title="Refresh Meta Metrics"
-            type="button"
-            className="p-2 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 transition-all focus:outline-none"
-          >
-            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin text-emerald-600" : ""}`} />
-          </button>
+        <span
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide whitespace-nowrap shrink-0 border ${
+            isNotConfigured
+              ? "bg-slate-100 text-slate-500 border-slate-200"
+              : "bg-emerald-50 text-emerald-700 border-emerald-200"
+          }`}
+        >
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${
+              isNotConfigured ? "bg-slate-400" : "bg-emerald-500 animate-pulse"
+            }`}
+          />
+          {isNotConfigured ? "Setup Pending" : "Live"}
+        </span>
+      </div>
 
-          <button
-            onClick={handleSendFortnightReport}
-            disabled={dispatching || loading}
-            type="button"
-            className="flex items-center gap-2 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition-all focus:outline-none disabled:opacity-50"
-          >
-            <Send className={`h-3.5 w-3.5 ${dispatching ? "animate-spin" : ""}`} />
-            <span>Send Fortnight Digest Now</span>
-          </button>
-        </div>
+      {/* Action Row */}
+      <div className="flex items-center gap-2">
+        <button
+          onClick={fetchUsage}
+          disabled={loading}
+          title="Refresh"
+          type="button"
+          className="h-9 w-9 inline-flex items-center justify-center border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 text-slate-500 transition-colors shrink-0 cursor-pointer"
+        >
+          <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin text-brand-green" : ""}`} />
+        </button>
+
+        <button
+          onClick={handleSendFortnightReport}
+          disabled={dispatching || loading || isNotConfigured}
+          type="button"
+          className="flex-1 sm:flex-none h-9 inline-flex items-center justify-center gap-2 px-4 bg-[#4f8a0f] hover:bg-[#42750c] text-white rounded-xl text-xs font-bold shadow-xs transition-all disabled:opacity-45 cursor-pointer whitespace-nowrap"
+        >
+          <Send className={`h-3.5 w-3.5 ${dispatching ? "animate-spin" : ""}`} />
+          <span>Send Digest</span>
+        </button>
       </div>
 
       {dispatchSuccess && (
-        <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50 rounded-xl text-emerald-800 dark:text-emerald-300 text-xs font-bold flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+        <div className="px-3 py-2 bg-[#f2f9e8] border border-[#cde4aa] rounded-xl text-[#365f0a] text-xs font-semibold flex items-center gap-2">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4f8a0f]" />
           <span>{dispatchSuccess}</span>
         </div>
       )}
 
       {error && (
-        <div className="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/50 rounded-xl text-rose-800 dark:text-rose-300 text-xs font-semibold flex items-center gap-2">
-          <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
-          <span>{error}</span>
+        <div
+          className={`px-3 py-2.5 rounded-xl text-xs font-medium flex items-center gap-2 border ${
+            isNotConfigured
+              ? "bg-slate-50 border-slate-200 text-slate-600"
+              : "bg-rose-50 border-rose-200 text-rose-700"
+          }`}
+        >
+          <AlertCircle
+            className={`h-4 w-4 shrink-0 ${
+              isNotConfigured ? "text-slate-400" : "text-rose-500"
+            }`}
+          />
+          <span>
+            {isNotConfigured
+              ? "WhatsApp token not connected yet. Add it when ready to enable live sync."
+              : error}
+          </span>
         </div>
       )}
 
-      {/* KPI Cards Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        {/* Estimated 30-Day Cost */}
-        <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200/60 dark:border-slate-800/60 space-y-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            Est. Spend (30 Days)
-          </span>
-          <div className="text-xl sm:text-2xl font-black text-slate-800 dark:text-white flex items-baseline gap-1">
-            <span>₹ {data?.past30Days?.estimatedCostINR || "0.00"}</span>
-            <span className="text-xs font-semibold text-slate-400">INR</span>
-          </div>
-          <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 pt-1">
-            <Zap className="h-3 w-3" />
-            ~₹0.115 / utility msg
+      {/* Clean 2x2 KPI Grid */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div className="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/70">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
+            30D Spend
+          </p>
+          <p className="text-lg sm:text-xl font-black text-brand-green tabular-nums mt-0.5 whitespace-nowrap">
+            ₹{data?.past30Days?.estimatedCostINR || "0.00"}
+          </p>
+          <p className="text-[10px] text-slate-500 font-medium mt-0.5">~₹0.115 / msg</p>
+        </div>
+
+        <div className="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/70">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
+            Delivered
+          </p>
+          <p className="text-lg sm:text-xl font-black text-[#4f8a0f] tabular-nums mt-0.5">
+            {data?.past30Days?.delivered ?? "—"}
+          </p>
+          <p className="text-[10px] text-slate-500 font-medium mt-0.5">
+            {data?.past30Days?.sent ?? "—"} sent
           </p>
         </div>
 
-        {/* 30-Day Delivered Messages */}
-        <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200/60 dark:border-slate-800/60 space-y-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            Delivered (30 Days)
-          </span>
-          <div className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400">
-            {data?.past30Days?.delivered ?? "--"}
-          </div>
-          <p className="text-[11px] text-slate-500 font-semibold pt-1">
-            {data?.past30Days?.sent ?? "--"} Total Dispatched
+        <div className="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/70">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
+            14D Usage
+          </p>
+          <p className="text-lg sm:text-xl font-black text-slate-800 tabular-nums mt-0.5">
+            {data?.past14Days?.delivered ?? "—"}
+          </p>
+          <p className="text-[10px] text-slate-500 font-medium mt-0.5">
+            ₹{data?.past14Days?.estimatedCostINR || "0.00"}
           </p>
         </div>
 
-        {/* 14-Day Consumption */}
-        <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200/60 dark:border-slate-800/60 space-y-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            Fortnight Usage (14D)
-          </span>
-          <div className="text-xl sm:text-2xl font-black text-slate-800 dark:text-white">
-            {data?.past14Days?.delivered ?? "--"} <span className="text-xs font-normal text-slate-400">msgs</span>
-          </div>
-          <p className="text-[11px] text-slate-500 font-semibold pt-1">
-            Est. ₹ {data?.past14Days?.estimatedCostINR || "0.00"} INR
+        <div className="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/70">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
+            Health
           </p>
-        </div>
-
-        {/* Account Quality & Status */}
-        <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200/60 dark:border-slate-800/60 space-y-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            Account Health
-          </span>
-          <div className="flex items-center gap-2 pt-0.5">
-            <span className="h-3 w-3 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-base sm:text-lg font-black text-slate-800 dark:text-white">
-              {data?.qualityRating === "GREEN" ? "Optimal (High)" : data?.qualityRating || "Optimal"}
+          <div className="flex items-center gap-1.5 mt-1">
+            <span
+              className={`h-2 w-2 rounded-full shrink-0 ${
+                isNotConfigured ? "bg-slate-400" : "bg-emerald-500"
+              }`}
+            />
+            <span className="text-sm font-extrabold text-slate-800 truncate">
+              {isNotConfigured
+                ? "Paused"
+                : data?.qualityRating === "GREEN"
+                ? "Optimal"
+                : data?.qualityRating || "Optimal"}
             </span>
           </div>
-          <p className="text-[11px] text-slate-500 font-semibold pt-1 truncate">
-            {data?.displayPhone || "+91 82178 52653"}
-          </p>
+          <p className="text-[10px] text-slate-500 font-medium mt-0.5">Meta Cloud</p>
         </div>
       </div>
 
-      {/* Daily Activity Breakdown */}
+      {/* Compact Daily Breakdown */}
       {data?.dailyBreakdown && data.dailyBreakdown.length > 0 && (
-        <div className="space-y-3 pt-2">
-          <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
-            <span>Recent Daily Dispatches</span>
-            <span className="text-[11px] text-slate-400 font-medium">Meta Verified Deliveries</span>
-          </div>
-
+        <div className="space-y-2 pt-1">
+          <p className="text-[11px] font-bold text-slate-600">Recent Daily</p>
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
             {data.dailyBreakdown.slice(-6).map((day, idx) => (
               <div
                 key={idx}
-                className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800/60 text-center"
+                className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-center"
               >
-                <div className="text-[11px] font-bold text-slate-400">{day.date}</div>
-                <div className="text-base font-black text-slate-800 dark:text-white mt-1">{day.delivered}</div>
-                <div className="text-[9px] text-emerald-600 font-semibold mt-0.5">msgs</div>
+                <div className="text-[10px] font-semibold text-slate-400">{day.date}</div>
+                <div className="text-sm font-black text-slate-800 tabular-nums mt-0.5">
+                  {day.delivered}
+                </div>
               </div>
             ))}
           </div>
         </div>
       )}
 
-      {/* Fortnight Schedule Info Footer */}
-      <div className="p-4 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/30 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-300">
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-          <span>
-            <strong>Fortnightly Consumption Alert:</strong> Scheduled automatically on the 1st and 15th of every month at 9:00 AM IST to <strong>Dr. Kinnera</strong> and <strong>Pavan Kumar</strong>.
-          </span>
-        </div>
+      {/* Subtle Footer Note */}
+      <div className="pt-2 border-t border-slate-100 flex items-center gap-2 text-[11px] text-slate-500">
+        <ShieldCheck className="h-3.5 w-3.5 text-[#4f8a0f] shrink-0" />
+        <span className="truncate">
+          Digest scheduled 1st &amp; 15th to <strong className="text-slate-700">Dr. Sourav Roy</strong>
+        </span>
       </div>
     </div>
   );
