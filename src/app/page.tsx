@@ -941,8 +941,8 @@ export default function Home() {
               </h1>
             </div>
 
-            {/* Tagline + Intro + Actions + Reviews aligned directly under "H" on Tablet & Desktop only */}
-            <div className="space-y-4 sm:space-y-6 md:col-start-2">
+            {/* Tagline + Intro + Actions + Reviews centered directly under "HOMEFIT PHYSIOTHERAPY" on Tablet & Desktop */}
+            <div className="space-y-4 sm:space-y-6 md:col-start-2 md:flex md:flex-col md:items-center md:text-center">
             {/* Tagline */}
             <p className="text-sm sm:text-lg lg:text-xl font-bold tracking-tight animate-fade-in-up" style={{ animationDelay: '150ms' }}>
               <span className="text-slate-800">Expert Physiotherapy.</span>{" "}
@@ -951,14 +951,14 @@ export default function Home() {
 
             {/* About Us Intro Description directly over hero scrim (no box) */}
             <p
-              className="text-[13.5px] sm:text-base text-slate-800 leading-relaxed font-medium max-w-xl mx-auto sm:mx-0 animate-fade-in-up"
+              className="text-[13.5px] sm:text-base text-slate-800 leading-relaxed font-medium max-w-xl mx-auto sm:mx-0 md:mx-auto animate-fade-in-up"
               style={{ animationDelay: '280ms' }}
             >
               At <span className="font-bold text-brand-green">Home</span><span className="font-bold text-[#4f8a0f]">Fit</span> <span className="font-bold text-brand-green">Physiotherapy</span>, we eliminate the stress of clinic commutes and waiting rooms. Our physiotherapists bring hospital-grade portable equipment and focused 1-on-1 care straight to your doorstep.
             </p>
 
             {/* Action Buttons: Row 1 = Book Home Visit, Row 2 = Our Services + Our Locations side by side */}
-            <div className="flex flex-col gap-2.5 sm:gap-3 pt-1 sm:pt-2 animate-fade-in-up w-full max-w-lg mx-auto sm:mx-0" style={{ animationDelay: '420ms' }}>
+            <div className="flex flex-col gap-2.5 sm:gap-3 pt-1 sm:pt-2 animate-fade-in-up w-full max-w-lg mx-auto sm:mx-0 md:mx-auto" style={{ animationDelay: '420ms' }}>
               {clinicConfig.enablePublicBooking !== false ? (
                 <Link
                   href="/book"
@@ -1008,7 +1008,7 @@ export default function Home() {
             </div>
 
             {/* Sleek 1-Line Verified Google Reviews Pill */}
-            <div className="flex justify-center sm:justify-start pt-0.5 animate-fade-in-up w-full max-w-lg mx-auto sm:mx-0" style={{ animationDelay: '550ms' }}>
+            <div className="flex justify-center sm:justify-start md:justify-center pt-0.5 animate-fade-in-up w-full max-w-lg mx-auto sm:mx-0 md:mx-auto" style={{ animationDelay: '550ms' }}>
               <a
                 href="#testimonials"
                 className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/80 hover:border-brand-green shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-95 transition-all group"
