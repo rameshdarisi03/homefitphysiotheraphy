@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 // Standard Doctor Contact
 const DR_SOURAV_PHONE = "9187517977";
 const DR_SOURAV_NAME = "Dr. Sourav (PT)";
-const CLINIC_ALERT_EMAILS = ["souravroyphysio@gmail.com", "rameshdarisi01@gmail.com"];
+const CLINIC_ALERT_EMAILS = ["roysourav5654@gmail.com", "rameshdarisi01@gmail.com"];
 
 function getTodayIST(): string {
   // Returns YYYY-MM-DD in Asia/Kolkata time

@@ -33,7 +33,7 @@ export default function Footer() {
 
   const currentYear = new Date().getFullYear();
   const displayPhone = clinicConfig.phone || "+91 91875 17977";
-  const displayEmail = clinicConfig.email || "souravroyphysio@gmail.com";
+  const displayEmail = clinicConfig.email || "roysourav5654@gmail.com";
   const hoursParts = (clinicConfig.operationalHoursText || DEFAULT_CLINIC_CONFIG.operationalHoursText)
     .split("|")
     .map((s) => s.trim())

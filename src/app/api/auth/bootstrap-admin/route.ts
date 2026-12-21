@@ -10,6 +10,7 @@ export const dynamic = "force-dynamic";
 
 const ADMIN_PROFILES: Record<string, { name: string; role: "admin" }> = {
   "souravroyphysio@gmail.com": { name: "Dr. Sourav", role: "admin" },
+  "roysourav5654@gmail.com": { name: "Dr. Sourav Roy", role: "admin" },
   "rameshdarisi01@gmail.com": { name: "Ramesh Darisi", role: "admin" },
 };
 

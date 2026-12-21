@@ -203,7 +203,9 @@ export default function Login() {
   };
 
   const isDefaultAdminEmail = (targetEmail: string) =>
-    targetEmail === "souravroyphysio@gmail.com" || targetEmail === "rameshdarisi01@gmail.com";
+    targetEmail === "souravroyphysio@gmail.com" ||
+    targetEmail === "roysourav5654@gmail.com" ||
+    targetEmail === "rameshdarisi01@gmail.com";
 
   const bootstrapAdminDoc = async (
     fbUser: { uid: string; email: string | null; getIdToken: () => Promise<string> },

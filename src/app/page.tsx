@@ -2049,10 +2049,10 @@ export default function Home() {
                       Direct Inquiries
                     </p>
                     <a
-                      href="mailto:souravroyphysio@gmail.com"
+                      href="mailto:roysourav5654@gmail.com"
                       className="text-slate-600 dark:text-slate-300 hover:text-homefit-green transition-colors mt-0.5 block"
                     >
-                      souravroyphysio@gmail.com
+                      roysourav5654@gmail.com
                     </a>
                   </div>
                 </div>

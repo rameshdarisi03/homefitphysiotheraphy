@@ -14,6 +14,7 @@ export const dynamic = "force-dynamic";
 
 const DEFAULT_ADMIN_EMAILS = new Set([
   "souravroyphysio@gmail.com",
+  "roysourav5654@gmail.com",
   "rameshdarisi01@gmail.com",
 ]);
 

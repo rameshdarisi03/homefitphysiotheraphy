@@ -36,7 +36,7 @@ export async function sendEmail(options: SendEmailOptions): Promise<SendEmailRes
   const apiKey = process.env.BREVO_API_KEY;
   const senderEmail = process.env.BREVO_SENDER_EMAIL || "souravroyphysio@gmail.com";
   const senderName = process.env.BREVO_SENDER_NAME || "HomeFit Physiotherapy";
-  const defaultReplyTo = process.env.BREVO_REPLY_TO || "souravroyphysio@gmail.com";
+  const defaultReplyTo = process.env.BREVO_REPLY_TO || "roysourav5654@gmail.com";
 
   if (!apiKey) {
     console.warn("[Email Engine] BREVO_API_KEY is not defined. Email dispatch simulated.");
@@ -185,7 +185,7 @@ export async function sendAdminNewBookingAlertEmail(params: {
   slot: string;
   notes?: string;
 }): Promise<SendEmailResult> {
-  const adminEmail = process.env.CLINIC_DESK_EMAIL || "souravroyphysio@gmail.com";
+  const adminEmail = process.env.CLINIC_DESK_EMAIL || "roysourav5654@gmail.com";
   const { subject, html } = templates.renderAdminNewBookingAlertEmail(params);
   return sendEmail({
     to: { email: adminEmail, name: "HomeFit Physiotherapy Desk" },

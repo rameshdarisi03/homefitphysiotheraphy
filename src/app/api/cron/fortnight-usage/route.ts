@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const FORTNIGHT_RECIPIENTS = [
-  { name: "Dr. Sourav (PT)", phone: "9187517977", email: "souravroyphysio@gmail.com" },
+  { name: "Dr. Sourav (PT)", phone: "9187517977", email: "roysourav5654@gmail.com" },
   { name: "Clinic Admin", phone: "9206651295", email: "rameshdarisi01@gmail.com" },
 ];
 

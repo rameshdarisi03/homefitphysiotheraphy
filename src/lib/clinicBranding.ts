@@ -16,7 +16,7 @@ export const CLINIC_BRAND = {
   serviceAreasLine: "Home Visits • Varthur, Hoodi, Whitefield, Panathur, Immadihalli & Balagere, Bengaluru",
   phone: "+91 91875 17977",
   website: "https://homefitphysiotheraphy.vercel.app",
-  email: "souravroyphysio@gmail.com",
+  email: "roysourav5654@gmail.com",
   billingDoctorName: "Dr. Sourav (PT)",
   billingDoctorCredentials: "PT • Certified in Manual Therapy, Ortho, Neuro & Sports Rehab",
   colors: {
