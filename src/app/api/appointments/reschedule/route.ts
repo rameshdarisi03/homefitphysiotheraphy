@@ -4,6 +4,7 @@ import {
   patchFirestoreDocRest,
   queryFirestoreCollectionRest,
   getAllPatientsRest,
+  verifyFirebaseIdTokenRest,
 } from "@/lib/firebaseRestAdmin";
 import { generateGoogleCalendarUrl } from "@/lib/calendarUtils";
 import {
@@ -25,36 +26,49 @@ async function isAuthorizedRescheduleCaller(req: NextRequest, appData: any, body
     return true;
   }
 
-  // 2. Bearer Firebase ID token
+  // 2. Bearer Firebase ID token (100% serverless-safe REST verification)
   const authHeader = req.headers.get("authorization") || "";
   const bearerToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
   if (bearerToken) {
     try {
-      const { getFirebaseAdmin } = await import("@/lib/firebaseAdmin");
-      const { auth, db } = getFirebaseAdmin();
-      const decoded = await auth.verifyIdToken(bearerToken);
-
-      // Check if caller is staff
-      const userDoc = await db.collection("users").doc(decoded.uid).get();
-      if (userDoc.exists) {
-        const role = userDoc.data()?.role;
-        if (["admin", "receptionist", "doctor", "staff"].includes(role)) {
+      const decoded = await verifyFirebaseIdTokenRest(bearerToken);
+      if (decoded?.uid) {
+        // Check if caller is staff
+        const userDoc = await getFirestoreDocRest("users", decoded.uid);
+        if (userDoc && ["admin", "receptionist", "doctor", "staff"].includes(userDoc.role)) {
           return true;
         }
-      }
 
-      // Check if caller is the patient who booked this appointment
-      const callerEmail = (decoded.email || "").toLowerCase().trim();
-      const appEmail = (appData.patientEmail || appData.email || "").toLowerCase().trim();
-      if (callerEmail && appEmail && callerEmail === appEmail) {
-        return true;
-      }
+        // Check if caller is the patient who booked this appointment
+        const callerEmail = (decoded.email || "").toLowerCase().trim();
+        const appEmail = (appData.patientEmail || appData.email || "").toLowerCase().trim();
+        if (callerEmail && appEmail && callerEmail === appEmail) {
+          return true;
+        }
 
-      if (decoded.uid && (decoded.uid === appData.authUid || decoded.uid === appData.userId || decoded.uid === appData.patientId)) {
-        return true;
+        if (decoded.uid === appData.authUid || decoded.uid === appData.userId || decoded.uid === appData.patientId) {
+          return true;
+        }
+
+        // Check if appointment belongs to a patient profile linked to this caller's email or authUid
+        if (appData.patientId) {
+          const patientDoc = await getFirestoreDocRest("patients", appData.patientId);
+          if (patientDoc) {
+            const pEmail = (patientDoc.email || "").toLowerCase().trim();
+            const linkedEmails: string[] = Array.isArray(patientDoc.linkedEmails)
+              ? patientDoc.linkedEmails.map((e: string) => (e || "").toLowerCase().trim())
+              : [];
+            if (
+              patientDoc.authUid === decoded.uid ||
+              (callerEmail && (pEmail === callerEmail || linkedEmails.includes(callerEmail)))
+            ) {
+              return true;
+            }
+          }
+        }
       }
-    } catch {
-      // Invalid token
+    } catch (err) {
+      console.warn("[Reschedule Auth] Token verification warning:", err);
     }
   }
 
