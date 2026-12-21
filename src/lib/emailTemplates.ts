@@ -918,3 +918,53 @@ export function patientAuthOtpEmail(params: {
     html: wrapEmail(headline, body),
   };
 }
+
+// 13. 6-Digit Email OTP for Staff Portal Login & Password Reset
+export function staffAuthOtpEmail(params: {
+  staffName: string;
+  otp: string;
+  purpose: "login" | "reset";
+}): { subject: string; html: string } {
+  const isReset = params.purpose === "reset";
+  const headline = isReset ? "Reset Staff Portal Password" : "Staff Login Code";
+  const subtext = isReset
+    ? `Use the 6-digit code below to reset your ${CLINIC_NAME} staff portal password.`
+    : `Use the 6-digit code below to sign in to the ${CLINIC_NAME} staff portal.`;
+
+  const body = `
+    <div>
+      <h2 style="margin: 0 0 8px; font-size: 20px; font-weight: 800; color: ${BRAND_BLUE};">
+        ${headline}
+      </h2>
+      <p style="margin: 0 0 16px; font-size: 13.5px; color: #475569; line-height: 1.5;">
+        Hello <strong style="color: #0f172a;">${params.staffName || "Team Member"}</strong>,
+      </p>
+      <p style="margin: 0 0 22px; font-size: 13px; color: #475569; line-height: 1.6;">
+        ${subtext}
+      </p>
+
+      <div style="background-color: #f2f9e8; border: 1.5px dashed ${BRAND_GREEN_BRIGHT}; border-radius: 16px; padding: 24px; text-align: center; margin: 22px 0;">
+        <p style="margin: 0 0 6px; font-size: 11px; font-weight: 800; color: ${BRAND_GREEN}; text-transform: uppercase; letter-spacing: 1.2px;">
+          Your 6-Digit Code
+        </p>
+        <div style="font-family: 'Courier New', Courier, monospace; font-size: 38px; font-weight: 900; letter-spacing: 8px; color: ${BRAND_BLUE}; padding: 6px 0; text-align: center;">
+          ${params.otp}
+        </div>
+        <p style="margin: 8px 0 0; font-size: 11.5px; color: ${BRAND_GREEN}; font-weight: 600;">
+          Valid for 5 minutes. Do not share this code.
+        </p>
+      </div>
+
+      <p style="margin: 18px 0 0; font-size: 12px; color: #64748b; line-height: 1.5;">
+        If you didn't request this, you can safely ignore this email.
+      </p>
+    </div>
+  `;
+
+  return {
+    subject: isReset
+      ? `Password Reset OTP: ${params.otp} - ${CLINIC_NAME}`
+      : `Staff Login OTP: ${params.otp} - ${CLINIC_NAME}`,
+    html: wrapEmail(headline, body),
+  };
+}

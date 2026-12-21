@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { verifyTOTP } from "@/lib/totp";
 import {
+  getStaffEmailOtpRest,
+  deleteStaffEmailOtpRest,
+  updateStaffEmailOtpAttemptsRest,
   getStaffUserByEmail,
+  getFirebaseAuthUserByEmail,
   updateUserPassword,
   recordPasswordResetAudit,
 } from "@/lib/firebaseRestAdmin";
@@ -9,94 +12,112 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+const DEFAULT_ADMIN_EMAILS = new Set([
+  "souravroyphysio@gmail.com",
+  "rameshdarisi01@gmail.com",
+]);
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { email, totpCode, newPassword } = body;
+    const { email, otp, newPassword } = body;
 
-    if (!email || typeof email !== "string") {
+    if (!email || typeof email !== "string" || !email.includes("@")) {
       return NextResponse.json(
-        { success: false, error: "Email address is required." },
+        { success: false, error: "Enter a valid staff email address." },
         { status: 400 }
       );
     }
 
-    if (!totpCode || typeof totpCode !== "string") {
+    const cleanOtp = String(otp || "").replace(/\D/g, "").trim();
+    if (cleanOtp.length !== 6) {
       return NextResponse.json(
-        { success: false, error: "6-digit Authenticator code is required." },
+        { success: false, error: "Enter the 6-digit OTP sent to your email." },
         { status: 400 }
       );
     }
 
     if (!newPassword || typeof newPassword !== "string" || newPassword.length < 6) {
       return NextResponse.json(
-        { success: false, error: "New password must be at least 6 characters long." },
+        { success: false, error: "New password must be at least 6 characters." },
         { status: 400 }
       );
     }
 
     const emailClean = email.trim().toLowerCase();
 
-    // 1. Locate staff record in Firestore via REST API
-    const user = await getStaffUserByEmail(emailClean);
-
-    if (!user) {
+    // 1. Verify email OTP record
+    const record = await getStaffEmailOtpRest(emailClean);
+    if (!record || !record.otp) {
       return NextResponse.json(
-        {
-          success: false,
-          error: "Staff account not found. Please verify your email or contact the Clinic Admin.",
-        },
-        { status: 404 }
-      );
-    }
-
-    // 2. Verify Authenticator Secret exists
-    if (!user.totpSecret) {
-      return NextResponse.json(
-        {
-          success: false,
-          error:
-            "Google Authenticator is not yet set up for this account. Please ask the Clinic Admin (Dr. Madem Kinnera) to reset your password or configure your Authenticator QR code from the staff panel.",
-          notConfigured: true,
-        },
+        { success: false, error: "No active OTP found. Please request a new code." },
         { status: 400 }
       );
     }
 
-    // 3. Verify TOTP 6-digit code (checks +/- 30s window)
-    const cleanToken = totpCode.trim().replace(/\s+/g, "");
-    const cleanSecret = user.totpSecret.trim().replace(/\s+/g, "");
-
-    const isCodeValid = verifyTOTP(cleanToken, cleanSecret, 1);
-    if (!isCodeValid) {
+    if (Date.now() > new Date(record.expiresAt).getTime()) {
+      await deleteStaffEmailOtpRest(emailClean);
       return NextResponse.json(
-        {
-          success: false,
-          error:
-            "Invalid or expired 6-digit code. Please check Google / Microsoft Authenticator on your phone and try again.",
-        },
+        { success: false, error: "OTP expired. Please request a new code." },
         { status: 401 }
       );
     }
 
-    // 4. Update Password in Firebase Auth via Identity Toolkit REST
-    await updateUserPassword(user.uid, newPassword);
+    const attempts = Number(record.attempts || 0);
+    if (attempts >= 5) {
+      await deleteStaffEmailOtpRest(emailClean);
+      return NextResponse.json(
+        { success: false, error: "Too many failed attempts. Request a new code." },
+        { status: 429 }
+      );
+    }
 
-    // 5. Update Audit Trail & user document in Firestore asynchronously via REST
+    if (String(record.otp) !== cleanOtp) {
+      await updateStaffEmailOtpAttemptsRest(emailClean, attempts + 1);
+      return NextResponse.json(
+        { success: false, error: "Invalid OTP. Please check your email and try again." },
+        { status: 401 }
+      );
+    }
+
+    // 2. Locate staff user UID
+    let uid = (await getStaffUserByEmail(emailClean))?.uid || record.uid;
+    if (!uid && DEFAULT_ADMIN_EMAILS.has(emailClean)) {
+      uid = (await getFirebaseAuthUserByEmail(emailClean))?.uid || "";
+    }
+
+    if (!uid) {
+      return NextResponse.json(
+        { success: false, error: "Staff account not found." },
+        { status: 404 }
+      );
+    }
+
+    // 3. Update password in Firebase Auth & delete consumed OTP
+    await updateUserPassword(uid, newPassword);
+    await deleteStaffEmailOtpRest(emailClean);
+
+    // 4. Record audit trail
     const ip = req.headers.get("x-forwarded-for") || "unknown";
     const userAgent = req.headers.get("user-agent") || "unknown";
-    await recordPasswordResetAudit(user.uid, emailClean, ip, userAgent);
+    await recordPasswordResetAudit(
+      uid,
+      emailClean,
+      ip,
+      userAgent,
+      "STAFF_PASSWORD_RESET_EMAIL_OTP"
+    );
 
     return NextResponse.json({
       success: true,
-      message: "Password reset successful! You can now log in with your new password.",
+      message: "Password updated. You can now sign in.",
     });
   } catch (err: any) {
     console.error("[API forgot-password error]:", err);
     return NextResponse.json(
       {
         success: false,
-        error: err.message || "Failed to reset password. Please try again or contact the clinic admin.",
+        error: err.message || "Failed to reset password. Please try again.",
       },
       { status: 500 }
     );

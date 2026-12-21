@@ -679,6 +679,91 @@ export async function updatePatientEmailOtpAttemptsRest(email: string, attempts:
 }
 
 /**
+ * Staff Email OTP helpers (stored in staff_email_otps collection via pure REST API).
+ */
+export async function saveStaffEmailOtpRest(email: string, data: any): Promise<void> {
+  const token = await getGoogleAccessToken();
+  const { projectId } = getCredentials();
+  const docId = getEmailOtpDocId(email);
+  const firestoreFields = toFirestoreFields(data);
+
+  const res = await fetch(
+    `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/staff_email_otps/${docId}`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ fields: firestoreFields }),
+    }
+  );
+
+  if (!res.ok) {
+    throw new Error(`Failed to store staff OTP: ${await res.text()}`);
+  }
+}
+
+export async function getStaffEmailOtpRest(email: string): Promise<any | null> {
+  const token = await getGoogleAccessToken();
+  const { projectId } = getCredentials();
+  const docId = getEmailOtpDocId(email);
+
+  const res = await fetch(
+    `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/staff_email_otps/${docId}`,
+    {
+      headers: { Authorization: `Bearer ${token}` },
+    }
+  );
+
+  if (res.status === 404) return null;
+  if (!res.ok) return null;
+
+  const data = await res.json();
+  return parseFirestoreFields(data.fields || {});
+}
+
+export async function deleteStaffEmailOtpRest(email: string): Promise<void> {
+  try {
+    const token = await getGoogleAccessToken();
+    const { projectId } = getCredentials();
+    const docId = getEmailOtpDocId(email);
+
+    await fetch(
+      `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/staff_email_otps/${docId}`,
+      {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      }
+    );
+  } catch {}
+}
+
+export async function updateStaffEmailOtpAttemptsRest(email: string, attempts: number): Promise<void> {
+  try {
+    const token = await getGoogleAccessToken();
+    const { projectId } = getCredentials();
+    const docId = getEmailOtpDocId(email);
+
+    await fetch(
+      `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/staff_email_otps/${docId}?updateMask.fieldPaths=attempts`,
+      {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          fields: {
+            attempts: { integerValue: attempts.toString() },
+          },
+        }),
+      }
+    );
+  } catch {}
+}
+
+/**
  * Marks a patient record as activated via pure REST API.
  */
 export async function activatePatientRest(patientId: string): Promise<void> {

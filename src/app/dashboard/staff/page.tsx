@@ -19,41 +19,17 @@ import {
   ShieldCheck, 
   AlertOctagon, 
   X,
-  QrCode,
-  Smartphone,
-  Copy,
   CheckCircle2,
-  RefreshCw,
   AlertCircle,
   Eye,
   EyeOff
 } from "lucide-react";
-import QRCode from "qrcode";
-
-function generateClientSecret(): string {
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-  let secret = "";
-  if (typeof window !== "undefined" && window.crypto && window.crypto.getRandomValues) {
-    const array = new Uint8Array(20);
-    window.crypto.getRandomValues(array);
-    for (let i = 0; i < 20; i++) {
-      secret += chars[array[i] % chars.length];
-    }
-  } else {
-    for (let i = 0; i < 20; i++) {
-      secret += chars[Math.floor(Math.random() * chars.length)];
-    }
-  }
-  return secret;
-}
 
 interface UserProfile {
   uid: string;
   email: string;
   role: "admin" | "receptionist";
   name: string;
-  totpSecret?: string;
-  totpEnabled?: boolean;
 }
 
 export default function DashboardStaff() {
@@ -82,19 +58,6 @@ export default function DashboardStaff() {
   const [adminPassword2, setAdminPassword2] = useState("");
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
-
-  // Authenticator QR Code Setup Modal State
-  const [isQrModalOpen, setIsQrModalOpen] = useState(false);
-  const [qrStaff, setQrStaff] = useState<UserProfile | null>(null);
-  const [qrDataUrl, setQrDataUrl] = useState("");
-  const [formattedKey, setFormattedKey] = useState("");
-  const [qrLoading, setQrLoading] = useState(false);
-  const [qrError, setQrError] = useState("");
-  const [copiedKey, setCopiedKey] = useState(false);
-  const [testCode, setTestCode] = useState("");
-  const [testLoading, setTestLoading] = useState(false);
-  const [testSuccess, setTestSuccess] = useState("");
-  const [testError, setTestError] = useState("");
 
   // Direct Password Reset Modal State (Admin Override)
   const [isResetPasswordModalOpen, setIsResetPasswordModalOpen] = useState(false);
@@ -351,162 +314,6 @@ export default function DashboardStaff() {
     }
   };
 
-  // Open QR modal and fetch/generate QR code
-  const handleOpenQrModal = async (member: UserProfile) => {
-    setQrStaff(member);
-    setQrDataUrl("");
-    setFormattedKey("");
-    setQrError("");
-    setTestCode("");
-    setTestSuccess("");
-    setTestError("");
-    setCopiedKey(false);
-    setIsQrModalOpen(true);
-    setQrLoading(true);
-
-    try {
-      // 1. Secret: reuse existing or generate new Base32 secret
-      const secret = member.totpSecret || generateClientSecret();
-      const otpauthUrl = `otpauth://totp/Gait%20Physio%20Clinic:${encodeURIComponent(member.email)}?secret=${secret}&issuer=Gait%20Physio%20Clinic&algorithm=SHA1&digits=6&period=30`;
-      
-      // 2. Generate high-contrast QR Data URL instantly
-      const qrUrl = await QRCode.toDataURL(otpauthUrl, {
-        width: 280,
-        margin: 2,
-        color: {
-          dark: "#062e36",
-          light: "#ffffff",
-        },
-        errorCorrectionLevel: "M",
-      });
-      const formatted = secret.match(/.{1,4}/g)?.join(" ") || secret;
-
-      // 3. Persist secret in Firestore if newly created
-      if (!member.totpSecret) {
-        await setDoc(doc(db, "users", member.uid), {
-          totpSecret: secret,
-          totpEnabled: false,
-          totpUpdatedAt: Timestamp.now(),
-        }, { merge: true });
-      }
-
-      setQrDataUrl(qrUrl);
-      setFormattedKey(formatted);
-      setQrStaff((prev) => (prev ? { ...prev, totpSecret: secret } : null));
-      setStaffList((prev) =>
-        prev.map((s) => (s.uid === member.uid ? { ...s, totpSecret: secret } : s))
-      );
-    } catch (err: any) {
-      console.error("[QR Modal] Generation error:", err);
-      setQrError(err.message || "Failed to load Authenticator QR code");
-    } finally {
-      setQrLoading(false);
-    }
-  };
-
-  // Copy secret key
-  const handleCopyKey = () => {
-    if (!formattedKey) return;
-    navigator.clipboard.writeText(formattedKey.replace(/\s+/g, ""));
-    setCopiedKey(true);
-    setTimeout(() => setCopiedKey(false), 2000);
-  };
-
-  // Test & Activate TOTP Code
-  const handleTestAndActivate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!qrStaff || !testCode.trim()) return;
-
-    const secretKey = (qrStaff.totpSecret || formattedKey || "").replace(/[\s-]/g, "").toUpperCase();
-    if (!secretKey) {
-      setTestError("Secret key not found. Please regenerate QR code.");
-      return;
-    }
-
-    setTestLoading(true);
-    setTestError("");
-    setTestSuccess("");
-
-    try {
-      // 1. Verify with server API
-      const res = await fetch("/api/auth/staff-security", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "CONFIRM_TOTP",
-          secret: secretKey,
-          token: testCode.trim(),
-        }),
-      });
-
-      const data = await res.json().catch(() => null);
-      if (!res.ok || !data?.success) {
-        throw new Error(data?.error || "Invalid 6-digit code. Please verify the code in your Authenticator app.");
-      }
-
-      // 2. Mark confirmed & enabled in Firestore directly
-      await setDoc(doc(db, "users", qrStaff.uid), {
-        totpSecret: secretKey,
-        totpEnabled: true,
-        totpActivatedAt: Timestamp.now(),
-      }, { merge: true });
-
-      setTestSuccess("Authenticator successfully verified and active!");
-      setStaffList((prev) =>
-        prev.map((s) => (s.uid === qrStaff.uid ? { ...s, totpSecret: secretKey, totpEnabled: true } : s))
-      );
-    } catch (err: any) {
-      setTestError(err.message || "Invalid code. Please try again.");
-    } finally {
-      setTestLoading(false);
-    }
-  };
-
-  // Reset / Regenerate Secret Key
-  const handleRegenerateSecret = async () => {
-    if (!qrStaff) return;
-    if (!confirm(`Are you sure you want to regenerate a brand new Authenticator secret for ${qrStaff.name}? Any previous app setup on their phone will stop working until they scan this new QR code.`)) {
-      return;
-    }
-
-    setQrLoading(true);
-    setQrError("");
-    setTestSuccess("");
-    setTestError("");
-
-    try {
-      const newSecret = generateClientSecret();
-      const otpauthUrl = `otpauth://totp/Gait%20Physio%20Clinic:${encodeURIComponent(qrStaff.email)}?secret=${newSecret}&issuer=Gait%20Physio%20Clinic&algorithm=SHA1&digits=6&period=30`;
-      const qrUrl = await QRCode.toDataURL(otpauthUrl, {
-        width: 280,
-        margin: 2,
-        color: {
-          dark: "#062e36",
-          light: "#ffffff",
-        },
-        errorCorrectionLevel: "M",
-      });
-      const formatted = newSecret.match(/.{1,4}/g)?.join(" ") || newSecret;
-
-      // Update in Firestore directly
-      await setDoc(doc(db, "users", qrStaff.uid), {
-        totpSecret: newSecret,
-        totpEnabled: false,
-        totpResetAt: Timestamp.now(),
-      }, { merge: true });
-
-      setQrDataUrl(qrUrl);
-      setFormattedKey(formatted);
-      setStaffList((prev) =>
-        prev.map((s) => (s.uid === qrStaff.uid ? { ...s, totpSecret: newSecret, totpEnabled: false } : s))
-      );
-    } catch (err: any) {
-      setQrError(err.message || "Failed to regenerate Authenticator key.");
-    } finally {
-      setQrLoading(false);
-    }
-  };
-
   // Open Direct Password Reset Modal
   const handleOpenResetPassword = (member: UserProfile) => {
     setResetStaff(member);
@@ -639,35 +446,12 @@ export default function DashboardStaff() {
                   }`}>
                     {member.role}
                   </span>
-
-                  {/* Authenticator TOTP Status Badge */}
-                  {member.totpSecret ? (
-                    <span className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9px] font-bold bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400">
-                      <Smartphone className="w-3 h-3" />
-                      {member.totpEnabled ? "Authenticator Active" : "QR Linked (Ready)"}
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9px] font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
-                      <Smartphone className="w-3 h-3" />
-                      No Authenticator
-                    </span>
-                  )}
                 </div>
               </div>
             </div>
 
             {/* Action buttons */}
             <div className="flex items-center gap-1 shrink-0">
-              {/* Authenticator QR Code Setup */}
-              <button
-                type="button"
-                onClick={() => handleOpenQrModal(member)}
-                className="p-2 text-teal-600 hover:text-teal-700 hover:bg-teal-50 dark:text-teal-400 dark:hover:bg-teal-950/40 rounded-xl transition-colors cursor-pointer"
-                title="Google Authenticator QR Code Setup"
-              >
-                <QrCode className="h-4.5 w-4.5" />
-              </button>
-
               {/* Direct Password Reset Override */}
               <button
                 type="button"
@@ -756,7 +540,7 @@ export default function DashboardStaff() {
                       name="email"
                       value={formData.email}
                       onChange={handleInputChange}
-                      placeholder="staff@gaitphysio.com"
+                      placeholder="staff@homefitphysio.com"
                       className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 pl-10 pr-4 py-2.5 text-xs outline-none focus:border-brand-green text-slate-900 dark:text-white font-semibold"
                     />
                   </div>
@@ -928,177 +712,6 @@ export default function DashboardStaff() {
       )}
 
       {/* ========================================================================= */}
-      {/* AUTHENTICATOR QR CODE SETUP & VERIFY MODAL                                */}
-      {/* ========================================================================= */}
-      {mounted && isQrModalOpen && qrStaff && createPortal(
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden animate-scale-in">
-            {/* Header */}
-            <div className="px-5 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-gradient-to-r from-teal-50/60 via-white to-emerald-50/40 dark:from-slate-850 dark:to-slate-900 shrink-0">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-teal-600 text-white flex items-center justify-center shadow-sm shrink-0">
-                  <QrCode className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white text-base">Authenticator Setup</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    {qrStaff.name} ({qrStaff.email})
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsQrModalOpen(false);
-                  setQrStaff(null);
-                }}
-                className="p-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Content Area */}
-            <div className="p-5 sm:p-6 overflow-y-auto space-y-5">
-              {qrLoading ? (
-                <div className="py-12 flex flex-col items-center justify-center space-y-3 text-slate-500">
-                  <Loader2 className="w-8 h-8 animate-spin text-teal-600" />
-                  <p className="text-xs font-semibold">Generating high-res QR code & encryption key...</p>
-                </div>
-              ) : qrError ? (
-                <div className="p-4 rounded-2xl bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-300 text-xs font-semibold flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <span>{qrError}</span>
-                </div>
-              ) : (
-                <>
-                  {/* Step 1: Scan QR Code */}
-                  <div className="text-center space-y-3">
-                    <div className="inline-block p-3 sm:p-4 bg-white rounded-3xl border-2 border-slate-200 dark:border-slate-700 shadow-md">
-                      {qrDataUrl && (
-                        <img
-                          src={qrDataUrl}
-                          alt="Google Authenticator QR Code"
-                          className="w-44 h-44 sm:w-52 sm:h-52 object-contain mx-auto"
-                        />
-                      )}
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                        Scan with Google Authenticator or Microsoft Authenticator
-                      </p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
-                        Open the app on the staff phone, tap <span className="font-bold text-teal-600 dark:text-teal-400">+</span> or <span className="font-bold text-teal-600 dark:text-teal-400">Add Account</span>, and scan this QR code.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Step 2: Manual Key Option */}
-                  <div className="p-3.5 bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-2xl space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-bold text-slate-600 dark:text-slate-400">Manual Setup Key:</span>
-                      <button
-                        type="button"
-                        onClick={handleCopyKey}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-teal-600 dark:text-teal-400 hover:underline cursor-pointer"
-                      >
-                        {copiedKey ? (
-                          <>
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                            <span className="text-emerald-500">Copied Key!</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3.5 h-3.5" />
-                            <span>Copy Key</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                    <div className="p-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-750 font-mono text-xs font-black tracking-widest text-center text-slate-800 dark:text-teal-300 select-all">
-                      {formattedKey || "Generating..."}
-                    </div>
-                  </div>
-
-                  {/* Step 3: Test & Activate TOTP Code */}
-                  <form onSubmit={handleTestAndActivate} className="p-4 bg-emerald-50/50 dark:bg-emerald-950/15 border border-emerald-200/60 dark:border-emerald-800/40 rounded-2xl space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-emerald-900 dark:text-emerald-300">
-                        Verify 6-Digit Code (Confirm Setup)
-                      </span>
-                      <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold">Recommended</span>
-                    </div>
-
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        inputMode="numeric"
-                        pattern="[0-9]*"
-                        maxLength={7}
-                        value={testCode}
-                        onChange={(e) => setTestCode(e.target.value)}
-                        placeholder="123456"
-                        className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-mono font-bold tracking-widest text-slate-800 dark:text-teal-300 outline-none focus:border-teal-500"
-                      />
-                      <button
-                        type="submit"
-                        disabled={testLoading || !testCode.trim()}
-                        className="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-sm transition-all disabled:opacity-50 cursor-pointer shrink-0"
-                      >
-                        {testLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Verify Code"}
-                      </button>
-                    </div>
-
-                    {testSuccess && (
-                      <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                        <span>{testSuccess}</span>
-                      </div>
-                    )}
-
-                    {testError && (
-                      <div className="text-xs font-semibold text-red-600 dark:text-red-400 flex items-center gap-1.5">
-                        <AlertCircle className="w-4 h-4 shrink-0" />
-                        <span>{testError}</span>
-                      </div>
-                    )}
-                  </form>
-
-                  {/* Regenerate Key Safety Net */}
-                  <div className="pt-1 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-100 dark:border-slate-800">
-                    <span>Lost phone or replaced device?</span>
-                    <button
-                      type="button"
-                      onClick={handleRegenerateSecret}
-                      className="inline-flex items-center gap-1 font-bold text-amber-600 hover:text-amber-500 cursor-pointer"
-                    >
-                      <RefreshCw className="w-3.5 h-3.5" />
-                      <span>Issue New Secret</span>
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
-
-            {/* Footer */}
-            <div className="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex justify-end shrink-0">
-              <button
-                type="button"
-                onClick={() => {
-                  setIsQrModalOpen(false);
-                  setQrStaff(null);
-                }}
-                className="px-6 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-black hover:opacity-90 transition-opacity cursor-pointer"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>,
-        document.body
-      )}
-
-      {/* ========================================================================= */}
       {/* LEAD ADMIN DIRECT PASSWORD RESET MODAL                                    */}
       {/* ========================================================================= */}
       {mounted && isResetPasswordModalOpen && resetStaff && createPortal(
@@ -1132,7 +745,7 @@ export default function DashboardStaff() {
             {/* Form */}
             <form onSubmit={handleDirectPasswordSubmit} className="p-5 sm:p-6 space-y-4">
               <div className="p-3 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 rounded-2xl text-[11px] text-amber-900 dark:text-amber-200 font-medium leading-relaxed">
-                <strong>Lead Admin Authority:</strong> This directly updates the login password for <em>{resetStaff.email}</em> in Firebase Authentication. No email confirmation or TOTP code is required.
+                <strong>Lead Admin Authority:</strong> This directly updates the login password for <em>{resetStaff.email}</em> in Firebase Authentication. No OTP or email confirmation is required.
               </div>
 
               <div>
