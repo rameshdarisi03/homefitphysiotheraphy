@@ -340,6 +340,13 @@ export default function PatientsPage() {
     try {
       const list = await getRecentAppointments(60);
       setRecentAppointments(list);
+      // Automatically show Recent Bookings if there are any pending or unregistered requests
+      const hasActionable = list.some(
+        (app) => app.status === "pending" || !isAppointmentRegistered(app)
+      );
+      if (hasActionable) {
+        setShowRecentBookingsList(true);
+      }
     } catch (err) {
       console.error("Failed to load recent appointments for autofill:", err);
     } finally {
@@ -372,19 +379,26 @@ export default function PatientsPage() {
     });
   };
 
-  // Filtered appointments based on search query or default unregistered list
-  const filteredAppointments = recentAppointments.filter((app) => {
-    const q = appointmentSearch.trim().toLowerCase();
-    const isReg = isAppointmentRegistered(app);
-    if (!q) {
-      return !isReg;
-    }
-    const nameMatch = (app.patientName || "").toLowerCase().includes(q);
-    const phoneMatch = (app.patientPhone || "").toLowerCase().includes(q);
-    const emailMatch = (app.patientEmail || "").toLowerCase().includes(q);
-    const serviceMatch = (app.serviceId || "").toLowerCase().includes(q);
-    return nameMatch || phoneMatch || emailMatch || serviceMatch;
-  });
+  // Filtered appointments based on search query or default unregistered / pending requests
+  const filteredAppointments = recentAppointments
+    .filter((app) => {
+      const q = appointmentSearch.trim().toLowerCase();
+      const isReg = isAppointmentRegistered(app);
+      if (!q) {
+        return app.status === "pending" || !isReg;
+      }
+      const nameMatch = (app.patientName || "").toLowerCase().includes(q);
+      const phoneMatch = (app.patientPhone || "").toLowerCase().includes(q);
+      const emailMatch = (app.patientEmail || "").toLowerCase().includes(q);
+      const serviceMatch = (app.serviceId || "").toLowerCase().includes(q);
+      return nameMatch || phoneMatch || emailMatch || serviceMatch;
+    })
+    .sort((a, b) => {
+      // Show pending public booking requests first
+      const aPend = a.status === "pending" ? 1 : 0;
+      const bPend = b.status === "pending" ? 1 : 0;
+      return bPend - aPend;
+    });
 
   const handleSelectBooking = (app: Appointment) => {
     setSelectedBookingSource(app);
