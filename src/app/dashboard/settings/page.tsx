@@ -1039,10 +1039,12 @@ export default function DashboardSettings() {
     setSavedSuccess(false);
   };
 
+  const isLeavingRef = useRef(false);
+
   // Unsaved changes browser beforeunload guard
   useEffect(() => {
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      if (isDirty) {
+      if (isDirty && !isLeavingRef.current) {
         e.preventDefault();
         e.returnValue = "";
       }
@@ -1299,6 +1301,7 @@ export default function DashboardSettings() {
   };
 
   const handleDiscardAndLeave = () => {
+    isLeavingRef.current = true;
     setIsDirty(false);
     setShowUnsavedModal(false);
 
@@ -1330,6 +1333,7 @@ export default function DashboardSettings() {
   };
 
   const handleSaveAndContinue = async () => {
+    isLeavingRef.current = true;
     const success = await handleSave();
     if (success) {
       setIsDirty(false);
@@ -1348,6 +1352,8 @@ export default function DashboardSettings() {
         }
       }
       setPendingNavigationUrl(null);
+    } else {
+      isLeavingRef.current = false;
     }
   };
 
