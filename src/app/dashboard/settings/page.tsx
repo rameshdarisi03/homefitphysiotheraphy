@@ -303,62 +303,51 @@ function computeConfigDiff(
 export const BUILTIN_HERO_PRESETS: HeroPresetOption[] = [
   {
     id: "mobile_teal_2",
-    title: "Medical Teal Studio (Wooden Flooring)",
-    subtitle: "Therapists' favorite — warm wood plank flooring, gym balls & zero clinic logos",
+    title: "Current Mobile Cover",
+    subtitle: "Currently active mobile cover kept as default",
     url: "/images/mobile_cover_teal_option_2.webp",
-    recommendedBadge: "⭐ Therapists' Pick (Mobile)",
-    tag: "Therapists' Favorite",
+    recommendedBadge: "Current Mobile",
+    tag: "Active Default",
   },
   {
     id: "desktop_teal_wooden",
-    title: "Teal Studio Panoramic (Wooden Flooring)",
-    subtitle: "Widescreen 16:9 panoramic view with matching wood flooring & zero clinic logos",
+    title: "Current Desktop Cover",
+    subtitle: "Currently active widescreen desktop cover kept as default",
     url: "/images/hero_cover_teal_wooden_floor.webp",
-    recommendedBadge: "⭐ Therapists' Pick (Desktop)",
-    tag: "Widescreen Studio",
+    recommendedBadge: "Current Desktop",
+    tag: "Active Default",
   },
   {
-    id: "spine_decompression",
-    title: "Spine Decompression Treatment",
-    subtitle: "Patient undergoing lumbar decompression therapy on specialized traction unit",
-    url: "/images/hero_cover_option_1_spine.webp",
-    recommendedBadge: "Default Desktop",
-    tag: "Clinical Decompression",
+    id: "homevisit_desktop_1",
+    title: "Senior Mobility at Home",
+    subtitle: "1-on-1 seated knee & shoulder rehab in a sunlit living room",
+    url: "/images/homevisit_desktop_1.jpg",
+    recommendedBadge: "New · Desktop",
+    tag: "Home Visit",
   },
   {
-    id: "mobile_teal_1",
-    title: "Medical Teal Treatment Suite",
-    subtitle: "Contemporary consultation suite with advanced rehabilitation gear",
-    url: "/images/mobile_cover_teal_option_1.webp",
-    tag: "Consultation Suite",
+    id: "homevisit_desktop_2",
+    title: "Posture & Core Stretch at Home",
+    subtitle: "Guided mat rehab with resistance band in warm daylight",
+    url: "/images/homevisit_desktop_2.jpg",
+    recommendedBadge: "New · Desktop",
+    tag: "Home Visit",
   },
   {
-    id: "knee_rehab",
-    title: "Knee Rehabilitation Session",
-    subtitle: "Guided lower-limb strengthening and active mobility training",
-    url: "/images/hero_cover_option_2_knee.webp",
-    tag: "Active Rehabilitation",
+    id: "homevisit_mobile_1",
+    title: "Home Shoulder Recovery",
+    subtitle: "Vertical living-room care session with soft top space for text",
+    url: "/images/homevisit_mobile_1.jpg",
+    recommendedBadge: "New · Mobile",
+    tag: "Home Visit",
   },
   {
-    id: "panoramic_cover",
-    title: "Panoramic Clinical Cover",
-    subtitle: "Cinematic wide overview of modern physiotherapy facility",
-    url: "/images/hero_panoramic_cover.webp",
-    tag: "Wide Studio",
-  },
-  {
-    id: "rehab_gym",
-    title: "Rehabilitation Gym Suite",
-    subtitle: "Spacious training hall with parallel walking bars and exercise benches",
-    url: "/images/gallery/rehab_gym_wide.webp",
-    tag: "Gym & Ambience",
-  },
-  {
-    id: "clinic_ambience",
-    title: "Clinic Ambience & Gym Balls",
-    subtitle: "Clean natural light studio ambience with therapy accessories",
-    url: "/images/hero_mobile_balls_ambience.webp",
-    tag: "Studio Ambience",
+    id: "homevisit_mobile_2",
+    title: "Portable Home Rehab Setup",
+    subtitle: "Yoga mat, resistance band & guided knee mobility at home",
+    url: "/images/homevisit_mobile_2.jpg",
+    recommendedBadge: "New · Mobile",
+    tag: "Home Visit",
   },
 ];
 
@@ -1490,10 +1479,10 @@ export default function DashboardSettings() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start max-w-7xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start max-w-7xl">
           
           {/* Left Column (Span 8) */}
-          <div className="lg:col-span-8 space-y-8">
+          <div className="lg:col-span-8 space-y-4">
 
             {/* Online Booking Toggle Card */}
             <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 rounded-3xl shadow-sm">
@@ -1631,26 +1620,18 @@ export default function DashboardSettings() {
             </div>
             
             {/* Operational Shifts and Durations Card */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 rounded-[2rem] shadow-sm space-y-6">
-              
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="h-9 w-9 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
-                    <Clock className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-black text-brand-charcoal dark:text-white text-sm sm:text-base leading-none">
-                      Operational Shifts & Durations
-                    </h3>
-                    <p className="text-[10px] text-slate-400 mt-1 font-semibold">
-                      Configure appointment slot lengths and doctor shifts. Booking slots automatically respect each day&apos;s open/close timings below.
-                    </p>
-                  </div>
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 rounded-3xl shadow-sm space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="h-9 w-9 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+                  <Clock className="h-4.5 w-4.5" />
                 </div>
+                <h3 className="font-extrabold text-brand-charcoal dark:text-white text-sm sm:text-base">
+                  Shifts &amp; Slot Duration
+                </h3>
               </div>
 
               {/* Duration and operational status */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
                 
                 {/* Duration dropdown */}
                 <div className="md:col-span-5">
@@ -2120,43 +2101,26 @@ export default function DashboardSettings() {
 
             </div>
 
-            {/* Booking Window & Walk-in Flexibility Card */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 rounded-[2rem] shadow-sm space-y-6">
-              
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="h-9 w-9 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
-                    <Clock className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-black text-brand-charcoal dark:text-white text-sm sm:text-base leading-none">
-                      Booking Window & Walk-in Flexibility
-                    </h3>
-                    <p className="text-[10px] text-slate-400 mt-1 font-semibold">
-                      Control how late walk-ins can be accepted by staff and when public online bookings cut off
-                    </p>
-                  </div>
+            {/* Booking Rules Card */}
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 rounded-3xl shadow-sm space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="h-9 w-9 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+                  <Clock className="h-4.5 w-4.5" />
                 </div>
-
-                <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/10 text-teal-700 dark:text-teal-300 text-[10px] font-black uppercase tracking-wider">
-                  <Sparkles className="w-3 h-3" />
-                  Real-Time Rules
-                </span>
+                <h3 className="font-extrabold text-brand-charcoal dark:text-white text-sm sm:text-base">
+                  Booking Rules
+                </h3>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 {/* Admin Walk-in Grace Window */}
-                <div className="p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                <div className="p-3.5 rounded-2xl bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-brand-green" />
-                    <label className="text-xs font-black text-slate-900 dark:text-white">
-                      Walk-in Grace Window (Staff Portal)
+                    <span className="h-2 w-2 rounded-full bg-brand-green shrink-0" />
+                    <label className="text-xs font-bold text-slate-900 dark:text-white">
+                      Walk-in Grace Window
                     </label>
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-semibold">
-                    Allows therapists to assign arriving walk-in patients to an ongoing or just-started time slot.
-                  </p>
                   <select
                     name="adminWalkInGraceType"
                     value={config.adminWalkInGraceType || "end_of_slot"}
@@ -2167,26 +2131,23 @@ export default function DashboardSettings() {
                       }));
                       setSavedSuccess(false);
                     }}
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-bold outline-none focus:border-brand-green text-slate-800 dark:text-slate-200 cursor-pointer"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold outline-none focus:border-brand-green text-slate-800 dark:text-slate-200 cursor-pointer"
                   >
-                    <option value="end_of_slot">Until End of Current Slot (Recommended)</option>
-                    <option value="15_min">Slot Start + 15 Minutes</option>
-                    <option value="30_min">Slot Start + 30 Minutes</option>
-                    <option value="anytime_today">Anytime Today (Full retroactive flexibility)</option>
+                    <option value="end_of_slot">End of Current Slot</option>
+                    <option value="15_min">Slot Start + 15 min</option>
+                    <option value="30_min">Slot Start + 30 min</option>
+                    <option value="anytime_today">Anytime Today</option>
                   </select>
                 </div>
 
                 {/* Customer Public Booking Cutoff */}
-                <div className="p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                <div className="p-3.5 rounded-2xl bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-sky-500" />
-                    <label className="text-xs font-black text-slate-900 dark:text-white">
-                      Online Booking Cutoff (Patient Hub & Website)
+                    <span className="h-2 w-2 rounded-full bg-sky-500 shrink-0" />
+                    <label className="text-xs font-bold text-slate-900 dark:text-white">
+                      Online Booking Cutoff
                     </label>
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-semibold">
-                    How far in advance an online patient must submit a booking before the slot starts.
-                  </p>
                   <select
                     name="publicBookingCutoffMinutes"
                     value={config.publicBookingCutoffMinutes ?? 0}
@@ -2197,38 +2158,30 @@ export default function DashboardSettings() {
                       }));
                       setSavedSuccess(false);
                     }}
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-bold outline-none focus:border-brand-green text-slate-800 dark:text-slate-200 cursor-pointer"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold outline-none focus:border-brand-green text-slate-800 dark:text-slate-200 cursor-pointer"
                   >
-                    <option value={0}>Up to Slot Start Time (0 min - e.g. 10:59 AM for 11 AM)</option>
-                    <option value={15}>15 Minutes Before Slot</option>
-                    <option value={30}>30 Minutes Before Slot</option>
-                    <option value={60}>1 Hour Before Slot</option>
+                    <option value={0}>Up to Slot Start (0 min)</option>
+                    <option value={15}>15 min before slot</option>
+                    <option value={30}>30 min before slot</option>
+                    <option value={60}>1 hour before slot</option>
                   </select>
                 </div>
-
               </div>
-
             </div>
 
             {/* Clinic Location & Contact Info Card */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 rounded-[2rem] shadow-sm space-y-6">
-              
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 rounded-3xl shadow-sm space-y-4">
               <div className="flex items-center gap-3">
                 <div className="h-9 w-9 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
-                  <MapPin className="h-5 w-5" />
+                  <MapPin className="h-4.5 w-4.5" />
                 </div>
-                <div>
-                  <h3 className="font-black text-brand-charcoal dark:text-white text-sm sm:text-base leading-none">
-                    Clinic Location & Contact Info
-                  </h3>
-                  <p className="text-[10px] text-slate-400 mt-1 font-semibold">
-                    Public facing details for patient discovery
-                  </p>
-                </div>
+                <h3 className="font-extrabold text-brand-charcoal dark:text-white text-sm sm:text-base">
+                  Contact &amp; Location
+                </h3>
               </div>
 
               {/* Two Column details split */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pt-2">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
                 
                 {/* Inputs Left Column */}
                 <div className="md:col-span-7 space-y-4">
@@ -2333,7 +2286,7 @@ export default function DashboardSettings() {
             </div>
 
             {/* Homepage Hero Cover Banners (Desktop & Mobile) Card */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 rounded-[2rem] shadow-sm space-y-6">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 rounded-3xl shadow-sm space-y-4">
               {/* Hidden file inputs for cover banner uploads */}
               <input
                 type="file"
@@ -2351,40 +2304,30 @@ export default function DashboardSettings() {
               />
 
               {/* Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="h-9 w-9 rounded-xl bg-teal-500/10 text-brand-green flex items-center justify-center shrink-0">
-                    <ImageIcon className="h-5 w-5" />
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="h-9 w-9 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+                    <ImageIcon className="h-4.5 w-4.5" />
                   </div>
-                  <div>
-                    <h3 className="font-black text-brand-charcoal dark:text-white text-sm sm:text-base leading-none">
-                      Homepage Hero Cover Banners (Desktop & Mobile)
-                    </h3>
-                    <p className="text-[10px] text-slate-400 mt-1 font-semibold">
-                      Customize the showcase hero banners displayed to patients on large screens and mobile phones
-                    </p>
-                  </div>
+                  <h3 className="font-extrabold text-brand-charcoal dark:text-white text-sm sm:text-base truncate">
+                    Homepage Covers
+                  </h3>
                 </div>
 
-                <span className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/10 text-brand-green text-[10px] font-black uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f2f9e8] text-[#4f8a0f] border border-[#cde4aa] text-[10px] font-bold uppercase tracking-wide whitespace-nowrap shrink-0">
                   <Sparkles className="w-3 h-3" />
-                  Live on Homepage
+                  Live
                 </span>
               </div>
 
               {/* Curated Presets Carousel Showcase Card */}
-              <div className="p-4 sm:p-5 rounded-3xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-4 shadow-xs">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
                 {/* Carousel Header with Counter & Navigation Arrows */}
-                <div className="flex items-center justify-between gap-3 flex-wrap">
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-black text-brand-charcoal dark:text-white flex items-center gap-2">
-                      <ImageIcon className="w-4 h-4 text-brand-green" />
-                      <span>Curated Clinical Presets Library</span>
-                    </h4>
-                    <p className="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
-                      Slide through the curated clinic photo gallery and 1-click apply to desktop, mobile, or both.
-                    </p>
-                  </div>
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="text-xs sm:text-sm font-bold text-brand-charcoal dark:text-white flex items-center gap-1.5 truncate">
+                    <ImageIcon className="w-3.5 h-3.5 text-brand-green shrink-0" />
+                    <span className="truncate">Home-Visit Wallpapers</span>
+                  </h4>
 
                   {/* Arrow Navigation & Counter */}
                   <div className="flex items-center gap-2 self-start sm:self-auto ml-auto sm:ml-0">
