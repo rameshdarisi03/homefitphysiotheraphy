@@ -1432,6 +1432,7 @@ PLAN:
                 googleDriveFileId: uploadData.fileId,
                 webViewLink: uploadData.webViewLink,
                 downloadLink: uploadData.downloadLink,
+                category: "PRESCRIPTION",
               });
               setFiles((prev) => [newFileRec as MedicalFile, ...prev]);
             }
@@ -2084,6 +2085,24 @@ Warm regards,
       setWhatsAppingInvoiceId(null);
     }
   };
+
+  // Only actual scans, X-rays, reports & doctor reference uploads (exclude auto-saved consultation/prescription PDFs)
+  const scanReportFiles = useMemo(() => {
+    return files.filter((file) => {
+      const fObj = file as any;
+      if (fObj.category === "PRESCRIPTION") return false;
+      const lowerName = (file.fileName || "").toLowerCase();
+      if (
+        lowerName.endsWith(".pdf") &&
+        (lowerName.includes("prescription") || lowerName.includes("consultation_report") || lowerName.startsWith("consultation_")) &&
+        fObj.category !== "DOCTOR_REFERENCE" &&
+        !file.isDoctorOnly
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [files]);
 
   // Build unified items for Medical Scans & Files safely inside useMemo
   const allUnifiedFiles = useMemo(() => {
@@ -3034,7 +3053,7 @@ Warm regards,
                     : "text-slate-400 hover:text-brand-charcoal dark:hover:text-white"
                 }`}
               >
-                Medical Scans & Reports ({files.length})
+                Medical Scans & Reports ({scanReportFiles.length})
               </button>
               <button
                 onClick={() => setActiveTab("invoices")}
@@ -3658,14 +3677,14 @@ Warm regards,
                 </div>
               )}
 
-              {files.length === 0 ? (
+              {scanReportFiles.length === 0 ? (
                 <div className="text-slate-400 text-xs font-semibold py-12 text-center bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl shadow-[0_6px_25px_-6px_var(--brand-shadow)]">
                   <Folder className="w-8 h-8 text-slate-300 mx-auto mb-2" />
                   <span>No medical scans or diagnostic reports uploaded for this patient.</span>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {files.map((file) => {
+                  {scanReportFiles.map((file) => {
                     const fObj = file as any;
                     const fId = file.googleDriveFileId || fObj.driveFileId;
                     const viewUrl = file.webViewLink || fObj.driveViewLink || (fId ? `https://drive.google.com/file/d/${fId}/view` : "");
