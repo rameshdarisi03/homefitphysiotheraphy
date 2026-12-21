@@ -242,9 +242,9 @@ export default function Navbar() {
           {clinicConfig.enablePublicBooking !== false ? (
             <>
               <a
-                href="tel:+916002917410"
+                href="tel:+919187517977"
                 className="hidden sm:flex items-center gap-1.5 text-xs xl:text-sm font-bold text-slate-700 hover:text-brand-green dark:text-slate-200 dark:hover:text-brand-green/85 transition-colors p-1.5 xl:px-2.5 xl:py-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-850 shrink-0"
-                title="Call: +91 60029 17410"
+                title="Call: +91 91875 17977"
               >
                 <Phone className="h-3.5 w-3.5 xl:h-4 xl:w-4 text-brand-green shrink-0" />
                 <span className="hidden xl:inline whitespace-nowrap">Call Physio</span>
@@ -260,20 +260,20 @@ export default function Navbar() {
           ) : (
             <div className="hidden sm:flex items-center gap-1.5 lg:gap-2 shrink-0">
               <a 
-                href="tel:+916002917410" 
+                href="tel:+919187517977" 
                 className="inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-green px-3 py-1.5 xl:px-4.5 xl:py-2 text-xs xl:text-sm font-bold text-white shadow-xs hover:bg-brand-green-hover transition-all active:scale-95 whitespace-nowrap shrink-0" 
-                title="Call: +91 60029 17410"
+                title="Call: +91 91875 17977"
               >
                 <Phone className="h-3.5 w-3.5 xl:h-4 xl:w-4 shrink-0" />
                 <span className="hidden xl:inline">Call Physio</span>
                 <span className="xl:hidden">Call</span>
               </a>
               <a
-                href={`https://wa.me/916002917410?text=${encodeURIComponent("Hello HomeFit Physiotherapy, I would like to inquire about booking a home visit.")}`}
+                href={`https://wa.me/919187517977?text=${encodeURIComponent("Hello HomeFit Physiotherapy, I would like to inquire about booking a home visit.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] px-3 py-1.5 xl:px-4.5 xl:py-2 text-xs xl:text-sm font-bold text-white shadow-xs transition-all active:scale-95 whitespace-nowrap shrink-0"
-                title="WhatsApp Us: +91 60029 17410"
+                title="WhatsApp Us: +91 91875 17977"
               >
                 <WhatsAppIcon className="h-3.5 w-3.5 xl:h-4 xl:w-4 shrink-0" />
                 <span className="hidden xl:inline">WhatsApp</span>
@@ -285,18 +285,18 @@ export default function Navbar() {
           {/* Mobile Icon Buttons: Call + WhatsApp (< sm) */}
           <div className="sm:hidden flex items-center gap-1.5">
             <a
-              href="tel:+916002917410"
+              href="tel:+919187517977"
               className="flex items-center justify-center h-9 w-9 rounded-full border border-slate-200 dark:border-slate-800 text-brand-green dark:text-teal-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors"
-              title="Call: +91 60029 17410"
+              title="Call: +91 91875 17977"
             >
               <Phone className="h-4 w-4" />
             </a>
             <a
-              href={`https://wa.me/916002917410?text=${encodeURIComponent("Hello HomeFit Physiotherapy, I would like to inquire about booking a home visit.")}`}
+              href={`https://wa.me/919187517977?text=${encodeURIComponent("Hello HomeFit Physiotherapy, I would like to inquire about booking a home visit.")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center h-9 w-9 rounded-full border border-slate-200 dark:border-slate-800 text-[#25D366] hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors"
-              title="WhatsApp Us: +91 60029 17410"
+              title="WhatsApp Us: +91 91875 17977"
               aria-label="WhatsApp HomeFit Physiotherapy"
             >
               <WhatsAppIcon className="h-4.5 w-4.5" />
@@ -343,13 +343,13 @@ export default function Navbar() {
               </Link>
             ) : (
               <div className="flex flex-col gap-2 pt-1">
-                <a href="tel:+916002917410" onClick={() => setIsOpen(false)} className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-green py-3 text-center text-sm font-bold text-white hover:bg-brand-green-hover transition-colors shadow-xs">
+                <a href="tel:+919187517977" onClick={() => setIsOpen(false)} className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-green py-3 text-center text-sm font-bold text-white hover:bg-brand-green-hover transition-colors shadow-xs">
                   <Phone className="h-4 w-4" />
-                  Call (+91 60029 17410)
+                  Call (+91 91875 17977)
                 </a>
-                <a href={`https://wa.me/916002917410?text=${encodeURIComponent("Hello HomeFit Physiotherapy, I would like to inquire about booking a home visit.")}`} target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)} className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-center text-sm font-bold text-white hover:bg-[#1ebe5d] transition-colors shadow-xs">
+                <a href={`https://wa.me/919187517977?text=${encodeURIComponent("Hello HomeFit Physiotherapy, I would like to inquire about booking a home visit.")}`} target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)} className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-center text-sm font-bold text-white hover:bg-[#1ebe5d] transition-colors shadow-xs">
                   <WhatsAppIcon className="h-4 w-4" />
-                  WhatsApp (+91 60029 17410)
+                  WhatsApp (+91 91875 17977)
                 </a>
               </div>
             )}

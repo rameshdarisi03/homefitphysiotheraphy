@@ -117,7 +117,7 @@ const clinicStructuredData = {
       image: "https://homefitphysiotheraphy.vercel.app/images/homefit_pwa_512.png",
       description:
         "Personalized 1-on-1 home-visit physiotherapy, manual therapy, dry needling, cupping, and post-surgical rehabilitation across East Bengaluru.",
-      telephone: "+91 60029 17410",
+      telephone: "+91 91875 17977",
       priceRange: "₹₹",
       address: {
         "@type": "PostalAddress",

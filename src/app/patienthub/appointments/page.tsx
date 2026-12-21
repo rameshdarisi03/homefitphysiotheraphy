@@ -287,8 +287,8 @@ export default function AppointmentsPage() {
     setErrorMsg("");
   };
 
-  // Doctor's official phone number from clinic config (fallback +916002917410)
-  const doctorWhatsAppNumber = getCleanWhatsAppNumber(clinicConfig?.phone) || "916002917410";
+  // Doctor's official phone number from clinic config (fallback +919187517977)
+  const doctorWhatsAppNumber = getCleanWhatsAppNumber(clinicConfig?.phone) || "919187517977";
 
   // Handle form submission
   const handleBookSession = async (e: React.FormEvent) => {

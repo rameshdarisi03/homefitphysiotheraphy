@@ -303,7 +303,7 @@ export async function sendAppointmentRescheduleRequestEmail(params: {
         </table>
       </div>
       <p style="color: #64748b; font-size: 12px; text-align: center;">
-        Need immediate help? Call or WhatsApp us at <a href="tel:+916002917410" style="color: #4f8a0f; font-weight: bold;">+91 60029 17410</a>
+        Need immediate help? Call or WhatsApp us at <a href="tel:+919187517977" style="color: #4f8a0f; font-weight: bold;">+91 91875 17977</a>
       </p>
     </div>
   `;

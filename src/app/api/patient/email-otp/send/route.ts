@@ -36,7 +36,7 @@ export async function POST(request: Request) {
         {
           success: false,
           error:
-            "This email address has not been registered with HomeFit Physiotherapy. Please contact us at +91 60029 17410.",
+            "This email address has not been registered with HomeFit Physiotherapy. Please contact us at +91 91875 17977.",
         },
         { status: 404 }
       );

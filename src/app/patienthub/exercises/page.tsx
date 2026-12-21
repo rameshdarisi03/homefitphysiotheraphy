@@ -271,7 +271,7 @@ function ExercisesContent() {
               <span>Back to Dashboard</span>
             </Link>
             <a
-              href="https://wa.me/916002917410"
+              href="https://wa.me/919187517977"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#4f8a0f] hover:bg-[#3f710a] text-white text-xs font-bold px-5 py-2.5 rounded-full transition-all shadow-xs"

@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const FORTNIGHT_RECIPIENTS = [
-  { name: "Dr. Sourav (PT)", phone: "6002917410", email: "souravroyphysio@gmail.com" },
+  { name: "Dr. Sourav (PT)", phone: "9187517977", email: "souravroyphysio@gmail.com" },
   { name: "Clinic Admin", phone: "9206651295", email: "rameshdarisi01@gmail.com" },
 ];
 
@@ -75,7 +75,7 @@ async function handleFortnightUsage(req: NextRequest) {
     const pData = await pRes.json().catch(() => ({}));
 
     const verifiedName = pData.verified_name || "HomeFit Physiotherapy";
-    const displayPhone = pData.display_phone_number || "+91 60029 17410";
+    const displayPhone = pData.display_phone_number || "+91 91875 17977";
     const qualityRating = pData.quality_rating || "GREEN";
     const estimatedCost14 = (total14Delivered * 0.115).toFixed(2);
 

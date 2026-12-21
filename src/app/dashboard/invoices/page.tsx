@@ -555,7 +555,7 @@ Thank you for choosing HomeFit Physiotherapy! You can also view your complete bi
 
 Warm regards,
 *HomeFit Physiotherapy, Bengaluru*
-📞 +91 60029 17410`;
+📞 +91 91875 17977`;
 
     return `https://wa.me/${formattedPhone}?text=${encodeURIComponent(message)}`;
   };

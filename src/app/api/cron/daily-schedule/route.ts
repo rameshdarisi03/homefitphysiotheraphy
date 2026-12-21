@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // Standard Doctor Contact
-const DR_SOURAV_PHONE = "6002917410";
+const DR_SOURAV_PHONE = "9187517977";
 const DR_SOURAV_NAME = "Dr. Sourav (PT)";
 const CLINIC_ALERT_EMAILS = ["souravroyphysio@gmail.com", "rameshdarisi01@gmail.com"];
 

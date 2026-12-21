@@ -15,7 +15,7 @@ export interface CalendarEventData {
 
 const CLINIC_NAME = "HomeFit Physiotherapy";
 const CLINIC_ADDRESS = "Home Visit — Varthur, Hoodi, Whitefield, Panathur, Immadihalli & Balagere, Bengaluru";
-const CLINIC_PHONE = "+91 60029 17410";
+const CLINIC_PHONE = "+91 91875 17977";
 
 /**
  * Normalizes appointment date and slot strings into standard Date objects.

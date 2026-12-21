@@ -96,7 +96,7 @@ export default function WhatsAppUsageCard() {
               WhatsApp Cloud API
             </h3>
             <p className="text-[11px] text-slate-400 font-medium truncate">
-              {data?.displayPhone || "+91 60029 17410"}
+              {data?.displayPhone || "+91 91875 17977"}
             </p>
           </div>
         </div>

@@ -105,7 +105,7 @@ export default function ViewInvoiceModal({
                   Expert Physiotherapy. Comfort of Home.
                 </p>
                 <p className="text-[10px] text-slate-500 font-medium leading-relaxed mt-0.5">
-                  Home-Visit Care, Bengaluru • Tel / WhatsApp: +91 60029 17410
+                  Home-Visit Care, Bengaluru • Tel / WhatsApp: +91 91875 17977
                 </p>
               </div>
             </div>

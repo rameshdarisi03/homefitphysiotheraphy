@@ -99,7 +99,7 @@ function LoginContent() {
 
   useEffect(() => {
     if (errorParam === "not_registered") {
-      setError(`We couldn't find a patient profile registered with "${emailParam || ""}". Please use the email or phone number shared during your home visit, or contact HomeFit Physiotherapy at +91 60029 17410.`);
+      setError(`We couldn't find a patient profile registered with "${emailParam || ""}". Please use the email or phone number shared during your home visit, or contact HomeFit Physiotherapy at +91 91875 17977.`);
     } else if (errorParam === "auth_failed") {
       setError("Authentication failed. Please try again.");
     }
@@ -180,7 +180,7 @@ function LoginContent() {
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) {
-        setError(data.error || "This email address has not been registered with the clinic. Please contact our reception desk at +91 60029 17410.");
+        setError(data.error || "This email address has not been registered with the clinic. Please contact our reception desk at +91 91875 17977.");
         setIsSubmitting(false);
         return;
       }
@@ -1476,7 +1476,7 @@ function LoginContent() {
 
       {/* Footer Branding */}
       <div className="text-center text-[11px] text-slate-400 font-medium">
-        HomeFit Physiotherapy &bull; Bengaluru &bull; +91 60029 17410
+        HomeFit Physiotherapy &bull; Bengaluru &bull; +91 91875 17977
       </div>
     </div>
   );

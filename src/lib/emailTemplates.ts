@@ -6,8 +6,8 @@
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://homefitphysiotheraphy.vercel.app";
 const CLINIC_NAME = "HomeFit Physiotherapy";
 const CLINIC_TAGLINE = "Expert Physiotherapy. Comfort of Home.";
-const CLINIC_PHONE = "+91 60029 17410";
-const CLINIC_PHONE_CLEAN = "916002917410";
+const CLINIC_PHONE = "+91 91875 17977";
+const CLINIC_PHONE_CLEAN = "919187517977";
 const CLINIC_ADDRESS = "Home Visits • Varthur, Hoodi, Whitefield, Panathur, Immadihalli & Balagere, Bengaluru";
 const MAPS_URL = "https://share.google/ii8rvnftyNK7FQTI6";
 const BRAND_BLUE = "#1a4b84";
