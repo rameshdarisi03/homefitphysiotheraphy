@@ -1303,45 +1303,6 @@ export default function DashboardAnalytics() {
 
       </div>
 
-      {/* CARE QUALITY SECTION */}
-      <h3 className={`text-xs font-black uppercase text-brand-green tracking-widest flex items-center gap-2 pt-4 select-none ${spaceGrotesk.className}`}>
-        <span className="h-1.5 w-1.5 rounded-full bg-[#D9A441]" />
-        Care Quality
-      </h3>
-
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 rounded-3xl shadow-sm space-y-4">
-        <div className="space-y-1">
-          <h3 className={`text-base font-black text-brand-charcoal dark:text-white ${spaceGrotesk.className}`}>
-            Treatment Outcomes
-          </h3>
-          <p className="text-xs text-slate-500 font-medium">
-            How care plans are progressing across active patients.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-3 select-none">
-          <div className="bg-brand-bg dark:bg-slate-950 border border-slate-200/80 dark:border-slate-850 rounded-xl p-4 flex flex-col justify-between">
-            <span className={`text-xl font-bold text-brand-green dark:text-white ${ibmPlexMono.className}`}>6.4</span>
-            <span className="text-[10px] sm:text-xs text-slate-500 mt-2 font-semibold">avg sessions per care plan</span>
-          </div>
-
-          <div className="bg-brand-bg dark:bg-slate-950 border border-slate-200/80 dark:border-slate-850 rounded-xl p-4 flex flex-col justify-between">
-            <span className={`text-xl font-bold text-brand-green dark:text-white ${ibmPlexMono.className}`}>82%</span>
-            <span className="text-[10px] sm:text-xs text-slate-500 mt-2 font-semibold">care plans completed on schedule</span>
-          </div>
-
-          <div className="bg-brand-bg dark:bg-slate-950 border border-slate-200/80 dark:border-slate-850 rounded-xl p-4 flex flex-col justify-between">
-            <span className={`text-xl font-bold text-brand-green dark:text-white ${ibmPlexMono.className}`}>4</span>
-            <span className="text-[10px] sm:text-xs text-slate-500 mt-2 font-semibold">patients nearing discharge (≤2 sessions)</span>
-          </div>
-
-          <div className="bg-brand-bg dark:bg-slate-950 border border-slate-200/80 dark:border-slate-850 rounded-xl p-4 flex flex-col justify-between">
-            <span className={`text-xl font-bold text-brand-green dark:text-white ${ibmPlexMono.className}`}>11</span>
-            <span className="text-[10px] sm:text-xs text-slate-500 mt-2 font-semibold">active care plans in progress</span>
-          </div>
-        </div>
-      </div>
-
     </div>
   );
 }

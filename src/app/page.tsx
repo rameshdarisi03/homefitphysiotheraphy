@@ -1321,7 +1321,7 @@ export default function Home() {
                 Stories of Recovery & Mobility
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 font-normal leading-relaxed">
-                Read authentic feedback from patients who overcame pain and restored their natural movement at our Whitefield clinic.
+                Read authentic feedback from patients who overcame pain and restored their natural movement with HomeFit Physiotherapy home-visit care.
               </p>
             </div>
 
