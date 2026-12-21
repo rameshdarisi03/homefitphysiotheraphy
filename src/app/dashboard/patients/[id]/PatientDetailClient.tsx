@@ -873,6 +873,17 @@ PLAN:
     setMaxDateStr(formatted);
   }, []);
 
+  const detailInvUnsubRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (detailInvUnsubRef.current) {
+        detailInvUnsubRef.current();
+        detailInvUnsubRef.current = null;
+      }
+    };
+  }, [id]);
+
   const loadPatientDetails = async () => {
     setLoading(true);
     setError("");
@@ -880,34 +891,41 @@ PLAN:
       const pData = await getPatientById(id);
       if (!pData) {
         setError("Patient profile not found in database.");
+        setLoading(false);
         return;
       }
+      // Show patient profile immediately instead of blocking on secondary queries
       setPatient(pData as Patient);
+      setLoading(false);
 
-      // Fetch timelines, files, prescription & history safely
+      // Fetch timelines, files, prescription, config & family members in parallel
       const pidToLoad = pData.id || id;
-      const [cListRes, fListRes, rxRes, rxHistRes, cfgRes] = await Promise.allSettled([
+      const [cListRes, fListRes, rxRes, rxHistRes, cfgRes, famRes] = await Promise.allSettled([
         getConsultations(pidToLoad),
         getMedicalRecordFiles(pidToLoad),
         getPatientPrescription(pidToLoad),
         getPatientPrescriptionsHistory(pidToLoad),
-        getClinicConfig()
+        getClinicConfig(),
+        getFamilyMembers(pData as any),
       ]);
 
-      const cList = cListRes.status === "fulfilled" ? cListRes.value : [];
-      const fList = fListRes.status === "fulfilled" ? fListRes.value : [];
-      const rx = rxRes.status === "fulfilled" ? rxRes.value : null;
-      const rxHist = rxHistRes.status === "fulfilled" ? rxHistRes.value : [];
+      if (cListRes.status === "fulfilled") setConsultations(cListRes.value as Consultation[]);
+      if (fListRes.status === "fulfilled") setFiles(fListRes.value as MedicalFile[]);
+      if (rxRes.status === "fulfilled") setActivePrescription(rxRes.value);
+      if (rxHistRes.status === "fulfilled") setPrescriptionsHistory(rxHistRes.value);
       if (cfgRes.status === "fulfilled") setClinicConfig(cfgRes.value);
+      if (famRes.status === "fulfilled") {
+        setFamilyMembers(famRes.value.filter((m) => m.id !== pData.id));
+      }
 
-      setConsultations(cList as Consultation[]);
-      setFiles(fList as MedicalFile[]);
-      setActivePrescription(rx);
-      setPrescriptionsHistory(rxHist);
+      if (detailInvUnsubRef.current) {
+        detailInvUnsubRef.current();
+        detailInvUnsubRef.current = null;
+      }
 
       if (pData.email || pData.id || pData.phone || pData.customId) {
         try {
-          subscribePatientInvoices(
+          detailInvUnsubRef.current = subscribePatientInvoices(
             { 
               patientId: pData.id, 
               email: pData.email, 
@@ -922,18 +940,9 @@ PLAN:
           console.warn("Invoice subscription warning:", subErr);
         }
       }
-
-      // Load Family Circle members
-      try {
-        const famList = await getFamilyMembers(pData as any);
-        setFamilyMembers(famList.filter((m) => m.id !== pData.id));
-      } catch (famErr) {
-        console.warn("Failed to load family members:", famErr);
-      }
     } catch (err: any) {
       console.error("Error loading patient details:", err);
       setError("An error occurred while fetching details.");
-    } finally {
       setLoading(false);
     }
   };

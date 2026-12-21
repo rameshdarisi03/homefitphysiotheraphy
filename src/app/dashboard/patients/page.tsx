@@ -83,6 +83,8 @@ export default function PatientsPage() {
   const [filteredPatients, setFilteredPatients] = useState<Patient[]>([]);
   const [daysSortOrder, setDaysSortOrder] = useState<"none" | "asc" | "desc">("none");
   const [loading, setLoading] = useState(true);
+  const [isSyncing, setIsSyncing] = useState(false);
+  const [isSlow, setIsSlow] = useState(false);
   const [error, setError] = useState("");
   
   // Search & Filter state
@@ -279,17 +281,49 @@ export default function PatientsPage() {
     setFilteredPatients(result);
   }, [patients, searchQuery, statusFilter, therapistFilter, daysSortOrder]);
 
+  const PATIENTS_CACHE_KEY = "hfp_patients_cache_v1";
+
   const fetchPatientsList = async () => {
-    setLoading(true);
+    let hasCached = false;
+    if (typeof window !== "undefined") {
+      try {
+        const raw = sessionStorage.getItem(PATIENTS_CACHE_KEY);
+        if (raw) {
+          const cached = JSON.parse(raw);
+          if (Array.isArray(cached) && cached.length > 0) {
+            setPatients(cached as Patient[]);
+            setLoading(false);
+            hasCached = true;
+          }
+        }
+      } catch {}
+    }
+
+    if (!hasCached) setLoading(true);
+    setIsSyncing(true);
+    setIsSlow(false);
     setError("");
+
+    const slowTimer = setTimeout(() => setIsSlow(true), 5000);
+
     try {
-      // Direct call to Client Firestore
+      // Always fetch fresh data from Firestore in background
       const list = await getPatients();
       setPatients(list as Patient[]);
+      if (typeof window !== "undefined") {
+        try {
+          sessionStorage.setItem(PATIENTS_CACHE_KEY, JSON.stringify(list));
+        } catch {}
+      }
     } catch (err: any) {
       console.error("Error fetching patients list:", err);
-      setError("Failed to load patient records from database.");
+      if (!hasCached) {
+        setError("Failed to load patient records. Check your internet connection.");
+      }
     } finally {
+      clearTimeout(slowTimer);
+      setIsSlow(false);
+      setIsSyncing(false);
       setLoading(false);
     }
   };
@@ -959,17 +993,61 @@ export default function PatientsPage() {
           </div>
         </div>
 
+        {/* Slow Network / Syncing Indicator */}
+        {(isSlow || (isSyncing && patients.length > 0)) && (
+          <div className={`px-4 py-2 border-b text-[11px] font-semibold flex items-center justify-between gap-2 ${
+            isSlow
+              ? "bg-amber-50 border-amber-200 text-amber-800"
+              : "bg-slate-50 border-slate-100 text-slate-500"
+          }`}>
+            <span className="flex items-center gap-2 truncate">
+              <Loader2 className={`h-3.5 w-3.5 animate-spin shrink-0 ${isSlow ? "text-amber-600" : "text-brand-green"}`} />
+              <span className="truncate">
+                {isSlow
+                  ? patients.length > 0
+                    ? "Slow connection — showing last synced data."
+                    : "Taking longer than usual — check your internet."
+                  : "Refreshing latest records..."}
+              </span>
+            </span>
+            {isSlow && (
+              <button
+                type="button"
+                onClick={fetchPatientsList}
+                className="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-800 text-[10px] font-bold hover:bg-amber-100 shrink-0 cursor-pointer"
+              >
+                Retry
+              </button>
+            )}
+          </div>
+        )}
+
         {/* Directory Table Grid */}
         <div className="overflow-x-auto overflow-y-auto max-h-[580px] overscroll-contain relative">
           {loading ? (
-            <div className="flex flex-col h-64 items-center justify-center text-slate-500 text-xs font-semibold">
-              <Loader2 className="h-6 w-6 animate-spin text-brand-green mb-2" />
-              <span>Loading patient database records...</span>
+            <div className="p-4 sm:p-6 space-y-3">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <div key={i} className="flex items-center gap-4 p-3 rounded-2xl bg-slate-50/80 border border-slate-100 animate-pulse">
+                  <div className="h-10 w-10 rounded-xl bg-slate-200/80 shrink-0" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-3.5 w-36 bg-slate-200/80 rounded-full" />
+                    <div className="h-2.5 w-24 bg-slate-200/60 rounded-full" />
+                  </div>
+                  <div className="h-6 w-16 bg-slate-200/70 rounded-full shrink-0" />
+                </div>
+              ))}
             </div>
           ) : error ? (
-            <div className="flex flex-col h-64 items-center justify-center text-red-500 text-xs font-semibold">
-              <AlertCircle className="h-6 w-6 mb-2 text-red-400" />
+            <div className="flex flex-col h-64 items-center justify-center text-red-500 text-xs font-semibold gap-3 px-4 text-center">
+              <AlertCircle className="h-6 w-6 text-red-400" />
               <span>{error}</span>
+              <button
+                type="button"
+                onClick={fetchPatientsList}
+                className="px-4 py-2 rounded-full bg-brand-green text-white text-xs font-bold hover:bg-brand-green-hover transition-colors cursor-pointer"
+              >
+                Retry
+              </button>
             </div>
           ) : filteredPatients.length === 0 ? (
             <div className="flex flex-col h-64 items-center justify-center text-slate-400 text-xs font-semibold">
