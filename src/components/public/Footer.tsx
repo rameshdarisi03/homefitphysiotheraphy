@@ -48,10 +48,10 @@ export default function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950 mt-auto">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Logo & Description */}
-          <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-2.5 font-semibold group select-none">
+          <div className="space-y-4 min-w-0">
+            <Link href="/" className="flex items-center gap-2.5 font-semibold group select-none min-w-0">
               <img
                 src="/images/homefit_logo.png"
                 alt="HomeFit Physiotherapy Logo"
@@ -59,7 +59,7 @@ export default function Footer() {
               />
               <span
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-                className="text-base sm:text-lg font-bold tracking-tight whitespace-nowrap group-hover:opacity-90 transition-opacity"
+                className="text-sm sm:text-base font-bold tracking-tight leading-tight group-hover:opacity-90 transition-opacity"
               >
                 <span className="text-brand-green dark:text-white">HOME</span>
                 <span className="text-homefit-green">FIT</span>{" "}
