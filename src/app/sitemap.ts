@@ -1,8 +1,16 @@
 import { MetadataRoute } from "next";
+import { HOME_TREATMENTS } from "@/data/homeTreatments";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://homefitphysiotheraphy.vercel.app";
   const now = new Date();
+
+  const treatmentRoutes: MetadataRoute.Sitemap = HOME_TREATMENTS.map((t) => ({
+    url: `${baseUrl}/treatments/${t.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
 
   return [
     {
@@ -23,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...treatmentRoutes,
     {
       url: `${baseUrl}/team`,
       lastModified: now,

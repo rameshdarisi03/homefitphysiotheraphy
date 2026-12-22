@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { CONDITIONS_CARDS, HOME_TREATMENTS } from "@/data/homeTreatments";
 import { 
   Activity, 
   ShieldCheck, 
@@ -109,47 +110,6 @@ function ScrollTriggeredCounter({
 }
 
 export default function Home() {
-  const CONDITIONS_WE_TREAT = [
-    "Low back pain",
-    "Heel pain",
-    "Neck pain",
-    "Post Surgical Rehab",
-    "Shoulder pain",
-    "Knee pain",
-    "Ankle Sprain",
-    "Frozen shoulder",
-    "Arthritis",
-    "Bell's palsy / Facial palsy",
-    "Radiating Pain",
-  ];
-
-  const TREATMENT_APPROACHES = [
-    {
-      name: "TENS",
-      desc: "Drug-free nerve stimulation for fast pain relief",
-    },
-    {
-      name: "IFT & Ultrasound",
-      desc: "Deep tissue electrotherapy to calm inflammation",
-    },
-    {
-      name: "Dry Needling",
-      desc: "Precision trigger-point release for tight muscle knots",
-    },
-    {
-      name: "Cupping",
-      desc: "Myofascial decompression to boost local circulation",
-    },
-    {
-      name: "Manual Therapy",
-      desc: "Hands-on joint mobilization & guided stretching",
-    },
-    {
-      name: "Myofascial Release",
-      desc: "Sustained gentle release for deep tissue stiffness",
-    },
-  ];
-
   // Integrated Gallery data
   const galleryItems = [
     {
@@ -1098,87 +1058,148 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Mobile (< lg): Stacked (Conditions above, Treatments below) | Desktop (lg+): Side by side (Conditions Left, Treatments Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-
-            {/* Left Column: All Conditions We Treat */}
-            <div className="lg:col-span-5 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-md flex flex-col reveal-on-scroll">
-              <div className="h-1.5 w-full bg-gradient-to-r from-brand-green to-homefit-green" />
-              <div className="p-5 sm:p-7 flex flex-col flex-1 justify-between space-y-5">
-                <div className="text-center lg:text-left space-y-1">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-homefit-green">
-                    Problems We Solve
-                  </span>
-                  <h3
-                    style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-                    className="text-xl sm:text-2xl font-bold text-brand-green dark:text-white"
-                  >
-                    Conditions We Treat
-                  </h3>
-                </div>
-
-                <div className="flex flex-wrap justify-center lg:justify-start gap-2.5 reveal-stagger">
-                  {CONDITIONS_WE_TREAT.map((condition) => (
-                    <Link
-                      key={condition}
-                      href={`/book?condition=${encodeURIComponent(condition)}`}
-                      className="group inline-flex min-h-[42px] items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-brand-bg/70 dark:bg-slate-950/60 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 shadow-2xs hover:border-brand-green hover:bg-brand-green hover:text-white transition-all active:scale-95"
-                    >
-                      <CheckCircle2 className="h-4 w-4 text-homefit-green group-hover:text-white shrink-0 transition-colors" />
-                      <span>{condition}</span>
-                    </Link>
-                  ))}
-                </div>
+          {/* Conditions We Treat: 11 Photo Cards + 1 CTA Tile = 4x3 Desktop / 2x6 Mobile */}
+          <div className="space-y-5 sm:space-y-6">
+            <div className="flex items-end justify-between gap-4 border-b border-slate-200/80 pb-3">
+              <div>
+                <h3
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                  className="text-xl sm:text-2xl font-bold text-brand-green dark:text-white"
+                >
+                  Conditions We Treat
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Tap your concern to pre-select it while booking a home visit
+                </p>
               </div>
+              <span className="hidden sm:inline-flex text-xs font-semibold text-slate-500 shrink-0">
+                11 specialties
+              </span>
             </div>
 
-            {/* Right Column: Our Treatment Approach */}
-            <div className="lg:col-span-7 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-md flex flex-col reveal-scale">
-              <div className="h-1.5 w-full bg-gradient-to-r from-brand-green to-homefit-green" />
-              <div className="p-5 sm:p-7 space-y-5 flex-1 flex flex-col">
-                <div className="text-center lg:text-left space-y-1">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-homefit-green">
-                    Portable &amp; Hands-On
-                  </span>
-                  <h3
-                    style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-                    className="text-xl sm:text-2xl font-bold text-brand-green dark:text-white"
-                  >
-                    Our Treatment Approach
-                  </h3>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 reveal-stagger">
-                  {TREATMENT_APPROACHES.map((item) => (
-                    <div
-                      key={item.name}
-                      className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-brand-bg/70 dark:bg-slate-950/60 p-3.5 sm:p-4 space-y-1"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-full bg-homefit-green shrink-0" />
-                        <h4 className="text-sm font-bold text-brand-green dark:text-white">
-                          {item.name}
-                        </h4>
-                      </div>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed pl-4">
-                        {item.desc}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 reveal-stagger">
+              {CONDITIONS_CARDS.map((item) => (
+                <Link
+                  key={item.name}
+                  href={`/book?condition=${encodeURIComponent(item.name)}`}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-200 hover:border-brand-green/50 hover:shadow-md active:scale-[0.98]"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-1 items-center justify-between gap-2 p-3 sm:p-3.5">
+                    <div className="min-w-0">
+                      <h4 className="text-xs sm:text-sm font-bold text-brand-green leading-snug line-clamp-2">
+                        {item.name}
+                      </h4>
+                      <p className="hidden sm:block text-[11px] text-slate-500 truncate mt-0.5">
+                        {item.tagline}
                       </p>
                     </div>
-                  ))}
-                </div>
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-brand-green transition-colors group-hover:bg-[#4f8a0f] group-hover:text-white">
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
 
-                <div className="pt-1">
-                  <Link
-                    href="/book"
-                    className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] px-6 py-3 text-sm sm:text-base font-bold text-white shadow-sm transition-colors"
-                  >
-                    <CalendarCheck className="h-4.5 w-4.5" />
-                    <span>Book Home Visit</span>
-                  </Link>
+              {/* 12th balanced tile for perfect 4x3 desktop / 2x6 mobile grid */}
+              <Link
+                href="/book"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl bg-[#1a4b84] p-4 sm:p-5 text-white shadow-sm transition-all duration-200 hover:bg-[#153e6d] hover:shadow-md active:scale-[0.98]"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/12 text-[#8ad834]">
+                  <CalendarCheck className="h-5 w-5" />
                 </div>
+                <div className="space-y-2 pt-6">
+                  <h4
+                    style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                    className="text-sm sm:text-base font-bold leading-snug"
+                  >
+                    Other Pain or Recovery Need?
+                  </h4>
+                  <p className="text-[11px] sm:text-xs text-white/80 leading-relaxed">
+                    Get a personalized 1-on-1 home assessment.
+                  </p>
+                  <span className="inline-flex items-center gap-1.5 pt-1 text-xs font-bold text-[#8ad834]">
+                    <span>Book Home Visit</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </Link>
+            </div>
+          </div>
+
+          {/* Our Treatment Approach: 6 Editorial Photo Cards = 3x2 Desktop / 2x3 Tablet / 1-col Mobile */}
+          <div id="treatments" className="scroll-mt-24 pt-4 sm:pt-8 space-y-5 sm:space-y-6">
+            <div className="flex items-end justify-between gap-4 border-b border-slate-200/80 pb-3">
+              <div>
+                <h3
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                  className="text-xl sm:text-2xl font-bold text-brand-green dark:text-white"
+                >
+                  Our Treatment Approach
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Portable clinical therapies and hands-on care brought straight to your doorstep
+                </p>
               </div>
+              <span className="hidden sm:inline-flex text-xs font-semibold text-[#4f8a0f] shrink-0">
+                6 modalities
+              </span>
             </div>
 
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 reveal-stagger">
+              {HOME_TREATMENTS.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/treatments/${item.slug}`}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-200 hover:border-brand-green/50 hover:shadow-md active:scale-[0.99]"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-4 sm:p-5 space-y-3">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <h4
+                          style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                          className="text-base sm:text-lg font-bold text-brand-green leading-tight"
+                        >
+                          {item.name}
+                        </h4>
+                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 whitespace-nowrap shrink-0">
+                          {item.duration}
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        {item.shortDesc}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between border-t border-slate-100 pt-3">
+                      <span className="text-[11px] font-semibold text-slate-400">
+                        {item.typeLabel}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#4f8a0f] group-hover:text-brand-green transition-colors">
+                        <span>Read</span>
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
