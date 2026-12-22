@@ -1092,18 +1092,13 @@ export default function Home() {
                       className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <div className="flex flex-1 items-center justify-between gap-2 p-3 sm:p-3.5">
-                    <div className="min-w-0">
-                      <h4 className="text-xs sm:text-sm font-bold text-brand-green leading-snug line-clamp-2">
-                        {item.name}
-                      </h4>
-                      <p className="hidden sm:block text-[11px] text-slate-500 truncate mt-0.5">
-                        {item.tagline}
-                      </p>
-                    </div>
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-brand-green transition-colors group-hover:bg-[#4f8a0f] group-hover:text-white">
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
+                  <div className="flex flex-1 flex-col justify-center p-3 sm:p-3.5">
+                    <h4 className="text-xs sm:text-sm font-bold text-brand-green leading-snug line-clamp-2">
+                      {item.name}
+                    </h4>
+                    <p className="hidden sm:block text-[11px] text-slate-500 truncate mt-0.5">
+                      {item.tagline}
+                    </p>
                   </div>
                 </Link>
               ))}
@@ -1116,7 +1111,7 @@ export default function Home() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/12 text-[#8ad834]">
                   <CalendarCheck className="h-5 w-5" />
                 </div>
-                <div className="space-y-2 pt-6">
+                <div className="space-y-2.5 pt-6">
                   <h4
                     style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                     className="text-sm sm:text-base font-bold leading-snug"
@@ -1126,9 +1121,8 @@ export default function Home() {
                   <p className="text-[11px] sm:text-xs text-white/80 leading-relaxed">
                     Get a personalized 1-on-1 home assessment.
                   </p>
-                  <span className="inline-flex items-center gap-1.5 pt-1 text-xs font-bold text-[#8ad834]">
-                    <span>Book Home Visit</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  <span className="inline-flex items-center rounded-full bg-[#8ad834]/15 px-3 py-1 text-xs font-bold text-[#8ad834] transition-colors group-hover:bg-[#8ad834] group-hover:text-[#0f2c4e]">
+                    Book Home Visit
                   </span>
                 </div>
               </Link>
