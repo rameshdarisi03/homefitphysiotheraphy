@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Great_Vibes, Playfair_Display, Montserrat } from "ne
 import "./globals.css";
 import Navbar from "@/components/public/Navbar";
 import Footer from "@/components/public/Footer";
+import FloatingWhatsAppButton from "@/components/public/FloatingWhatsAppButton";
 import PWAGuardrail from "@/components/PWAGuardrail";
 import DynamicManifest from "@/components/DynamicManifest";
 import ScrollRevealObserver from "@/components/public/ScrollRevealObserver";
@@ -306,6 +307,7 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-grow flex flex-col">{children}</main>
         <Footer />
+        <FloatingWhatsAppButton />
       </body>
     </html>
   );
