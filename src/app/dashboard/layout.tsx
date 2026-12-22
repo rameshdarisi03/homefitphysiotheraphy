@@ -320,6 +320,16 @@ export default function DashboardLayout({
               </span>
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             </div>
+            <button
+              type="button"
+              onClick={handleLogout}
+              title="Sign Out"
+              aria-label="Sign Out"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 border border-rose-200/80 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 text-xs font-bold transition-colors active:scale-95 shrink-0 cursor-pointer"
+            >
+              <LogOut className="h-4 w-4 shrink-0" />
+              <span className="hidden sm:inline">Logout</span>
+            </button>
           </div>
         </header>
 
