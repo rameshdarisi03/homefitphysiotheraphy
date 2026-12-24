@@ -11,6 +11,8 @@ export default function robots(): MetadataRoute.Robots {
           "/",
           "/book",
           "/book/success",
+          "/areas",
+          "/areas/*",
           "/treatments",
           "/treatments/*",
           "/emergency",

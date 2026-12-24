@@ -1963,7 +1963,7 @@ export default function Home() {
               Serviceable Locations
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-              Skip the traffic — we bring 1-on-1 physiotherapy and portable rehab equipment directly to your home across East Bengaluru.
+              Skip the traffic — we bring 1-on-1 physiotherapy and portable rehab equipment directly to your home across Bengaluru.
             </p>
           </div>
 
@@ -2069,7 +2069,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 space-y-2.5">
                 <Link
                   href={`/book?area=${encodeURIComponent(activeLocation.name)}`}
                   className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#4f8a0f] hover:bg-[#3f710a] px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-md transition-colors"
@@ -2077,9 +2077,29 @@ export default function Home() {
                   <CalendarCheck className="h-4.5 w-4.5" />
                   Book Home Visit in {activeLocation.name}
                 </Link>
+                <Link
+                  href={`/areas/${activeLocation.name.toLowerCase()}`}
+                  className="flex items-center justify-center gap-1 text-xs font-bold text-brand-green hover:text-[#4f8a0f] transition-colors py-1"
+                >
+                  <span>Home Physiotherapy Details in {activeLocation.name}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
             </div>
 
+          </div>
+
+          {/* Clean SEO internal links for all 6 local area landing pages */}
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+            {SERVICEABLE_LOCATIONS.map((loc) => (
+              <Link
+                key={`area-link-${loc.name}`}
+                href={`/areas/${loc.name.toLowerCase()}`}
+                className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-brand-green hover:text-brand-green transition-colors"
+              >
+                {loc.name}
+              </Link>
+            ))}
           </div>
         </div>
       </section>
