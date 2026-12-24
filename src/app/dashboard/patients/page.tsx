@@ -34,7 +34,7 @@ import {
 } from "lucide-react";
 import { getPatients, createPatient, updatePatient, checkDuplicatePatient, DuplicateCheckResult, PatientDeleteOptions, FAMILY_RELATIONSHIPS, FamilyRelationship } from "@/lib/patientsDb";
 import { getClinicConfig, ClinicConfig, generateSlotsFromHours, generateSlotsForDay, isSlotInPast, getRecentAppointments, Appointment, buildGoogleMapsDirectionsUrl } from "@/lib/db";
-import { db } from "@/lib/firebase";
+import { db, auth } from "@/lib/firebase";
 import { collection, addDoc, Timestamp, doc, updateDoc } from "firebase/firestore";
 import { sanitizePhone, sanitizeName, isValidIndianPhone, isValidEmail } from "@/lib/sanitizer";
 import FastTrackPatientImportModal from "@/components/dashboard/FastTrackPatientImportModal";
@@ -614,8 +614,10 @@ export default function PatientsPage() {
 
       console.log("[Client Page] Created Patient doc ID:", newPatient.id);
 
-      // 1b. If walk-in session, block the slot in appointments collection (skip if this was already an existing booking)
-      if (isWalkIn && !selectedBookingSource?.id) {
+      // 1b. If walk-in / "Log Today's Home Visit" is checked:
+      // - If autofilled from an existing booking on TODAY's date, approve/update it so we don't duplicate.
+      // - Otherwise (brand-new walk-in OR autofilled from an earlier/different date), create a confirmed appointment for TODAY.
+      if (isWalkIn) {
         try {
           const today = new Date();
           const yyyy = today.getFullYear();
@@ -623,28 +625,48 @@ export default function PatientsPage() {
           const dd = String(today.getDate()).padStart(2, "0");
           const formattedBookingDate = `${yyyy}-${mm}-${dd}`;
 
-          await addDoc(collection(db, "appointments"), {
-            patientName: cleanName,
-            patientPhone: `${dialCode} ${cleanPhone}`,
-            patientEmail: formData.email ? formData.email.trim().toLowerCase() : "",
-            ...(formData.address ? { patientAddress: formData.address.trim() } : {}),
-            ...(typeof formData.lat === "number" && typeof formData.lng === "number"
-              ? { patientLat: formData.lat, patientLng: formData.lng }
-              : {}),
-            ...(formData.mapsUrl ? { patientMapsUrl: formData.mapsUrl } : {}),
-            serviceId: formData.treatmentPlan || "General Physiotherapy Consultation",
-            date: formattedBookingDate,
-            slot: walkInSlot,
-            notes: "Direct home-visit session logged during patient registration.",
-            status: "approved",
-            type: "walk-in",
-            assignedTherapist: formData.therapistName,
-            createdAt: Timestamp.now(),
-            actionedAt: Timestamp.now(),
-          });
-          console.log("[Client Page] Blocked walk-in slot in appointments:", walkInSlot);
+          if (selectedBookingSource?.id && selectedBookingSource.date === formattedBookingDate) {
+            await updateDoc(doc(db, "appointments", selectedBookingSource.id), {
+              slot: walkInSlot,
+              status: "approved",
+              assignedTherapist: formData.therapistName,
+              patientName: cleanName,
+              patientPhone: `${dialCode} ${cleanPhone}`,
+              patientEmail: formData.email ? formData.email.trim().toLowerCase() : "",
+              ...(formData.address ? { patientAddress: formData.address.trim() } : {}),
+              ...(typeof formData.lat === "number" && typeof formData.lng === "number"
+                ? { patientLat: formData.lat, patientLng: formData.lng }
+                : {}),
+              ...(formData.mapsUrl ? { patientMapsUrl: formData.mapsUrl } : {}),
+              actionedAt: Timestamp.now(),
+            });
+            console.log("[Client Page] Approved existing today booking:", selectedBookingSource.id, walkInSlot);
+          } else {
+            await addDoc(collection(db, "appointments"), {
+              patientName: cleanName,
+              patientPhone: `${dialCode} ${cleanPhone}`,
+              patientEmail: formData.email ? formData.email.trim().toLowerCase() : "",
+              ...(formData.address ? { patientAddress: formData.address.trim() } : {}),
+              ...(typeof formData.lat === "number" && typeof formData.lng === "number"
+                ? { patientLat: formData.lat, patientLng: formData.lng }
+                : {}),
+              ...(formData.mapsUrl ? { patientMapsUrl: formData.mapsUrl } : {}),
+              serviceId: formData.treatmentPlan || "General Physiotherapy Consultation",
+              date: formattedBookingDate,
+              slot: walkInSlot,
+              notes: selectedBookingSource?.id
+                ? `Home-visit session logged during patient registration (from booking on ${selectedBookingSource.date}).`
+                : "Direct home-visit session logged during patient registration.",
+              status: "approved",
+              type: "walk-in",
+              assignedTherapist: formData.therapistName,
+              createdAt: Timestamp.now(),
+              actionedAt: Timestamp.now(),
+            });
+            console.log("[Client Page] Created confirmed walk-in slot in appointments:", formattedBookingDate, walkInSlot);
+          }
         } catch (appErr) {
-          console.error("Failed to block walk-in appointment slot:", appErr);
+          console.error("Failed to log today's home-visit appointment slot:", appErr);
         }
       }
 
