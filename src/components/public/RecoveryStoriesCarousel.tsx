@@ -120,7 +120,7 @@ export default function RecoveryStoriesCarousel() {
               Patient Recovery Stories
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
-              Watch real recovery journeys, joint mobilization milestones, and functional independence restored under Dr. Kinnera&apos;s personalized care.
+              Watch real recovery journeys, joint mobilization milestones, and functional independence restored through HomeFit Physiotherapy&apos;s personalized home visits.
             </p>
           </div>
 

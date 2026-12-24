@@ -995,10 +995,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Core Pillars Strip (Immediately below Hero, no duplicate description) */}
+      {/* Core Pillars + SEO Overview Strip (Immediately below Hero — cover stays untouched) */}
       <section id="about" className="relative bg-white border-b border-slate-200/70 py-10 sm:py-12 scroll-mt-16 sm:scroll-mt-20 overflow-hidden">
         <div className="h-1 w-full bg-gradient-to-r from-brand-green to-homefit-green absolute top-0 inset-x-0" />
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+          <div className="max-w-3xl mx-auto text-center space-y-2 reveal-on-scroll">
+            <h2
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              className="text-xl sm:text-2xl font-bold tracking-tight text-brand-green"
+            >
+              Best Home Physiotherapy Services in Bengaluru
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Skip the clinic commute with certified 1-on-1 home-visit physiotherapy across Bengaluru — serving Varthur, Whitefield, Hoodi, Panathur, Immadihalli, and Balagere. We treat back pain, neck pain, knee pain, frozen shoulder, arthritis, radiating pain, and post-surgical rehab right at your doorstep.
+            </p>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-5xl mx-auto reveal-stagger">
             <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-brand-bg/60 p-4 sm:p-5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green">

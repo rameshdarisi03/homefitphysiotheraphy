@@ -343,7 +343,7 @@ function BookingFormContent() {
             </div>
             <div className="space-y-3 pt-2">
               <a
-                href={`https://wa.me/${getCleanWhatsAppNumber(clinicConfig.phone)}?text=${encodeURIComponent("Hello Gait Physio Clinic, I would like to schedule a physiotherapy appointment.")}`}
+                href={`https://wa.me/${getCleanWhatsAppNumber(clinicConfig.phone)}?text=${encodeURIComponent("Hello HomeFit Physiotherapy, I would like to schedule a home-visit physiotherapy appointment.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-green hover:bg-brand-green-hover text-white py-4 px-4 text-xs font-black shadow-md transition-all active:scale-95 cursor-pointer"
@@ -356,7 +356,7 @@ function BookingFormContent() {
                 className="w-full inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900 py-3.5 px-4 text-xs font-black transition-all active:scale-95 cursor-pointer"
               >
                 <Phone className="h-4 w-4 text-brand-green" />
-                Call Reception ({clinicConfig.phone || "+91 89044 56243"})
+                Call Physio ({clinicConfig.phone || "+91 91875 17977"})
               </a>
             </div>
           </div>

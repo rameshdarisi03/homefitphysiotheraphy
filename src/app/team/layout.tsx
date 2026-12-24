@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Our Specialists | HomeFit Physiotherapy",
+  title: "Our Specialists",
   description:
-    "Meet Dr. Sourav (PT) and Dr. Anand (PT) at HomeFit Physiotherapy, providing 1-on-1 home-visit physiotherapy across East Bengaluru.",
+    "Meet Dr. Sourav Roy (PT) and Dr. Anand (PT) at HomeFit Physiotherapy, providing 1-on-1 home-visit physiotherapy across Bengaluru.",
   alternates: {
     canonical: "https://homefitphysiotheraphy.vercel.app/team",
   },

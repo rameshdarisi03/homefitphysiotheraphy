@@ -29,11 +29,30 @@ export async function generateMetadata({
     return { title: "Treatment Not Found" };
   }
 
+  const pageUrl = `https://homefitphysiotheraphy.vercel.app/treatments/${treatment.slug}`;
+
   return {
-    title: `${treatment.name} at Home | HomeFit Physiotherapy`,
-    description: `${treatment.shortDesc}. ${treatment.heroSummary}`,
+    title: `${treatment.name} at Home in Bengaluru`,
+    description: `${treatment.shortDesc} at home in Bengaluru by HomeFit Physiotherapy. ${treatment.heroSummary}`,
+    alternates: {
+      canonical: pageUrl,
+    },
     openGraph: {
-      title: `${treatment.name} at Home | HomeFit Physiotherapy`,
+      title: `${treatment.name} at Home in Bengaluru | HomeFit Physiotherapy`,
+      description: treatment.shortDesc,
+      url: pageUrl,
+      images: [
+        {
+          url: treatment.image,
+          width: 1200,
+          height: 675,
+          alt: treatment.alt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${treatment.name} at Home in Bengaluru | HomeFit Physiotherapy`,
       description: treatment.shortDesc,
       images: [treatment.image],
     },
@@ -54,8 +73,54 @@ export default async function TreatmentDetailPage({
     `Hello HomeFit Physiotherapy, I would like to book a home visit for ${treatment.name}.`
   );
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://homefitphysiotheraphy.vercel.app",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Treatments",
+            item: "https://homefitphysiotheraphy.vercel.app/#treatments",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: treatment.name,
+            item: `https://homefitphysiotheraphy.vercel.app/treatments/${treatment.slug}`,
+          },
+        ],
+      },
+      {
+        "@type": "MedicalTherapy",
+        name: `${treatment.name} at Home`,
+        description: treatment.heroSummary,
+        image: `https://homefitphysiotheraphy.vercel.app${treatment.image}`,
+        provider: {
+          "@id": "https://homefitphysiotheraphy.vercel.app/#business",
+        },
+        relevantSpecialty: {
+          "@type": "MedicalSpecialty",
+          name: "Physiotherapy",
+        },
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-brand-bg text-slate-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       {/* Top Breadcrumb & Hero */}
       <section className="bg-white border-b border-slate-200/80">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">

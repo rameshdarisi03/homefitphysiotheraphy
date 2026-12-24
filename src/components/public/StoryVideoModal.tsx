@@ -389,9 +389,9 @@ export default function StoryVideoModal({ story, isOpen, onClose }: StoryVideoMo
                 </blockquote>
                 <div className="flex items-center gap-2 pt-1 text-xs text-slate-400">
                   <span className="w-6 h-6 rounded-full bg-[#f9ab55]/20 text-[#f9ab55] font-black text-[10px] flex items-center justify-center">
-                    DK
+                    SR
                   </span>
-                  <span>{story.therapist || "Dr. Kinnera (Lead Physiotherapist)"}</span>
+                  <span>{story.therapist || "Dr. Sourav Roy (PT)"}</span>
                 </div>
               </div>
             )}
@@ -400,15 +400,15 @@ export default function StoryVideoModal({ story, isOpen, onClose }: StoryVideoMo
           {/* Action Button: Book / Consult */}
           <div className="pt-2 border-t border-white/10">
             <Link
-              href={`https://wa.me/918971462949?text=${encodeURIComponent(
-                `Hello Dr. Kinnera, I watched the recovery story for "${story.title}" and would like to consult for a similar condition.`
+              href={`https://wa.me/919187517977?text=${encodeURIComponent(
+                `Hello HomeFit Physiotherapy, I watched the recovery story for "${story.title}" and would like to book a home visit for a similar condition.`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-full bg-[#f9ab55] hover:bg-[#e49b4b] text-[#062e36] font-black text-xs sm:text-sm shadow-xl transition-all hover:scale-[1.02] active:scale-98 group cursor-pointer"
             >
               <Calendar className="w-4 h-4 shrink-0" />
-              <span>CONSULT DR. KINNERA FOR SIMILAR CONDITION</span>
+              <span>BOOK HOME VISIT FOR SIMILAR CONDITION</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
             </Link>
           </div>

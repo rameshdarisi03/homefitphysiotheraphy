@@ -319,7 +319,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
                           {data.title} Protocol Video
                         </h3>
                         <p className="text-xs text-slate-300 font-normal leading-relaxed mt-1">
-                          Dedicated in-clinic video demonstration by Dr. Madem Kinnera will be uploaded soon. Schedule a consultation for an individualized clinical assessment.
+                          Guided home-visit demonstration by Dr. Sourav Roy (PT) will be uploaded soon. Schedule a home consultation for an individualized assessment.
                         </p>
                       </div>
                       <Link
@@ -455,16 +455,12 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
                   </div>
 
                   <div className="flex items-center gap-3 border-t border-slate-100 dark:border-slate-850 pt-3">
-                    <div className="h-9 w-9 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
-                      <img
-                        src="/images/dr-kinnera-portrait.jpg"
-                        alt="Dr. Kinnera Profile Thumbnail"
-                        className="w-full h-full rounded-xl object-cover"
-                      />
+                    <div className="h-9 w-9 rounded-xl bg-[#1a4b84] text-white flex items-center justify-center shrink-0 text-xs font-black">
+                      SR
                     </div>
                     <div>
-                      <p className="text-[9px] font-black uppercase text-slate-400">Care Director</p>
-                      <p className="text-xs font-bold text-brand-charcoal dark:text-slate-200 mt-0.5">Dr. Kinnera, BPT, MPT</p>
+                      <p className="text-[9px] font-black uppercase text-slate-400">Lead Physiotherapist</p>
+                      <p className="text-xs font-bold text-brand-charcoal dark:text-slate-200 mt-0.5">Dr. Sourav Roy (PT)</p>
                     </div>
                   </div>
                 </div>
@@ -474,7 +470,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
               <div className="bg-brand-green text-white p-6 rounded-[2rem] border border-brand-green/10 text-center space-y-4 shadow-md">
                 <h4 className="text-sm font-black tracking-tight leading-tight">Ready to Begin Your Recovery?</h4>
                 <p className="text-[10px] sm:text-xs text-white/70 leading-normal font-normal">
-                  Schedule your comprehensive clinical consultation directly with Dr. Kinnera.
+                  Schedule your 1-on-1 home-visit physiotherapy session with Dr. Sourav Roy (PT).
                 </p>
                 <Link
                   href={`/book?service=${encodeURIComponent(data.title)}`}

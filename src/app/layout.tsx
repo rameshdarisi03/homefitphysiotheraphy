@@ -39,21 +39,24 @@ const montserratFont = Montserrat({
 export const metadata: Metadata = {
   metadataBase: new URL("https://homefitphysiotheraphy.vercel.app"),
   title: {
-    default: "HomeFit Physiotherapy | Home-Visit Care in East Bengaluru",
+    default: "HomeFit Physiotherapy | Best Home Physiotherapy in Bengaluru",
     template: "%s | HomeFit Physiotherapy",
   },
   description:
-    "Expert Physiotherapy. Comfort of Home. Personalized 1-on-1 home-visit physiotherapy and rehabilitation by Dr. Sourav (PT) & Dr. Anand (PT) across Whitefield, Varthur, ITPL, and East Bengaluru.",
+    "Best home physiotherapy services in Bengaluru by Dr. Sourav Roy (PT) & team. 1-on-1 pain relief, rehab, TENS, dry needling & cupping at your doorstep.",
   keywords: [
+    "best home physiotherapy in Bengaluru",
+    "home physiotherapy services Bengaluru",
+    "physiotherapist at home Bengaluru",
     "home visit physiotherapy Whitefield",
-    "home physiotherapy Bengaluru",
+    "home visit physiotherapy Varthur",
     "HomeFit Physiotherapy",
-    "physiotherapist at home Hope Farm Circle",
-    "physiotherapy Varthur Panathur",
-    "post surgical rehab home visit Immadihalli",
-    "back pain physiotherapy Hoodi Balagere",
+    "physiotherapy Hoodi Panathur Balagere",
+    "back pain physiotherapy at home Bengaluru",
+    "knee pain physiotherapy at home Bengaluru",
+    "post surgical rehab home visit Bengaluru",
     "dry needling cupping home visit Bengaluru",
-    "Dr. Sourav physiotherapist",
+    "Dr. Sourav Roy physiotherapist",
     "Dr. Anand physiotherapist",
   ],
   authors: [{ name: "HomeFit Physiotherapy", url: "https://homefitphysiotheraphy.vercel.app" }],
@@ -80,25 +83,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "https://homefitphysiotheraphy.vercel.app",
-    title: "HomeFit Physiotherapy | Expert Physiotherapy. Comfort of Home.",
+    title: "HomeFit Physiotherapy | Best Home Physiotherapy in Bengaluru",
     description:
-      "Personalized 1-on-1 home-visit physiotherapy, pain relief, and post-surgical rehabilitation across Varthur, Hoodi, Whitefield, Panathur, Immadihalli, and Balagere.",
+      "Personalized 1-on-1 home-visit physiotherapy, pain relief, and post-surgical rehabilitation at your doorstep across Bengaluru — Varthur, Whitefield, Hoodi, Panathur, Immadihalli & Balagere.",
     siteName: "HomeFit Physiotherapy",
     images: [
       {
-        url: "/images/homefit_pwa_512.png",
-        width: 512,
-        height: 512,
-        alt: "HomeFit Physiotherapy - Home-Visit Physiotherapy in East Bengaluru",
+        url: "/images/og-homefit.jpg",
+        width: 1200,
+        height: 630,
+        alt: "HomeFit Physiotherapy — Best Home Physiotherapy Services in Bengaluru",
       },
     ],
   },
   twitter: {
-    card: "summary",
-    title: "HomeFit Physiotherapy | Expert Physiotherapy. Comfort of Home.",
+    card: "summary_large_image",
+    title: "HomeFit Physiotherapy | Best Home Physiotherapy in Bengaluru",
     description:
-      "Personalized 1-on-1 home-visit physiotherapy across Whitefield, Varthur, ITPL & East Bengaluru. Book a home visit today.",
-    images: ["/images/homefit_pwa_512.png"],
+      "Best home physiotherapy services in Bengaluru. 1-on-1 doorstep care with portable TENS, IFT, ultrasound, dry needling & cupping.",
+    images: ["/images/og-homefit.jpg"],
   },
   alternates: {
     canonical: "https://homefitphysiotheraphy.vercel.app",
@@ -109,44 +112,39 @@ const clinicStructuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "PhysiotherapyClinic",
-      "@id": "https://homefitphysiotheraphy.vercel.app/#clinic",
+      "@type": "MedicalBusiness",
+      "@id": "https://homefitphysiotheraphy.vercel.app/#business",
       name: "HomeFit Physiotherapy",
       alternateName: ["HomeFit Physiotherapy Bengaluru", "HomeFit Physio"],
       url: "https://homefitphysiotheraphy.vercel.app",
       logo: "https://homefitphysiotheraphy.vercel.app/images/homefit_logo.png",
-      image: "https://homefitphysiotheraphy.vercel.app/images/homefit_pwa_512.png",
+      image: "https://homefitphysiotheraphy.vercel.app/images/og-homefit.jpg",
       description:
-        "Personalized 1-on-1 home-visit physiotherapy, manual therapy, dry needling, cupping, and post-surgical rehabilitation across East Bengaluru.",
+        "Best home physiotherapy services in Bengaluru — personalized 1-on-1 home-visit physiotherapy, manual therapy, dry needling, cupping, TENS, IFT & ultrasound, and post-surgical rehabilitation.",
       telephone: "+91 91875 17977",
+      email: "roysourav5654@gmail.com",
       priceRange: "₹₹",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Whitefield",
-        addressRegion: "Bengaluru, Karnataka",
-        postalCode: "560066",
-        addressCountry: "IN",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 12.9847,
-        longitude: 77.7523,
-      },
       areaServed: [
-        "Varthur",
-        "Hoodi",
-        "Whitefield",
-        "Panathur",
-        "Immadihalli",
-        "Balagere",
-        "Bengaluru",
+        { "@type": "City", name: "Bengaluru" },
+        { "@type": "Place", name: "Whitefield, Bengaluru" },
+        { "@type": "Place", name: "Varthur, Bengaluru" },
+        { "@type": "Place", name: "Hoodi, Bengaluru" },
+        { "@type": "Place", name: "Panathur, Bengaluru" },
+        { "@type": "Place", name: "Immadihalli, Bengaluru" },
+        { "@type": "Place", name: "Balagere, Bengaluru" },
       ],
       medicalSpecialty: [
         "Physiotherapy",
-        "Orthopedic Rehabilitation",
-        "Manual Therapy",
-        "Post-Surgical Rehabilitation",
-        "Pain Management",
+        "Orthopedic",
+        "PhysicalMedicine",
+      ],
+      availableService: [
+        { "@type": "MedicalTherapy", name: "TENS Electrotherapy at Home" },
+        { "@type": "MedicalTherapy", name: "IFT & Ultrasound Therapy at Home" },
+        { "@type": "MedicalTherapy", name: "Dry Needling at Home" },
+        { "@type": "MedicalTherapy", name: "Cupping Therapy at Home" },
+        { "@type": "MedicalTherapy", name: "Manual Therapy at Home" },
+        { "@type": "MedicalTherapy", name: "Myofascial Release at Home" },
       ],
       openingHoursSpecification: [
         {
@@ -171,22 +169,22 @@ const clinicStructuredData = {
       ],
       founder: {
         "@type": "Person",
-        name: "Dr. Sourav (PT)",
-        jobTitle: "Home-Visit Physiotherapist",
+        name: "Dr. Sourav Roy (PT)",
+        jobTitle: "Lead Home-Visit Physiotherapist",
       },
       potentialAction: {
         "@type": "ReserveAction",
         target: {
           "@type": "EntryPoint",
           urlTemplate: "https://homefitphysiotheraphy.vercel.app/book",
-          inLanguage: "en-US",
+          inLanguage: "en-IN",
           actionPlatform: [
             "http://schema.org/DesktopWebPlatform",
             "http://schema.org/MobileWebPlatform",
           ],
         },
         result: {
-          "@type": "MedicalReservation",
+          "@type": "Reservation",
           name: "Book Home-Visit Physiotherapy",
         },
       },
@@ -196,21 +194,15 @@ const clinicStructuredData = {
       "@id": "https://homefitphysiotheraphy.vercel.app/#website",
       url: "https://homefitphysiotheraphy.vercel.app",
       name: "HomeFit Physiotherapy",
-      description: "Expert Physiotherapy. Comfort of Home. Home-visit physiotherapy in East Bengaluru.",
+      description: "Best home physiotherapy services in Bengaluru. 1-on-1 doorstep care by Dr. Sourav Roy (PT) & team.",
       publisher: {
-        "@id": "https://homefitphysiotheraphy.vercel.app/#clinic"
+        "@id": "https://homefitphysiotheraphy.vercel.app/#business"
       },
       hasPart: [
         {
           "@type": "SiteNavigationElement",
-          name: "Our Services",
-          description: "Explore home-visit conditions we treat and portable physiotherapy modalities",
-          url: "https://homefitphysiotheraphy.vercel.app/services"
-        },
-        {
-          "@type": "SiteNavigationElement",
           name: "Book Home Visit",
-          description: "Schedule your 1-on-1 home-visit physiotherapy session online",
+          description: "Schedule your 1-on-1 home-visit physiotherapy session in Bengaluru",
           url: "https://homefitphysiotheraphy.vercel.app/book"
         },
         {
@@ -221,21 +213,27 @@ const clinicStructuredData = {
         },
         {
           "@type": "SiteNavigationElement",
-          name: "Our Specialists",
-          description: "Meet Dr. Sourav (PT) and Dr. Anand (PT), home-visit physiotherapy specialists",
-          url: "https://homefitphysiotheraphy.vercel.app/team"
+          name: "TENS Therapy at Home",
+          description: "Portable drug-free nerve stimulation for fast pain relief at home",
+          url: "https://homefitphysiotheraphy.vercel.app/treatments/tens"
         },
         {
           "@type": "SiteNavigationElement",
-          name: "Patient Reviews",
-          description: "Read verified 5-star Google patient reviews for HomeFit Physiotherapy",
-          url: "https://homefitphysiotheraphy.vercel.app/testimonials"
+          name: "Manual Therapy at Home",
+          description: "Hands-on joint mobilization and guided stretching at your doorstep",
+          url: "https://homefitphysiotheraphy.vercel.app/treatments/manual-therapy"
         },
         {
           "@type": "SiteNavigationElement",
-          name: "Serviceable Locations",
-          description: "Home-visit coverage across Varthur, Hoodi, Whitefield, Panathur, Immadihalli, and Balagere",
-          url: "https://homefitphysiotheraphy.vercel.app/locate-us"
+          name: "Dry Needling at Home",
+          description: "Precision trigger-point release for deep muscle knots at home",
+          url: "https://homefitphysiotheraphy.vercel.app/treatments/dry-needling"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          name: "Cupping Therapy at Home",
+          description: "Myofascial decompression to boost local circulation at home",
+          url: "https://homefitphysiotheraphy.vercel.app/treatments/cupping"
         }
       ]
     }

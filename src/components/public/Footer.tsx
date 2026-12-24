@@ -69,7 +69,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-sm text-white/80 leading-relaxed">
-              Expert Physiotherapy. Comfort of Home. Personalized 1-on-1 home-visit physiotherapy and rehabilitation across East Bengaluru.
+              Expert Physiotherapy. Comfort of Home. Personalized 1-on-1 home-visit physiotherapy and rehabilitation across Bengaluru.
             </p>
           </div>
 
