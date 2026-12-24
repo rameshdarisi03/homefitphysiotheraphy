@@ -13,6 +13,17 @@ export default function DashboardError({
 }) {
   useEffect(() => {
     console.error("Staff Dashboard Route Error caught:", error);
+    // Auto-recover once from stale chunk errors after a fresh Vercel deployment
+    if (
+      typeof window !== "undefined" &&
+      (error?.name === "ChunkLoadError" || /Loading chunk|Failed to fetch dynamically imported module/i.test(error?.message || ""))
+    ) {
+      const key = "hfp_chunk_reload_once";
+      if (!sessionStorage.getItem(key)) {
+        sessionStorage.setItem(key, "1");
+        window.location.reload();
+      }
+    }
   }, [error]);
 
   const handleReload = () => {
@@ -66,6 +77,11 @@ export default function DashboardError({
           >
             🌐 View Clinic Website (New Tab)
           </a>
+          {(error?.message || error?.digest) && (
+            <p className="mt-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-3 py-2 text-[10px] font-mono text-slate-500 break-words select-text">
+              {error?.message || error?.digest}
+            </p>
+          )}
         </div>
       </div>
     </div>

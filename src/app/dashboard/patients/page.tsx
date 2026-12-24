@@ -238,12 +238,12 @@ export default function PatientsPage() {
     const search = searchQuery.toLowerCase().trim();
     let result = patients.filter((patient) => {
       // 1. Search Query filter (matches name, ID, phone, email)
-      const matchesSearch = 
+      const matchesSearch =
         search === "" ||
-        patient.name.toLowerCase().includes(search) ||
-        patient.id?.toLowerCase().includes(search) ||
-        patient.phone.includes(search) ||
-        patient.email.toLowerCase().includes(search);
+        String(patient.name || "").toLowerCase().includes(search) ||
+        String(patient.id || "").toLowerCase().includes(search) ||
+        String(patient.phone || "").includes(search) ||
+        String(patient.email || "").toLowerCase().includes(search);
 
       // 2. Status filter
       const matchesStatus = statusFilter === "all" || patient.status === statusFilter;
@@ -291,9 +291,12 @@ export default function PatientsPage() {
         if (raw) {
           const cached = JSON.parse(raw);
           if (Array.isArray(cached) && cached.length > 0) {
-            setPatients(cached as Patient[]);
-            setLoading(false);
-            hasCached = true;
+            const validCached = cached.filter((item) => item && typeof item === "object");
+            if (validCached.length > 0) {
+              setPatients(validCached as Patient[]);
+              setLoading(false);
+              hasCached = true;
+            }
           }
         }
       } catch {}
@@ -368,11 +371,12 @@ export default function PatientsPage() {
 
   // Helper to determine if an appointment is already registered
   const isAppointmentRegistered = (app: Appointment) => {
-    const appPhoneDigits = (app.patientPhone || "").replace(/\D/g, "");
-    const appName = (app.patientName || "").trim().toLowerCase();
+    const appPhoneDigits = String(app?.patientPhone || "").replace(/\D/g, "");
+    const appName = String(app?.patientName || "").trim().toLowerCase();
     return patients.some((p) => {
-      const pPhoneDigits = (p.phone || "").replace(/\D/g, "");
-      const pName = (p.name || "").trim().toLowerCase();
+      if (!p) return false;
+      const pPhoneDigits = String(p.phone || "").replace(/\D/g, "");
+      const pName = String(p.name || "").trim().toLowerCase();
       const phoneMatch = appPhoneDigits.length >= 10 && pPhoneDigits.length >= 10 && appPhoneDigits.slice(-10) === pPhoneDigits.slice(-10);
       const nameMatch = appName.length >= 3 && appName === pName;
       return phoneMatch || nameMatch;
@@ -1114,19 +1118,19 @@ export default function PatientsPage() {
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
                           <div className="h-10 w-10 rounded-full bg-brand-sand/80 dark:bg-brand-green/20 ring-2 ring-brand-sand/30 flex items-center justify-center text-brand-green font-black text-xs uppercase shrink-0">
-                            {patient.name.charAt(0)}
+                            {String(patient.name || "?").charAt(0)}
                           </div>
                           <div>
                             <Link 
                               href={`/dashboard/patients/${patient.id}`}
                               className="text-xs font-black text-brand-charcoal dark:text-white hover:text-brand-green transition-colors"
                             >
-                              {patient.name}
+                              {patient.name || "Unnamed Patient"}
                             </Link>
                             <p className="text-[10px] text-slate-400 font-extrabold tracking-wider uppercase mt-0.5">
                               {patient.id}
                             </p>
-                            <p className="text-[9px] font-black uppercase mt-1 leading-none">
+                            <div className="text-[9px] font-black uppercase mt-1 leading-none">
                               {patient.activated ? (
                                 <span className="text-emerald-600 dark:text-emerald-400 inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/20 px-2 py-0.5 rounded-full">
                                   <span className="h-1 w-1 rounded-full bg-emerald-500" />
@@ -1164,7 +1168,7 @@ export default function PatientsPage() {
                                   )}
                                 </div>
                               )}
-                            </p>
+                            </div>
                           </div>
                         </div>
                       </td>
